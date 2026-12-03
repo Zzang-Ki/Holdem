@@ -39,7 +39,9 @@
     --hm-pad-top: 20px; --hm-pad-x: 14px;
     font-size: 14px;
   }
-  .container { max-width: 560px; margin: 0 auto; }
+  /* 폰 폭 한 칸 고정 (specs/common-mobile-fixed.md): PC에서는 가운데 480px 칸만, 양옆은 배경색 */
+  body { max-width: 480px; margin: 0 auto; }
+  .container { max-width: 480px; margin: 0 auto; }
 
   .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
   .page-title { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 18px; }
@@ -121,12 +123,12 @@
   }
 
   /* ===== 모바일 공통 기본기 (specs/common-mobile-base.md) ===== */
-  @media (max-width: 768px) {
-    /* iOS Safari는 16px 미만 입력칸에 포커스하면 화면을 자동 확대한다 */
-    input, select, textarea { font-size: 16px !important; }
-    /* 터치 영역 최소 40px */
-    .stepper button { width: 40px; height: 40px; }
-  }
+  /* (폰 폭 고정: 원래 max-width:768px 규칙 — specs/common-mobile-fixed.md) */
+  /* iOS Safari는 16px 미만 입력칸에 포커스하면 화면을 자동 확대한다 */
+  input, select, textarea { font-size: 16px !important; }
+  /* 터치 영역 최소 40px */
+  .stepper button { width: 40px; height: 40px; }
+
 
   /* ===== 공통 상단바 (specs/common-nav-header.md) — index.html의 .hero-banner.hm-topbar와 같은 모양 ===== */
   .hm-topbar{

@@ -30,7 +30,9 @@
     padding:16px 12px 40px; display:flex; flex-direction:column; align-items:center;
     --hm-pad-top:16px; --hm-pad-x:12px;
   }
-  .wrap{width:100%; max-width:560px;}
+  /* 폰 폭 한 칸 고정 (specs/common-mobile-fixed.md): PC에서는 가운데 480px 칸만, 양옆은 배경색 */
+  body{ max-width:480px; margin:0 auto; }
+  .wrap{width:100%; max-width:480px;}
 
   header{margin:6px 2px 16px;}
   .title{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:24px; color:var(--navy); letter-spacing:-.01em; text-align:center; margin-top:10px;}
