@@ -13,6 +13,27 @@
 | pushfold-mobile-layout.md | 완료 | 폰에서 설정 변경 시 차트가 바로 보이도록 설정 영역 압축(가로 스크롤) 또는 결과 고정 |
 | deal-mobile-input.md | 완료 | 딜 계산기 칩 입력칸 폭 수정(선택자 충돌 추정) + placeholder |
 | common-nav-header.md | 완료 | 홈 외 전 화면 공통 얇은 상단바로 뒤로가기/헤더 통일, 큰 로고 반복 제거 |
+| common-pwa-performance.md | 확정 | 홈 화면 설치(PWA)·렌더 블로킹 제거·Firestore 캐시·목록 20개씩·새로고침 없는 화면 전환 |
+| common-mobile-fixed.md | 확정 | 전 페이지 폰 폭(480px) 한 칸 고정, 데스크톱 레이아웃 제거 |
+| ledger-meeting-session.md | 확정 | 모임(로비)/세션 구조 분리, 세션별 핸디·딜러, 남은 칩 즉시 검증, 딜러 수익 비용 분담 제외 |
+| ledger-share-cards.md | 확정 | 세션 결과 공유·최종 정산 공유 전용 세로 카드로 이미지 공유 교체 |
+
+## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
+"작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
+
+| 순서 | 스펙 | 브랜치 | 상태 | 비고 |
+|---|---|---|---|---|
+| 1 | common-pwa-performance.md | feature/pwa-performance | 대기 | |
+| 2 | common-mobile-fixed.md | feature/mobile-fixed | 대기 | 1번 머지 후 |
+| 3 | ledger-meeting-session.md | feature/meeting-session | 대기 | 2번 머지 후. 코드 작성 전에 구현 계획을 먼저 보여주고 승인받기 |
+| 4 | ledger-share-cards.md | feature/share-cards | 대기 | 3번 머지 후. 2번에서 남긴 캡처용 CSS 제거 |
+
+### 작업 큐 진행 규칙
+- 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
+- 진행: 큐 상태 "진행중", 스펙 상태 "개발중"으로 바꾸고 해당 브랜치에서 작업한다
+- 스펙의 "결정 사항"은 확정된 내용이다. 스펙에 없는 범위는 넓히지 않고 PR 설명에 제안으로만 남긴다
+- 끝: 완료 조건을 하나씩 검증해 스펙 체크박스·검증 메모에 기록한다. 실기기 확인이 필요한 항목은 [~]로 두고 PR 설명 맨 위에 "사용자 확인 필요" 목록으로 적는다
+- 스펙 상태 "완료", 이 표의 스펙 목록·큐 상태 "PR 대기"를 같은 PR에서 갱신하고 PR을 올린다. 머지는 사용자가 한다
 
 ## 백로그 (아직 스펙 파일 없음)
 - 스트럭쳐 자동 설계 도우미 — 초안
