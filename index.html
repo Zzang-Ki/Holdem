@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#EAF1FC">
 <title>Holdem Mates</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<!-- Firebase SDK (compat) -->
-<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
+<meta name="theme-color" content="#13294B">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="홀덤메이트">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- html2canvas는 공유 버튼을 누를 때 loadHtml2canvas()로 처음 불러온다. Firebase SDK는 <body> 끝 (R2) -->
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -31,7 +30,7 @@
     --border: #d4dcea;
   }
   body {
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     background: var(--bg);
     background-image:
       radial-gradient(circle at 15% 5%, rgba(37, 99, 201, 0.06) 0%, transparent 35%),
@@ -63,7 +62,7 @@
   header::before { left: 0; }
   header::after { right: 0; }
   h1 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 42px;
     font-weight: 600;
     letter-spacing: 8px;
@@ -87,7 +86,7 @@
     box-shadow: 0 4px 20px rgba(43, 43, 40, 0.05), 0 1px 3px rgba(43, 43, 40, 0.04);
   }
   .section-title {
-    font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 20px;
     font-weight: 700;
     color: var(--gold);
@@ -110,7 +109,7 @@
   .row > * { flex: 1; min-width: 0; }
 
   input, select, button {
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 14px;
     padding: 10px 14px;
     background: var(--bg-elev);
@@ -309,7 +308,7 @@
     border-bottom: 3px solid var(--gold-soft);
   }
   .session-name {
-    font-family: 'Montserrat', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 18px;
     color: var(--gold);
     letter-spacing: 1px;
@@ -317,7 +316,7 @@
   /* 세션 이름 (수정 불가 라벨) */
   .session-name-label {
     color: var(--gold);
-    font-family: 'Montserrat', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 18px;
     letter-spacing: 1px;
     padding: 4px 0;
@@ -506,7 +505,7 @@
   }
   .expense-total-value {
     color: var(--gold);
-    font-family: 'Montserrat', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 20px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -602,7 +601,7 @@
     to { transform: scale(1); opacity: 1; }
   }
   .modal-title {
-    font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     font-size: 20px;
     font-weight: 700;
     color: var(--red);
@@ -737,7 +736,7 @@
     }
     /* 플레이어 이름은 카드 상단 헤더처럼 강조 */
     .player-name-cell {
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       font-size: 18px !important;
       font-weight: 700 !important;
       color: var(--gold) !important;
@@ -834,7 +833,7 @@
     .session-card tbody td:first-child { text-align: left; }
     .session-card tbody td::before { display: none; } /* data-label 숨김 */
     .session-card .player-name-cell {
-      font-family: 'Noto Sans KR', sans-serif !important;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
       font-size: 14px !important;
       font-weight: 700 !important;
       color: var(--text) !important;
@@ -881,7 +880,7 @@
   .force-desktop-capture .settlement-table tbody td:first-child { text-align: left !important; }
   .force-desktop-capture .settlement-table tbody td::before { display: none !important; }
   .force-desktop-capture .player-name-cell {
-    font-family: 'Noto Sans KR', sans-serif !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
     font-size: 13px !important;
     color: var(--text) !important;
     border-bottom: 1px solid var(--border) !important;
@@ -917,7 +916,7 @@
   .force-desktop-capture .session-card tbody td:first-child { text-align: left !important; }
   .force-desktop-capture .session-card tbody td::before { display: none !important; }
   .force-desktop-capture .session-card .player-name-cell {
-    font-family: 'Noto Sans KR', sans-serif !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
     font-size: 13px !important;
     font-weight: 700 !important;
     color: var(--text) !important;
@@ -1015,7 +1014,7 @@
     display:flex; flex-direction:column; align-items:flex-start; gap:9px;
     background:var(--bg-card); border:1px solid var(--border); border-radius:14px;
     padding:15px 14px 16px; text-decoration:none; color:var(--text);
-    cursor:pointer; text-align:left; font-family:'Noto Sans KR',sans-serif;
+    cursor:pointer; text-align:left; font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     transition:border-color .15s, transform .05s, box-shadow .15s;
   }
   .home-card:hover{ border-color:var(--gold-soft); box-shadow:0 4px 16px rgba(43,43,40,.06); }
@@ -1034,9 +1033,8 @@
   }
 
   .lobby-head{ display:flex; align-items:center; justify-content:space-between; margin:6px 4px 14px; }
-  .lobby-title{ font-family:'Montserrat','Noto Sans KR',sans-serif; font-weight:700; font-size:18px; color:var(--text); display:flex; align-items:center; gap:9px; }
+  .lobby-title{ font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:18px; color:var(--text); display:flex; align-items:center; gap:9px; }
   .lobby-title::before{ content:''; width:7px; height:7px; background:var(--gold); border-radius:2px; transform:rotate(45deg); }
-  .lobby-count{ font-size:13px; color:var(--text-dim); font-weight:600; }
 
   .lobby-card{ border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s, transform .05s; }
   .lobby-card.card-a{ background:#f5f8fd; }
@@ -1044,7 +1042,7 @@
   .lobby-card:hover{ border-color:var(--gold-soft); }
   .lobby-card:active{ transform:scale(.995); }
   .lobby-card-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  .lobby-date{ font-family:'Montserrat','Noto Sans KR',sans-serif; font-weight:700; font-size:20px; color:var(--text); letter-spacing:.2px; }
+  .lobby-date{ font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:20px; color:var(--text); letter-spacing:.2px; }
   .lobby-chevron{ color:#aab3c6; font-size:18px; line-height:1; margin-left:8px; flex:0 0 auto; }
   .lobby-del{ background:transparent; border:1px solid var(--red); color:var(--red); border-radius:7px; padding:4px 11px; font-size:11px; font-weight:700; cursor:pointer; flex:0 0 auto; text-transform:none; letter-spacing:0; }
   .lobby-del:hover{ background:var(--red); color:#fff; border-color:var(--red); }
@@ -1059,8 +1057,11 @@
   .lobby-names .name-chip{ font-size:12px; font-weight:500; color:var(--text); background:#fff; border:1px solid var(--border); border-radius:14px; padding:4px 12px; }
   .lobby-noname{ font-size:12px; color:var(--text-dim); font-style:italic; }
   .lobby-loading, .lobby-empty{ text-align:center; color:var(--text-dim); font-style:italic; padding:30px; font-size:13px; }
-  .lobby-new-game{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:var(--gold); color:#fff; border:none; border-radius:12px; padding:15px; font-family:'Noto Sans KR',sans-serif; font-size:14px; font-weight:700; letter-spacing:1px; cursor:pointer; margin-top:8px; }
+  .lobby-new-game{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:var(--gold); color:#fff; border:none; border-radius:12px; padding:15px; font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size:14px; font-weight:700; letter-spacing:1px; cursor:pointer; margin-top:8px; }
   .lobby-new-game:hover{ background:var(--gold-soft); }
+  .lobby-more{ display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; background:var(--bg-card); color:var(--gold); border:1px solid var(--border); border-radius:12px; padding:12px; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; margin-top:4px; }
+  .lobby-more:hover{ border-color:var(--gold); }
+  .lobby-more:disabled{ color:var(--text-dim); cursor:default; }
 
   /* 요일 배지 (리스트/상세 공통) — 진한 초록 */
   .dow{ font-size:13px; font-weight:700; color:#0c8a40; background:rgba(12,138,64,.10); border-radius:6px; padding:2px 10px; flex:0 0 auto; }
@@ -1070,7 +1071,7 @@
   .back-btn{ display:inline-flex; align-items:center; gap:6px; background:var(--bg-elev); border:1px solid var(--border); border-radius:9px; padding:9px 13px; font-size:13px; font-weight:700; color:var(--gold); cursor:pointer; flex:0 0 auto; text-transform:none; letter-spacing:0; }
   .back-btn:hover{ background:#fff; border-color:var(--gold); }
   .detail-date{ display:flex; align-items:center; gap:10px; }
-  .detail-date .d-text{ font-family:'Montserrat','Noto Sans KR',sans-serif; font-weight:700; font-size:16px; color:var(--text); }
+  .detail-date .d-text{ font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:16px; color:var(--text); }
   .date-edit-btn{ margin-left:auto; background:transparent; border:1px solid var(--border); border-radius:8px; width:34px; height:34px; padding:0; color:var(--gold); font-size:14px; cursor:pointer; flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
   .date-edit-btn:hover{ border-color:var(--gold); background:var(--bg-elev); }
   .date-edit-input{ margin-left:8px; padding:9px 12px; border:1px solid var(--gold-soft); border-radius:8px; background:#fff; font-size:14px; }
@@ -1212,9 +1213,9 @@
 <div class="container" id="lobby-view">
   <div class="lobby-head">
     <div class="lobby-title">게임 기록</div>
-    <span class="lobby-count" id="lobby-count">총 0회</span>
   </div>
   <div id="lobby-list"><div class="lobby-loading">불러오는 중…</div></div>
+  <button class="lobby-more" id="lobby-more" onclick="loadMoreLobby()" style="display:none">더 보기</button>
   <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 게임</button>
 </div>
 
@@ -1339,6 +1340,10 @@
   </div>
 </div>
 
+<!-- Firebase SDK (compat) — 첫 화면 HTML·CSS가 SDK를 기다리지 않도록 <body> 끝에서 불러온다 (R2) -->
+<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-compat.js"></script>
 <script>
 // ========== State ==========
 let state = {
@@ -1400,22 +1405,64 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+// Firestore 로컬 캐시 (specs/common-pwa-performance.md R3) — 다른 Firestore 호출보다 먼저 켜야 한다.
+// 실패(사파리 프라이빗 모드, 다른 탭 충돌 등)해도 경고만 남기고 메모리 캐시로 그대로 진행한다.
+db.enablePersistence({ synchronizeTabs: true })
+  .catch(e => console.warn('Firestore 로컬 캐시 사용 불가 — 메모리 캐시로 진행', e.code || e));
 const auth = firebase.auth();
 const HOST_EMAIL = "iamrlgns@gmail.com"; // 이 계정만 수정 가능(방장)
 
 // 라우팅: ?room=YYYY-MM-DD → 상세 / ?lobby → 리스트 / 파라미터 없음 → 홈
-let roomId = new URLSearchParams(location.search).get('room'); // 날짜(doc ID)
-let viewMode = roomId ? 'detail' : (new URLSearchParams(location.search).has('lobby') ? 'lobby' : 'home');
+// 화면 전환은 새로고침 없이 history.pushState + popstate로 한다 (R5) → route()에서 다시 계산
+let roomId = null; // 날짜(doc ID)
+let viewMode = 'home';
 let currentUser = null, roomHostUid = null, isHost = false;
 let roomLocked = true; // rooms/{id}.locked — 필드 없으면 잠김으로 간주 (R1)
 let applyingRemote = false; // 원격 반영 중 재저장 방지
+let roomUnsub = null; // 현재 방 onSnapshot 구독 해제 함수 (방을 벗어나면 호출)
 
 function roomRef() { return db.collection('rooms').doc(roomId); }
+
+// ===== 마스터 로그인 (R6) =====
+// 홈 화면에 설치된 앱(standalone)은 사파리와 로그인 저장소가 분리되고 팝업이 막힐 수 있어서
+// redirect를 먼저 시도하고, 실패하면 사파리에서 로그인하라고 안내한다 (D2).
+const REDIRECT_FLAG = 'hm-login-redirect';
+const SAFARI_LOGIN_MSG = '설치된 앱에서는 마스터 로그인이 안 될 수 있어요.\n마스터 로그인은 사파리에서 해 주세요.';
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+         window.navigator.standalone === true;
+}
+function startMasterLogin() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  if (isStandalone()) {
+    try { sessionStorage.setItem(REDIRECT_FLAG, '1'); } catch (e) {}
+    return auth.signInWithRedirect(provider).catch(e => {
+      try { sessionStorage.removeItem(REDIRECT_FLAG); } catch (_) {}
+      console.warn('redirect 로그인 실패', e);
+      alert(SAFARI_LOGIN_MSG);
+      throw e;
+    });
+  }
+  return auth.signInWithPopup(provider);
+}
 function hostLogin() {
-  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch(e => alert('로그인 실패: ' + e.message));
+  startMasterLogin().catch(e => { if (!isStandalone()) alert('로그인 실패: ' + e.message); });
 }
 function hostLogout() { auth.signOut(); }
+
+// redirect 로그인에서 돌아왔을 때: 에러가 났거나, 돌아왔는데도 마스터가 아니면 사파리 안내
+(function checkRedirectResult() {
+  let pending = false;
+  try { pending = sessionStorage.getItem(REDIRECT_FLAG) === '1'; sessionStorage.removeItem(REDIRECT_FLAG); } catch (e) {}
+  if (!pending) return;
+  auth.getRedirectResult().then(res => {
+    const u = res && res.user;
+    if (!u || u.email !== HOST_EMAIL) alert(SAFARI_LOGIN_MSG);
+  }).catch(e => {
+    console.warn('redirect 결과 오류', e);
+    alert(SAFARI_LOGIN_MSG);
+  });
+})();
 
 // 페이지 로드 시 로그인 세션 복원을 기다렸다가, 세션이 없을 때만 익명 인증을 시도한다.
 // ⚠️ auth.currentUser를 즉시 체크하면 세션 복원 전(null)에 걸려 마스터 세션을 덮어쓸 위험이 있으므로
@@ -1497,9 +1544,13 @@ async function setLocked(value) {
 }
 // ===== /방 잠금/열림 =====
 
+// 방 구독: 로컬 캐시(R3)가 있으면 캐시 스냅샷이 먼저 와서 바로 그려지고, 서버 스냅샷이 오면 갱신된다
 function subscribeRoom() {
+  unsubscribeRoom();
   if (!roomId) return;
-  roomRef().onSnapshot(snap => {
+  const subscribedId = roomId;
+  roomUnsub = roomRef().onSnapshot(snap => {
+    if (roomId !== subscribedId) return; // 이미 다른 화면으로 이동함
     if (!snap.exists) return;
     const data = snap.data();
     roomHostUid = data.hostUid || null;
@@ -1514,12 +1565,16 @@ function subscribeRoom() {
     }
   }, err => console.error('구독 오류', err));
 }
+function unsubscribeRoom() {
+  if (roomUnsub) { roomUnsub(); roomUnsub = null; }
+}
 
 // 새 게임 만들기 (방장 전용) — 오늘 날짜 방이 없으면 생성, 있으면 그 방으로 이동
 async function createGame() {
   if (!auth.currentUser) {
-    try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
-    catch (e) { alert('로그인 실패: ' + e.message); return; }
+    try { await startMasterLogin(); }
+    catch (e) { if (!isStandalone()) alert('로그인 실패: ' + e.message); return; }
+    if (!auth.currentUser) return; // redirect로 페이지를 떠나는 중
   }
   if (auth.currentUser.email !== HOST_EMAIL) {
     alert('\ub9c8\uc2a4\ud130 \uacc4\uc815(' + HOST_EMAIL + ')\ub9cc \uc0c8 \uac8c\uc784\uc744 \ub9cc\ub4e4 \uc218 \uc788\uc5b4\uc694.');
@@ -1529,7 +1584,7 @@ async function createGame() {
   const ref = db.collection('rooms').doc(today);
   try {
     const existing = await ref.get();
-    if (existing.exists) { location.search = '?room=' + today; return; }
+    if (existing.exists) { enterRoom(today); return; }
     const fresh = {
       date: today,
       participants: [],
@@ -1545,7 +1600,7 @@ async function createGame() {
       lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    location.search = '?room=' + today;
+    enterRoom(today);
   } catch (e) {
     alert('생성 오류: ' + e.message);
   }
@@ -1580,18 +1635,37 @@ function renderHome() {
   const el = document.getElementById('home-grid');
   if (!el) return;
   el.innerHTML = HOME_ENTRIES.map(e => `
-    <a class="home-card" href="${e.href}" data-id="${e.id}">
+    <a class="home-card" href="${e.href}" data-id="${e.id}"${e.href.startsWith('?') ? ' data-spa' : ''}>
       <span class="hc-icon" style="background:${e.color}">${e.icon}</span>
       <span class="hc-title">${e.title}</span>
       <span class="hc-desc">${e.desc}</span>
     </a>`).join('');
 }
 
+// ===== 새로고침 없는 화면 전환 (R5) =====
+// URL은 지금처럼 공유 가능하게 유지: / · ?lobby · ?room=YYYY-MM-DD
+function navigate(search, opts) {
+  const url = location.pathname + search;
+  if (opts && opts.replace) history.replaceState(null, '', url);
+  else history.pushState(null, '', url);
+  route();
+  window.scrollTo(0, 0);
+}
 // 리스트 화면으로 이동
-function goLobby() { location.search = '?lobby'; }
-function goHome() { location.href = location.pathname; }
+function goLobby() { navigate('?lobby'); }
+function goHome() { navigate(''); }
 // 특정 날짜 방으로 진입
-function enterRoom(id) { location.search = '?room=' + id; }
+function enterRoom(id) { navigate('?room=' + encodeURIComponent(id)); }
+
+// 홈 카드처럼 index.html 안의 화면으로 가는 링크(data-spa)는 새로고침 없이 처리
+// (새 탭 열기·수정키 클릭은 브라우저 기본 동작 유지)
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-spa]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  navigate(a.getAttribute('href'));
+});
+window.addEventListener('popstate', () => route());
 
 // 방장이 날짜 수정 시작 (날짜 = doc ID이므로 변경은 문서 이동)
 function openDateEdit() {
@@ -1651,7 +1725,7 @@ async function onDateInputChange() {
     alert('[3/3] 옛 날짜(' + formatDateKor(roomId) + ') 삭제는 실패했어요. 리스트에서 직접 삭제해주세요. (' + e.message + ')');
   }
 
-  location.search = '?room=' + newDate;
+  enterRoom(newDate);
 }
 
 // ===== 게임(방) 단위 삭제 (방장 전용) =====
@@ -1670,37 +1744,92 @@ async function deleteGame(id, fromLobby) {
   } else {
     // 현재 보고 있던 방을 삭제한 경우 → 로컬 캐시도 비우고 리스트로
     if (id === roomId) localStorage.removeItem(STORAGE_KEY);
-    location.search = '?lobby';
+    goLobby();
   }
 }
 
-// 리스트 렌더 (rooms 컬렉션 전체 조회 → 날짜 내림차순)
+// 리스트 렌더 (R4) — 문서 ID(날짜) 내림차순으로 20개씩 조회, "더 보기"로 다음 20개
+// (전체 개수를 세려면 전체 조회가 필요해서 "총 N회" 표시는 없앴다 — D1)
+let LOBBY_PAGE_SIZE = 20;
+let lobbyCursor = null;   // 마지막으로 받은 문서 스냅샷 (다음 페이지 startAfter 기준)
+let lobbyShown = 0;       // 지금까지 그린 카드 수 (카드 색 번갈아 쓰기용)
+let lobbyLoadSeq = 0;     // 오래된 응답이 늦게 도착해 목록을 덮어쓰는 것 방지
+
+// ⚠️ 문서 ID(__name__) 내림차순은 Firestore 복합 색인이 따로 필요해서, 문서 ID와 항상 같은 값인
+//    state.date(자동 단일 필드 색인)로 정렬한다. 방을 만들거나 저장·날짜 변경할 때 state.date = 문서 ID를
+//    항상 맞춰 쓰므로(createGame / route / subscribeRoom / onDateInputChange / importData) 결과는 같다.
+//    state.date가 없는 문서는 이 목록에서 빠지니, 스키마를 바꿀 때 이 불변식을 유지할 것.
+function lobbyQuery() {
+  return db.collection('rooms')
+    .orderBy('state.date', 'desc')
+    .limit(LOBBY_PAGE_SIZE);
+}
+function lobbyRoomsFromSnap(snap) {
+  const rooms = [];
+  snap.forEach(doc => {
+    const data = doc.data() || {};
+    const st = data.state || {};
+    const names = Array.isArray(st.participants) ? st.participants.map(p => p.name) : [];
+    rooms.push({ id: doc.id, date: st.date || doc.id, players: names, locked: data.locked !== false });
+  });
+  return rooms;
+}
+function setLobbyMore(visible, loading) {
+  const more = document.getElementById('lobby-more');
+  if (!more) return;
+  more.style.display = visible ? 'flex' : 'none';
+  more.disabled = !!loading;
+  more.textContent = loading ? '불러오는 중…' : '더 보기';
+}
+
 async function renderLobby() {
+  const seq = ++lobbyLoadSeq;
   const listEl = document.getElementById('lobby-list');
-  const countEl = document.getElementById('lobby-count');
   listEl.innerHTML = '<div class="lobby-loading">불러오는 중…</div>';
+  lobbyCursor = null; lobbyShown = 0;
+  setLobbyMore(false);
   try {
-    const snap = await db.collection('rooms').get();
-    const rooms = [];
-    snap.forEach(doc => {
-      const data = doc.data() || {};
-      const st = data.state || {};
-      const names = Array.isArray(st.participants) ? st.participants.map(p => p.name) : [];
-      rooms.push({ id: doc.id, date: st.date || doc.id, players: names, locked: data.locked !== false });
-    });
-    rooms.sort((a, b) => b.id.localeCompare(a.id)); // 날짜(ID) 내림차순 = 최신순
-    countEl.textContent = `총 ${rooms.length}회`;
+    const snap = await lobbyQuery().get();
+    if (seq !== lobbyLoadSeq) return;
+    const rooms = lobbyRoomsFromSnap(snap);
     if (rooms.length === 0) {
       listEl.innerHTML = '<div class="lobby-empty">아직 기록이 없어요.</div>';
     } else {
       listEl.innerHTML = rooms.map((r, i) => lobbyCard(r, i)).join('');
+      lobbyShown = rooms.length;
+      lobbyCursor = snap.docs[snap.docs.length - 1];
     }
+    setLobbyMore(rooms.length === LOBBY_PAGE_SIZE);
   } catch (e) {
+    if (seq !== lobbyLoadSeq) return;
     console.error('리스트 조회 오류', e);
     listEl.innerHTML = '<div class="lobby-empty">목록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>';
   }
   const btn = document.getElementById('lobby-new-game');
   if (btn) btn.style.display = isHost ? 'flex' : 'none';
+}
+
+async function loadMoreLobby() {
+  if (!lobbyCursor) return;
+  const seq = lobbyLoadSeq;
+  setLobbyMore(true, true);
+  try {
+    const snap = await lobbyQuery().startAfter(lobbyCursor).get();
+    if (seq !== lobbyLoadSeq) return; // 그사이 목록이 새로 그려짐
+    const rooms = lobbyRoomsFromSnap(snap);
+    if (rooms.length) {
+      document.getElementById('lobby-list')
+        .insertAdjacentHTML('beforeend', rooms.map((r, i) => lobbyCard(r, lobbyShown + i)).join(''));
+      lobbyShown += rooms.length;
+      lobbyCursor = snap.docs[snap.docs.length - 1];
+    }
+    setLobbyMore(rooms.length === LOBBY_PAGE_SIZE);
+  } catch (e) {
+    if (seq !== lobbyLoadSeq) return;
+    console.error('더 보기 조회 오류', e);
+    setLobbyMore(true);
+    alert('목록을 더 불러오지 못했어요. 잠시 후 다시 시도해주세요.');
+  }
 }
 
 function lobbyCard(r, i) {
@@ -2330,6 +2459,25 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// ========== html2canvas 지연 로드 (R2) ==========
+// 첫 화면을 막지 않도록 공유 버튼을 누를 때 처음 불러온다 (이후엔 서비스 워커 캐시)
+const HTML2CANVAS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+let html2canvasPromise = null;
+function loadHtml2canvas() {
+  if (window.html2canvas) return Promise.resolve(window.html2canvas);
+  if (!html2canvasPromise) {
+    html2canvasPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = HTML2CANVAS_SRC;
+      s.async = true;
+      s.onload = () => resolve(window.html2canvas);
+      s.onerror = () => { html2canvasPromise = null; s.remove(); reject(new Error('이미지 도구를 불러오지 못했어요. 네트워크를 확인해주세요.')); };
+      document.head.appendChild(s);
+    });
+  }
+  return html2canvasPromise;
+}
+
 // ========== 공통 캡쳐 → 공유/다운로드 헬퍼 ==========
 async function captureAndShare(element, filename, shareTitle, shareText) {
   const blob = await new Promise(resolve =>
@@ -2372,6 +2520,13 @@ async function shareSession(sessionId) {
   const btn = card.querySelector('.session-share-btn');
   const originalBtnHtml = btn ? btn.innerHTML : '';
   if (btn) { btn.innerHTML = '⏳'; btn.disabled = true; }
+
+  try { await loadHtml2canvas(); }
+  catch (err) {
+    alert(err.message);
+    if (btn) { btn.innerHTML = originalBtnHtml; btn.disabled = false; }
+    return;
+  }
 
   // 접혀있으면 임시로 펼치기
   const wasCollapsed = card.classList.contains('collapsed');
@@ -2457,6 +2612,14 @@ async function shareImage() {
   const originalText = btn.textContent;
   btn.textContent = '⏳ 생성 중...';
   btn.disabled = true;
+
+  try { await loadHtml2canvas(); }
+  catch (err) {
+    alert(err.message);
+    btn.textContent = originalText;
+    btn.disabled = false;
+    return;
+  }
 
   // 데스크탑 너비로 강제 캡쳐를 위한 임시 스타일 적용
   const DESKTOP_WIDTH = 1060; // 컨테이너 max-width 1100 - padding 고려
@@ -2619,12 +2782,35 @@ document.getElementById('reset-modal').addEventListener('click', e => {
   if (e.target.id === 'reset-modal') closeResetModal();
 });
 
-function boot() {
+// 현재 URL을 읽어 화면을 그린다 — 첫 로드, pushState 이동, 뒤로/앞으로(popstate) 모두 여기로 온다 (R5)
+function route() {
+  const params = new URLSearchParams(location.search);
+  const nextRoom = params.get('room');
+  const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : 'home');
+
+  // 방을 벗어나거나 다른 방으로 가면 이전 방 구독 해제 + 방 상태 초기화
+  if (roomId && roomId !== nextRoom) {
+    unsubscribeRoom();
+    roomId = null;
+    roomHostUid = null;
+    roomLocked = true;
+  }
+  const enteringRoom = nextRoom && nextRoom !== roomId;
+  roomId = nextRoom;
+  viewMode = nextMode;
+
+  // 화면 전환 시 열려 있던 모달·날짜 입력 닫기
+  closeResetModal();
+  const dateInput = document.getElementById('game-date');
+  if (dateInput) dateInput.style.display = 'none';
+
   // 홈 외 화면은 히어로를 얇은 공통 상단바로 축소 (specs/common-nav-header.md)
-  if (viewMode !== 'home') document.querySelector('.hero-banner').classList.add('hm-topbar');
+  document.querySelector('.hero-banner').classList.toggle('hm-topbar', viewMode !== 'home');
+  recomputeRole();
   if (viewMode === 'detail') {
     document.body.classList.add('detail-mode');
     document.body.classList.remove('lobby-mode', 'home-mode');
+    if (!enteringRoom) return; // 같은 방 그대로 (구독 유지)
     load();
     // 캐시가 다른 날짜의 것이면 무시하고 새로 시작 (스냅샷이 곧 덮어씀). playerHistory는 보존.
     if (state.date !== roomId) {
@@ -2650,7 +2836,15 @@ function boot() {
   }
 }
 
-boot();
+route();
+</script>
+<!-- 서비스 워커 등록 (specs/common-pwa-performance.md R1) -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('서비스 워커 등록 실패', e));
+  });
+}
 </script>
 </body>
 </html>
