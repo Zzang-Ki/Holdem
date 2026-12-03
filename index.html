@@ -194,7 +194,7 @@
     color: var(--text);
     font-size: 18px;
   }
-  /* 남은 금액 만단위 입력 (입력칸 + '만' 접미사) */
+  /* 남은 칩 만단위 입력 (입력칸 + '만' 접미사) */
   .remain-input-wrap {
     display: inline-flex;
     align-items: center;
@@ -1193,6 +1193,139 @@
     body:not(.not-host) .hero-banner.hm-topbar .hm-wordmark{ display:none; }
   }
   /* ===== /공통 상단바 ===== */
+
+  /* ===== 모임 / 세션 (specs/ledger-meeting-session.md) ===== */
+  /* 상태 색 (R5): 배경으로 구분 */
+  .st-empty   { color:#5d6680; background:#eef2f9; }
+  .st-missing { color:#7a5200; background:#fff3d6; }
+  .st-diff    { color:#b3283a; background:#fdeaec; }
+  .st-ok      { color:#0f7a50; background:#e3f5ec; }
+
+  .section-count{ font-size:15px; font-weight:600; color:var(--text-dim); }
+
+  /* 세션 카드 */
+  .sc-card{ display:flex; align-items:center; gap:8px; padding:14px 14px 14px 16px; margin-bottom:10px; background:#fff; border:1px solid var(--border); border-radius:14px; cursor:pointer; transition:border-color .2s; }
+  .sc-card:hover{ border-color:var(--gold-soft); }
+  .sc-card:active{ transform:scale(.995); }
+  .sc-main{ display:flex; flex-direction:column; gap:4px; flex:1; min-width:0; }
+  .sc-name{ font-size:16px; font-weight:700; }
+  .sc-meta{ font-size:13px; color:#5d6680; }
+  .st-badge{ flex:0 0 auto; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; white-space:nowrap; }
+  .sc-chev{ color:#8089a0; font-size:20px; line-height:1; flex:0 0 auto; }
+  .sc-add{ width:100%; min-height:48px; margin-top:2px; text-transform:none; letter-spacing:0; }
+
+  /* 비용 목록 */
+  .ex-list{ background:#fff; border:1px solid var(--border); border-radius:12px; padding:2px 14px 12px; margin-bottom:12px; }
+  .ex-row{ display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid #eef2f9; }
+  .ex-left{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+  .ex-name{ font-size:15px; font-weight:700; overflow-wrap:anywhere; }
+  .ex-payer{ position:relative; align-self:flex-start; font-size:12px; color:#5d6680; }
+  .ex-payer.none{ color:var(--red); }
+  /* 글씨는 작게 보이되, 실제 select는 16px로 위에 투명하게 덮어 iOS 확대 없이 결제자 변경 */
+  .ex-payer select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; padding:0; border:none; cursor:pointer; }
+  .ex-amount{ font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:1px; }
+  .ex-del{ flex:0 0 auto; width:32px; height:32px; min-height:32px !important; padding:0; margin:-4px -8px 0 0; border:none; background:transparent; color:var(--text-dim); font-size:18px; letter-spacing:0; }
+  .ex-del:hover{ color:var(--red); background:transparent; }
+  .ex-empty{ padding:14px 0; text-align:center; color:var(--text-dim); font-size:13px; border-bottom:1px solid #eef2f9; }
+  .ex-total{ display:flex; justify-content:space-between; padding-top:12px; font-size:15px; }
+  .ex-total span{ font-weight:700; color:#5d6680; }
+  .ex-total strong{ font-weight:800; font-variant-numeric:tabular-nums; }
+
+  /* 최종 정산 (D1) */
+  .fs-list{ background:#fff; border:1px solid var(--border); border-radius:12px; padding:0 14px; }
+  .fs-list .empty{ padding:16px 0; }
+  .fs-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid #eef2f9; }
+  .fs-row:last-child{ border-bottom:none; }
+  .fs-name{ flex:0 1 auto; max-width:40%; font-size:16px; font-weight:700; padding-top:1px; word-break:keep-all; overflow-wrap:anywhere; }
+  .fs-right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-end; gap:3px; text-align:right; }
+  .fs-part{ white-space:nowrap; }
+  .fs-amount{ font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fs-amount.profit{ color:#0f7a50; }
+  .fs-amount.loss{ color:#b3283a; }
+  .fs-amount.zero{ color:#5d6680; }
+  .fs-detail{ font-size:12px; color:#5d6680; }
+  .fs-warn:empty{ display:none; }
+  .fs-warn{ margin-top:12px; padding:10px 12px; border-radius:10px; background:#fff3d6; color:#7a5200; font-size:12px; font-weight:600; line-height:1.6; }
+
+  /* 하단 바: 최종 정산 공유 + 더보기 (D2) */
+  .btn-more{ flex:0 0 auto !important; padding:11px 14px; background:#fff; color:var(--text); border:1px solid var(--border); font-weight:700; text-transform:none; letter-spacing:0; }
+  .toolbar-row .btn-action-share{ letter-spacing:0; }
+  .more-menu{ display:none; position:absolute; right:max(12px, env(safe-area-inset-right)); bottom:calc(100% + 8px); min-width:190px; flex-direction:column; padding:6px; background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 8px 28px rgba(30,36,51,.16); }
+  .more-menu.show{ display:flex; }
+  .more-menu button{ text-align:left; min-height:44px; padding:0 12px; background:transparent; border:none; border-radius:8px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
+  .more-menu button:hover{ background:var(--bg-elev); color:var(--text); }
+  .more-menu .more-danger{ color:var(--red); }
+  .more-menu .more-danger:hover{ color:var(--red); }
+  .footer-spacer{ height:calc(80px + env(safe-area-inset-bottom)); }
+
+  /* 화면 전환: 모임(로비) ↔ 세션 */
+  #session-view{ display:none; }
+  body.session-mode #session-view{ display:block; }
+  body.session-mode #room-main,
+  body.session-mode .toolbar-fixed,
+  body.session-mode .footer-spacer{ display:none !important; }
+  body.detail-mode.session-mode .hero-banner.hm-topbar .hm-back-list{ display:none; }
+  body.detail-mode.session-mode .hero-banner.hm-topbar .hm-back-room{ display:inline-flex; }
+
+  /* 세션 화면 상단: 이름 + 공유, 바로 아래 검증 바 — 스크롤해도 위에 고정 */
+  .sv-head{ position:sticky; top:0; z-index:20; background:var(--bg); padding:6px 0 10px; margin-top:-6px; }
+  .sv-titlebar{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
+  .sv-name{ flex:1; min-width:0; text-align:left; background:transparent; border:none; padding:6px 0; font-size:20px; font-weight:800; color:var(--text); text-transform:none; letter-spacing:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sv-name:hover{ color:var(--gold); background:transparent; }
+  .sv-name::after{ content:' ✎'; font-size:14px; color:var(--text-dim); font-weight:400; }
+  .sv-name-input{ flex:1; min-width:0; height:44px; background:#fff; font-weight:700; }
+  .sv-share{ flex:0 0 auto; height:44px; padding:0 12px; background:#fff; border:1px solid var(--border); border-radius:9px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
+  .sv-check{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; padding:10px 14px; border-radius:10px; font-size:14px; }
+  .sv-check:empty{ display:none; }
+  .sv-check-status{ white-space:nowrap; }
+  .sv-sec{ margin:10px 0 16px; }
+  .sv-sec-title{ font-size:14px; font-weight:800; color:#13294B; margin-bottom:8px; }
+  .sv-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .sv-chip{ height:40px; padding:0 14px; border-radius:20px; background:#fff; border:1px solid var(--border); color:var(--text); font-size:14px; font-weight:700; text-transform:none; letter-spacing:0; }
+  .sv-chip:hover{ border-color:var(--gold-soft); color:var(--text); }
+  .sv-chip.on{ background:var(--gold); border-color:var(--gold); color:#fff; }
+  .sv-chip.dealer.on{ background:#13294B; border-color:#13294B; color:#fff; }
+  .sv-chip.on:hover{ color:#fff; }
+  .btn-more:hover{ background:var(--bg-elev); }
+  .sv-hint{ font-size:13px; color:var(--text-dim); }
+
+  /* 입력 표 (핸디만) */
+  .sv-table{ background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  .sv-row{ display:grid; grid-template-columns:minmax(44px,1fr) 112px 84px 54px; gap:6px; align-items:center; padding:8px 10px; border-top:1px solid #eef2f9; }
+  .sv-row-head{ border-top:none; background:#eef2f9; font-size:12px; font-weight:700; color:#5d6680; padding:9px 10px; }
+  .sv-row-head span:nth-child(2), .sv-row-head span:nth-child(3){ text-align:center; }
+  .sv-row-head span:last-child{ text-align:right; }
+  .sv-pname{ display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; font-size:15px; font-weight:700; overflow-wrap:anywhere; }
+  .dealer-badge{ font-size:11px; font-weight:800; color:#fff; background:#13294B; padding:2px 6px; border-radius:5px; }
+  .sv-buyin{ display:flex; align-items:center; justify-content:space-between; gap:2px; }
+  .sv-buyin .step-btn{ width:34px; height:40px; font-size:18px; }
+  .sv-buyin-val{ min-width:40px; text-align:center; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .sv-remain-wrap{ display:flex; align-items:center; gap:3px; }
+  .sv-remain{ width:100%; min-width:0; height:44px; padding:0 8px; text-align:right; background:#fff; font-variant-numeric:tabular-nums; }
+  .sv-remain.missing{ border:1.5px dashed #d9a520; }
+  .sv-remain.missing::placeholder{ color:#b58a1b; }
+  .sv-pnl{ text-align:right; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sv-pnl.profit{ color:#0f7a50; }
+  .sv-pnl.loss{ color:#b3283a; }
+  .sv-pnl.zero{ color:#5d6680; }
+  .sv-pnl.none{ color:#8089a0; }
+  .sv-empty{ padding:20px; text-align:center; font-size:14px; color:#5d6680; border-top:1px solid #eef2f9; }
+  .sv-delete{ display:block; margin:28px auto 8px; min-height:44px; padding:0 16px; background:transparent; border:none; color:var(--red); font-size:14px; font-weight:700; text-transform:none; letter-spacing:0; }
+  .sv-delete:hover{ background:transparent; color:#b92f3e; text-decoration:underline; }
+  #session-view{ padding-bottom:calc(24px + env(safe-area-inset-bottom)); }
+
+  /* 보기 전용: 세션 화면 편집 막기 */
+  body.view-only .sv-chip,
+  body.view-only .sv-name{ pointer-events:none; }
+  body.view-only .sv-name::after,
+  body.view-only .ex-caret,
+  body.view-only .sv-share,
+  body.view-only .sv-delete{ display:none !important; }
+
+  /* 토스트 */
+  .toast{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); z-index:300; transform:translate(-50%, 12px); max-width:calc(100% - 40px); padding:12px 18px; border-radius:12px; background:rgba(19,41,75,.94); color:#fff; font-size:14px; font-weight:600; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+  /* ===== /모임 / 세션 ===== */
 </style>
 </head>
 <body>
@@ -1201,6 +1334,7 @@
   <!-- 공통 상단바 뒤로가기 (홈 외 화면에서만 표시 — specs/common-nav-header.md) -->
   <button class="hm-back hm-back-home" onclick="goHome()">← 홈</button>
   <button class="hm-back hm-back-list" onclick="goLobby()">← 목록</button>
+  <button class="hm-back hm-back-room" onclick="goRoom()">← 모임</button>
   <div id="host-bar"></div>
   <div class="hero-logo">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="hm-spade" aria-hidden="true">
@@ -1223,15 +1357,16 @@
 <!-- ===== Lobby (리스트 화면) ===== -->
 <div class="container" id="lobby-view">
   <div class="lobby-head">
-    <div class="lobby-title">게임 기록</div>
+    <div class="lobby-title">모임 기록</div>
   </div>
   <div id="lobby-list"><div class="lobby-loading">불러오는 중…</div></div>
   <button class="lobby-more" id="lobby-more" onclick="loadMoreLobby()" style="display:none">더 보기</button>
-  <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 게임</button>
+  <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
 </div>
 
 <!-- ===== Detail (상세 화면) ===== -->
 <div class="container" id="detail-view">
+<div id="room-main">
 
 <!-- Detail Top Bar -->
 <div class="detail-topbar">
@@ -1242,34 +1377,32 @@
   <span class="room-badge locked" id="room-lock-badge">🔒 잠김</span>
   <button class="date-edit-btn" id="date-edit-btn" onclick="openDateEdit()" title="날짜 수정">✎</button>
   <button class="lock-toggle-btn" id="lock-toggle-btn" onclick="toggleLock()">열어주기</button>
-  <button class="date-del-btn" id="date-del-btn" onclick="deleteGame(roomId, false)" title="이 게임 삭제">🗑</button>
+  <button class="date-del-btn" id="date-del-btn" onclick="deleteGame(roomId, false)" title="이 모임 삭제">🗑</button>
   <input type="date" id="game-date" class="date-edit-input" style="display:none" onchange="onDateInputChange()">
 </div>
 
-<!-- Players -->
+<!-- 참가 명단 -->
 <div class="section">
-  <div class="section-title">플레이어</div>
+  <div class="section-title">참가 명단 <span class="section-count" id="roster-count"></span></div>
   <div class="row" style="margin-bottom: 12px;">
-    <input type="text" id="new-player-name" placeholder="플레이어 이름 입력" style="flex: 1;" list="player-history">
+    <input type="text" id="new-player-name" placeholder="이름 입력" style="flex: 1;" list="player-history">
     <datalist id="player-history"></datalist>
     <button class="btn-gold btn-small" onclick="addPlayer()">+ 추가</button>
   </div>
   <div class="player-pool" id="participants-display"></div>
 </div>
 
-<!-- Sessions -->
+<!-- 세션 카드 -->
 <div class="section">
   <div class="section-title">세션</div>
   <div id="sessions-container"></div>
-  <div style="text-align: center; margin-top: 14px;">
-    <button class="btn-gold" onclick="addSession()">+ 세션 추가</button>
-  </div>
+  <button class="btn-gold sc-add" onclick="addSession()">+ 세션 추가</button>
 </div>
 
-<!-- Expenses -->
+<!-- 비용 -->
 <div class="section">
   <div class="section-title">비용</div>
-  <div id="expense-list"></div>
+  <div class="ex-list" id="expense-list"></div>
   <div class="expense-input-card">
     <input type="text" id="expense-name" placeholder="항목 (예: 대관료, 피자)" class="exp-input-name">
     <div class="exp-input-half">
@@ -1280,67 +1413,71 @@
     </div>
     <button class="btn-gold" onclick="addExpense()">+ 추가</button>
   </div>
-  <div class="expense-total" id="expense-total-row">
-    <span class="expense-total-label">총 비용</span>
-    <span class="expense-total-value" id="expense-total-value">₩0</span>
-  </div>
 </div>
 
-<!-- Summary -->
+<!-- 최종 정산 (D1) -->
 <div class="section" id="settlement-section">
   <div class="section-title">최종 정산</div>
-
   <div class="settlement-date" id="settlement-date-display"></div>
+  <div class="fs-list" id="fs-list"></div>
+  <div class="fs-warn" id="fs-warn"></div>
+</div>
 
-  <div class="settle-summary" id="settle-summary"></div>
+</div><!-- /room-main -->
 
-  <table class="settlement-table">
-    <thead>
-      <tr>
-        <th>플레이어</th>
-        <th>바인 합계</th>
-        <th>남은 금액</th>
-        <th>실제 손익</th>
-        <th>비용 부담</th>
-        <th>결제 환급</th>
-        <th>최종 정산</th>
-      </tr>
-    </thead>
-    <tbody id="settlement-body"></tbody>
-  </table>
-
-  <div id="settlement-note" style="margin-top: 16px; padding: 14px; background: var(--bg-elev); border-left: 3px solid var(--gold); font-size: 12px; color: var(--text-dim); line-height: 1.7;"></div>
+<!-- ===== 세션 화면 (?room=…&session=…) ===== -->
+<div id="session-view">
+  <div class="sv-head">
+    <div class="sv-titlebar">
+      <button class="sv-name" id="sv-name" onclick="startRenameSession()" title="이름 바꾸기"></button>
+      <input type="text" class="sv-name-input" id="sv-name-input" style="display:none" maxlength="20" enterkeyhint="done"
+        aria-label="세션 이름" onblur="finishRenameSession(true)" onkeydown="onRenameKey(event)">
+      <button class="sv-share" onclick="shareSession(this)">세션 결과 공유</button>
+    </div>
+    <div class="sv-check st-empty" id="sv-check"></div>
+  </div>
+  <div id="sv-body">
+    <div class="sv-sec">
+      <div class="sv-sec-title">딜러</div>
+      <div class="sv-chips" id="sv-dealer"></div>
+    </div>
+    <div class="sv-sec">
+      <div class="sv-sec-title">핸디</div>
+      <div class="sv-chips" id="sv-handi"></div>
+    </div>
+    <div class="sv-table" id="sv-table"></div>
+    <button class="sv-delete" id="sv-delete" onclick="removeCurrentSession()">이 세션 삭제</button>
+  </div>
 </div>
 
 <div class="toolbar-fixed">
   <div class="toolbar-inner">
     <div class="toolbar-row">
-      <button onclick="exportData()">기록 저장하기</button>
-      <button onclick="document.getElementById('import-file').click()">기록 불러오기</button>
-      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
-    </div>
-    <div class="toolbar-row">
-      <button class="btn-action btn-action-share" onclick="shareImage()">
+      <button class="btn-action btn-action-share" onclick="shareImage(this)">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         최종 정산 공유
       </button>
-      <button class="btn-action" onclick="resetAll()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-        전체 초기화
-      </button>
+      <button class="btn-more" id="more-btn" onclick="toggleMoreMenu(event)" aria-haspopup="true" aria-expanded="false">⋯ 더보기</button>
     </div>
   </div>
+  <div class="more-menu" id="more-menu" role="menu">
+    <button role="menuitem" onclick="closeMoreMenu(); exportData()">기록 저장하기</button>
+    <button role="menuitem" onclick="closeMoreMenu(); document.getElementById('import-file').click()">기록 불러오기</button>
+    <button role="menuitem" class="more-danger" onclick="closeMoreMenu(); resetAll()">전체 초기화</button>
+  </div>
+  <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
 </div>
 
 </div>
 <div class="footer-spacer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 전체 초기화 확인 모달 -->
 <div class="modal-overlay" id="reset-modal">
   <div class="modal-box">
     <div class="modal-title">⚠️ 전체 초기화</div>
     <div class="modal-desc">
-      모든 기록(참가자, 세션, 비용, 자동완성 이름)이 <strong>영구 삭제</strong>됩니다.<br>
+      모든 기록(참가 명단, 세션, 비용, 자동완성 이름)이 <strong>영구 삭제</strong>됩니다.<br>
       이 동작은 되돌릴 수 없어요.<br><br>
       정말 초기화하시겠어요?
     </div>
@@ -1361,7 +1498,7 @@ let state = {
   date: new Date().toISOString().split('T')[0],
   participants: [], // [{id, name}] - 오늘 참가자 (id는 세션 entries 키로 사용)
   playerHistory: [], // [name] - 자동완성용 이전 사용 이름들
-  sessions: [], // [{id, name, entries: {playerId: {buyin, remain}}}]
+  sessions: [], // [{id, name, players: [playerId], dealer: playerId|null, entries: {playerId: {buyin, remain(null=미입력)}}}]
   expenses: []  // [{id, name, amount}] - 비용 통합 (대관료, 식음료비 등)
 };
 
@@ -1377,11 +1514,161 @@ function fmtKor(n) {
   if (Number.isInteger(man)) return man.toLocaleString('ko-KR') + '만';
   return (Math.round(man * 10) / 10).toLocaleString('ko-KR') + '만';
 }
-// 세션 바인/남은 금액 불일치 경고 문구 (차이 금액 + 방향 포함)
-function sessionDiffText(totalBuyin, totalRemain) {
-  const diff = totalRemain - totalBuyin; // 남은 - 바인
-  const dir = diff > 0 ? '남은 금액이 많음' : '남은 금액이 부족';
-  return `* 바인과 남은 금액이 ${fmtKor(Math.abs(diff))} 차이나요 (${dir})`;
+// 원 → "N만" (원 단위까지 정확히: 451000 → "45.1만", 37800 → "3.78만", 0 → "0")
+function fmtMan(n) {
+  if (!n) return '0';
+  const man = parseFloat((Math.round(n) / 10000).toFixed(4));
+  return man.toLocaleString('ko-KR', { maximumFractionDigits: 4 }) + '만';
+}
+// 부호 붙인 "N만" (+45.1만 / −5만 / 0)
+function fmtSignedMan(n) { return n > 0 ? '+' + fmtMan(n) : n < 0 ? '−' + fmtMan(-n) : '0'; }
+
+// ===== 데이터 변환 (specs/ledger-meeting-session.md R4) =====
+// 로드·원격 스냅샷·JSON 불러오기가 모두 이 함수를 거친다. 메모리에서만 바꾸고, 문서에는 다음 저장 때 반영된다.
+// session.players = 핸디(참가자 id 목록), session.dealer = 전담 딜러 id | null(딜러+플레이),
+// entries[pid].remain = null이면 미입력, 숫자면 입력값(원, 0 포함)
+function newSession(name) { return { id: uid(), name, entries: {}, players: [], dealer: null }; }
+function normalizeState(st) {
+  st = (st && typeof st === 'object') ? st : {};
+  // 구버전: playerPool + participants[id] → participants[{id,name}]
+  if (st.playerPool && Array.isArray(st.participants) && typeof st.participants[0] === 'string') {
+    st.participants = st.participants.map(pid => st.playerPool.find(p => p.id === pid)).filter(Boolean);
+    st.playerHistory = st.playerPool.map(p => p.name);
+    delete st.playerPool;
+  }
+  if (!Array.isArray(st.participants)) st.participants = [];
+  if (!Array.isArray(st.playerHistory)) st.playerHistory = [];
+  // 구버전: venue/food → expenses
+  if (!Array.isArray(st.expenses)) {
+    st.expenses = [];
+    if (Array.isArray(st.venue)) st.expenses.push(...st.venue);
+    if (Array.isArray(st.food)) st.expenses.push(...st.food);
+    delete st.venue; delete st.food;
+  }
+  if (!Array.isArray(st.sessions) || st.sessions.length === 0) st.sessions = [newSession('세션 1')];
+  const ids = st.participants.map(p => p.id);
+  st.sessions.forEach(s => {
+    if (!s.entries || typeof s.entries !== 'object') s.entries = {};
+    if (!Array.isArray(s.players)) {
+      // 기존 데이터: 바인이나 남은 칩이 있는 참가자를 핸디로 (딜러는 없음 = 딜러+플레이)
+      s.players = ids.filter(pid => {
+        const e = s.entries[pid];
+        return !!e && ((Number(e.buyin) || 0) > 0 || (Number(e.remain) || 0) > 0);
+      });
+    }
+    s.players = s.players.filter((pid, i, arr) => ids.includes(pid) && arr.indexOf(pid) === i);
+    if (s.dealer === undefined || !ids.includes(s.dealer)) s.dealer = null;
+    if (s.dealer && !s.players.includes(s.dealer)) s.players.push(s.dealer);
+    s.players.forEach(pid => {
+      const e = s.entries[pid] || (s.entries[pid] = { buyin: 0, remain: null });
+      e.buyin = Number(e.buyin) || 0;
+      // 기존 remain 값(0 포함)은 그대로 입력된 값으로 본다
+      e.remain = (e.remain === null || e.remain === undefined || e.remain === '') ? null : (Number(e.remain) || 0);
+    });
+  });
+  return st;
+}
+
+// 세션 검증 상태 (R5): 핸디 없음 → N명 미입력 → ⚠ N만 부족/초과 → ✓ 정산 일치
+function sessionCheck(s) {
+  let buyin = 0, remain = 0, missing = 0;
+  s.players.forEach(pid => {
+    const e = s.entries[pid] || { buyin: 0, remain: null };
+    buyin += e.buyin || 0;
+    if (e.remain === null) missing++; else remain += e.remain;
+  });
+  let kind = 'ok', text = '✓ 정산 일치';
+  if (s.players.length === 0) { kind = 'empty'; text = '핸디 없음'; }
+  else if (missing > 0) { kind = 'missing'; text = missing + '명 미입력'; }
+  else if (buyin !== remain) { kind = 'diff'; text = '⚠ ' + fmtMan(Math.abs(remain - buyin)) + (remain > buyin ? ' 초과' : ' 부족'); }
+  return { kind, text, buyin, remain, missing };
+}
+// 그 세션에 바인 또는 남은 칩이 입력된 핸디인지 (핸디·명단에서 뺄 수 없음)
+function hasAmount(s, pid) {
+  const e = s.entries[pid];
+  return s.players.includes(pid) && !!e && ((e.buyin || 0) > 0 || e.remain !== null);
+}
+
+// ===== 최종 정산 계산 (R6) — 화면과 검증이 같은 함수를 쓴다 =====
+function computeSettlement(st) {
+  const ps = st.participants;
+  const stat = {};
+  ps.forEach(p => { stat[p.id] = { pnl: 0, dealerPnl: 0 }; });
+  const excluded = []; // 미입력이 남아 합산에서 뺀 세션 이름
+  st.sessions.forEach(s => {
+    const chk = sessionCheck(s);
+    if (chk.kind === 'empty') return;
+    if (chk.kind === 'missing') { excluded.push(s.name); return; } // 입력이 끝난 세션만 합산
+    s.players.forEach(pid => {
+      if (!stat[pid]) return;
+      const e = s.entries[pid];
+      const v = e.remain - e.buyin;
+      stat[pid].pnl += v;
+      if (s.dealer === pid) stat[pid].dealerPnl += v;
+    });
+  });
+  ps.forEach(p => {
+    const x = stat[p.id];
+    x.game = x.pnl * 0.5; // 게임 결과: 딜러로 얻은 손익도 50%
+    // 비용 분담 기준: 딜러를 본 세션들의 손익을 뺀 칩 손익의 50% (딜러 세션 손익 합이 음수면 빼지 않음, D4)
+    x.basis = (x.pnl - Math.max(0, x.dealerPnl)) * 0.5;
+  });
+
+  const totalExpense = st.expenses.reduce((s, e) => s + e.amount, 0);
+  // 결제자별 환급액 (실제 결제한 금액 — 정확히 보장)
+  const paymentRefund = {};
+  ps.forEach(p => { paymentRefund[p.id] = 0; });
+  st.expenses.forEach(e => {
+    if (e.payerId && paymentRefund[e.payerId] !== undefined) paymentRefund[e.payerId] += e.amount;
+  });
+  const totalRefund = Object.values(paymentRefund).reduce((s, v) => s + v, 0);
+
+  // ===== 비용 분담 (기존 renderSummary 알고리즘 그대로, 기준값만 '비용 분담 기준') =====
+  const basisPlayers = ps.filter(p => stat[p.id].basis > 0);
+  const totalBasis = basisPlayers.reduce((s, p) => s + stat[p.id].basis, 0);
+  const expenseShare = {};
+  ps.forEach(p => { expenseShare[p.id] = 0; });
+  let surplus = 0;
+  if (totalBasis > 0 && totalRefund > 0) {
+    // 1) 비율대로 1000원 단위 반올림
+    basisPlayers.forEach(p => {
+      expenseShare[p.id] = Math.round(totalRefund * (stat[p.id].basis / totalBasis) / 1000) * 1000;
+    });
+    let collected = basisPlayers.reduce((sum, p) => sum + expenseShare[p.id], 0);
+    // 2) 모자라면 올림: 기준 큰 사람부터 1000원씩 추가
+    const ordered = [...basisPlayers].sort((a, b) => stat[b.id].basis - stat[a.id].basis);
+    let i = 0, guard = 0;
+    while (collected < totalRefund && guard < 100000) {
+      expenseShare[ordered[i % ordered.length].id] += 1000;
+      collected += 1000;
+      i++; guard++;
+    }
+    // 3) 초과분은 가장 많이 결제한 사람에게 환급
+    surplus = collected - totalRefund;
+    if (surplus > 0) {
+      let topPayer = null, max = 0;
+      ps.forEach(p => { if (paymentRefund[p.id] > max) { max = paymentRefund[p.id]; topPayer = p.id; } });
+      if (topPayer) paymentRefund[topPayer] += surplus;
+    }
+  }
+
+  const rows = ps.map(p => {
+    const x = stat[p.id];
+    const share = expenseShare[p.id], refund = paymentRefund[p.id];
+    return { id: p.id, name: p.name, pnl: x.pnl, game: x.game, basis: x.basis, share, refund, final: x.game - share + refund };
+  });
+  return { rows, totalExpense, totalRefund, unpaidExpense: totalExpense - totalRefund, surplus, totalBasis, excluded };
+}
+
+// ===== 토스트 =====
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
 // ===== 날짜 헬퍼 (로컬 시간 기준, UTC 버그 방지) =====
@@ -1539,7 +1826,7 @@ function toggleLock() {
   if (roomLocked) {
     setLocked(false); // 열어주기 — 되돌리기 쉬우므로 확인창 없음
   } else {
-    if (confirm('이 방을 잠글까요? 다른 사람은 더 이상 수정할 수 없어요.')) setLocked(true);
+    if (confirm('이 모임을 잠글까요? 다른 사람은 더 이상 수정할 수 없어요.')) setLocked(true);
   }
 }
 
@@ -1560,18 +1847,24 @@ function subscribeRoom() {
   unsubscribeRoom();
   if (!roomId) return;
   const subscribedId = roomId;
-  roomUnsub = roomRef().onSnapshot(snap => {
+  // includeMetadataChanges: 캐시와 서버본이 같아도 "서버 확인" 이벤트를 받아 roomServerSynced를 켠다
+  roomUnsub = roomRef().onSnapshot({ includeMetadataChanges: true }, snap => {
     if (roomId !== subscribedId) return; // 이미 다른 화면으로 이동함
-    if (!snap.exists) return;
+    if (!snap.metadata.fromCache) roomServerSynced = true; // 서버본을 한 번이라도 받음 (없는 세션 판단용)
+    if (!snap.exists) { checkMissingSession(); return; }
     const data = snap.data();
     roomHostUid = data.hostUid || null;
     roomLocked = data.locked !== false; // 필드 없으면 잠김으로 간주 (R1)
     recomputeRole();
     if (snap.metadata.hasPendingWrites) return; // 내가 방금 쓴 변경은 무시(루프 방지)
+    if (saveTimer) return; // 내 입력이 아직 저장 대기 중이면 원격본으로 덮지 않는다 (입력값·포커스 보호)
     if (data.state) {
+      const next = normalizeState(data.state);
+      next.date = roomId; // 날짜는 항상 doc ID에서 파생
+      // 내용이 같으면 다시 그리지 않는다 (내 저장의 서버 확인 스냅샷 등)
+      if (JSON.stringify(next) === JSON.stringify(state)) { checkMissingSession(); return; }
       applyingRemote = true;
-      state = data.state;
-      state.date = roomId; // 날짜는 항상 doc ID에서 파생
+      state = next;
       try { render(); } finally { applyingRemote = false; }
     }
   }, err => console.error('구독 오류', err));
@@ -1588,7 +1881,7 @@ async function createGame() {
     if (!auth.currentUser) return; // redirect로 페이지를 떠나는 중
   }
   if (auth.currentUser.email !== HOST_EMAIL) {
-    alert('\ub9c8\uc2a4\ud130 \uacc4\uc815(' + HOST_EMAIL + ')\ub9cc \uc0c8 \uac8c\uc784\uc744 \ub9cc\ub4e4 \uc218 \uc788\uc5b4\uc694.');
+    alert('마스터 계정(' + HOST_EMAIL + ')만 새 모임을 만들 수 있어요.');
     return;
   }
   const today = todayLocal();
@@ -1600,7 +1893,7 @@ async function createGame() {
       date: today,
       participants: [],
       playerHistory: state.playerHistory || [],
-      sessions: [{ id: uid(), name: '세션 1', entries: {} }],
+      sessions: [newSession('세션 1')],
       expenses: []
     };
     await ref.set({
@@ -1621,7 +1914,7 @@ async function createGame() {
 // 항목을 늘리려면 이 배열에 한 줄만 추가하면 된다. category는 구조에만 두고 이번 버전 UI에서는 쓰지 않는다.
 const HOME_ENTRIES = [
   {
-    id: 'games', title: '게임 기록', desc: '지난 정산 목록 · 새 게임 시작',
+    id: 'games', title: '모임 기록', desc: '지난 정산 목록 · 새 모임 시작',
     href: '?lobby', color: 'var(--gold)', category: null,
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'
   },
@@ -1695,6 +1988,7 @@ async function onDateInputChange() {
   input.style.display = 'none';
   if (!newDate || newDate === roomId) return;
   if (!isHost) { alert('마스터만 날짜를 변경할 수 있어요.'); return; }
+  flushSave(); // 대기 중인 입력을 먼저 반영한 뒤 옮긴다
   if (!auth.currentUser) { alert('로그인이 필요해요. 마스터 로그인 후 다시 시도해주세요.'); return; }
 
   // 1) 충돌 확인 (대상 날짜에 이미 기록이 있으면 차단)
@@ -1744,6 +2038,7 @@ async function deleteGame(id, fromLobby) {
   if (!isHost) { alert('마스터만 삭제할 수 있어요.'); return; }
   if (!id) return;
   if (!confirm(formatDateKor(id) + ' 기록을 삭제할까요?\n이 동작은 되돌릴 수 없어요.')) return;
+  if (id === roomId) cancelSave(); // 지운 문서를 대기 중인 저장이 되살리지 않도록
   try {
     await db.collection('rooms').doc(id).delete();
   } catch (e) {
@@ -1846,7 +2141,7 @@ async function loadMoreLobby() {
 function lobbyCard(r, i) {
   const names = r.players.length
     ? r.players.map(n => `<span class="name-chip">${escapeHtml(n)}</span>`).join('')
-    : '<span class="lobby-noname">참가자 없음</span>';
+    : '<span class="lobby-noname">명단 없음</span>';
   return `
     <div class="lobby-card ${i % 2 === 0 ? 'card-a' : 'card-b'}" onclick="enterRoom('${r.id}')">
       <div class="lobby-card-top">
@@ -1866,10 +2161,33 @@ function lobbyCard(r, i) {
 }
 // ===== /Firebase =====
 
+// 저장: localStorage는 바로, Firestore 쓰기는 마지막 편집 후 500ms 디바운스 (ledger-meeting-session R3)
+// 저장 방식은 지금처럼 문서 전체 set(merge) (R4)
+const SAVE_DELAY = 500;
+let saveTimer = null;
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); // 로컬 캐시 유지
-  const canEdit = isHost || roomLocked === false; // R6: 마스터 또는 열린 방이면 저장 가능
-  if (roomId && canEdit && !applyingRemote) {
+  if (!roomId || applyingRemote) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, SAVE_DELAY);
+}
+// 대기 중인 저장을 바로 보낸다 (화면 이동·앱 숨김 때)
+function flushSave() {
+  if (!saveTimer) return;
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  writeRoom();
+}
+// 대기 중인 저장을 버린다 (문서를 지우거나 옮길 때)
+function cancelSave() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
+window.addEventListener('pagehide', flushSave);
+function writeRoom() {
+  const canEdit = isHost || roomLocked === false; // R6: 마스터 또는 열린 모임이면 저장 가능
+  if (roomId && canEdit) {
     roomRef().set({
       hostUid: roomHostUid || (auth.currentUser && auth.currentUser.uid),
       state: state,
@@ -1878,7 +2196,7 @@ function save() {
     }, { merge: true }).catch(e => {
       console.error('저장 오류', e);
       if (e.code === 'permission-denied') {
-        alert('이 방은 잠겨 있어요. 마스터에게 열어달라고 요청해주세요.');
+        alert('이 모임은 잠겨 있어요. 마스터에게 열어 달라고 해 주세요.');
       }
     });
   }
@@ -1887,62 +2205,46 @@ function save() {
 function load() {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (raw) {
-    try {
-      const loaded = JSON.parse(raw);
-      // 구버전 데이터 마이그레이션 (playerPool + participants[id] → participants[{id,name}])
-      if (loaded.playerPool && Array.isArray(loaded.participants) && typeof loaded.participants[0] === 'string') {
-        const newParticipants = loaded.participants
-          .map(pid => loaded.playerPool.find(p => p.id === pid))
-          .filter(Boolean);
-        loaded.playerHistory = loaded.playerPool.map(p => p.name);
-        loaded.participants = newParticipants;
-        delete loaded.playerPool;
-      }
-      if (!loaded.playerHistory) loaded.playerHistory = [];
-      // venue/food → expenses 마이그레이션
-      if (!loaded.expenses) {
-        loaded.expenses = [];
-        if (Array.isArray(loaded.venue)) loaded.expenses.push(...loaded.venue);
-        if (Array.isArray(loaded.food)) loaded.expenses.push(...loaded.food);
-        delete loaded.venue;
-        delete loaded.food;
-      }
-      state = loaded;
-    } catch(e) {}
+    try { state = JSON.parse(raw); } catch (e) {}
   }
-  if (!state.sessions || state.sessions.length === 0) {
-    state.sessions = [{ id: uid(), name: '세션 1', entries: {} }];
-  }
+  state = normalizeState(state); // 구버전 마이그레이션 + 핸디/딜러 변환 (R4)
 }
 
-// ========== Players ==========
+// 지금 편집할 수 있는지 (마스터이거나 열린 모임)
+function canEditNow() { return isHost || roomLocked === false; }
+
+// ========== 참가 명단 ==========
 function addPlayer() {
   const input = document.getElementById('new-player-name');
   const name = input.value.trim();
   if (!name) return;
   if (state.participants.some(p => p.name === name)) {
-    alert('이미 추가된 플레이어예요');
+    alert('이미 명단에 있어요');
     return;
   }
-  const newPlayer = { id: uid(), name };
-  state.participants.push(newPlayer);
+  state.participants.push({ id: uid(), name });
   // 히스토리에 저장 (자동완성용, 최대 30개)
   if (!state.playerHistory.includes(name)) {
     state.playerHistory.unshift(name);
     if (state.playerHistory.length > 30) state.playerHistory.pop();
   }
-  // 모든 세션에 빈 엔트리 추가
-  state.sessions.forEach(s => {
-    if (!s.entries[newPlayer.id]) s.entries[newPlayer.id] = { buyin: 0, remain: 0 };
-  });
   input.value = '';
   save(); render();
 }
 
 function removePlayer(id) {
-  if (!confirm('이 플레이어를 오늘 참가자에서 제외할까요?')) return;
+  // 어느 세션에든 금액이 입력된 사람은 명단에서 뺄 수 없다 (R2)
+  if (state.sessions.some(s => hasAmount(s, id))) {
+    showToast('세션에 금액이 입력된 사람은 명단에서 뺄 수 없어요');
+    return;
+  }
+  if (!confirm('이 사람을 참가 명단에서 뺄까요?')) return;
   state.participants = state.participants.filter(p => p.id !== id);
-  state.sessions.forEach(s => { delete s.entries[id]; });
+  state.sessions.forEach(s => {
+    s.players = s.players.filter(pid => pid !== id);
+    if (s.dealer === id) s.dealer = null;
+    delete s.entries[id];
+  });
   save(); render();
 }
 
@@ -1951,155 +2253,138 @@ function removeFromHistory(name) {
   save(); render();
 }
 
-// ========== Sessions ==========
+// ========== 세션 ==========
+let currentSessionId = null;   // ?session= 값 (세션 화면일 때만)
+let roomServerSynced = false;  // 이 모임의 서버 스냅샷을 받았는지
+
+function currentSession() {
+  return currentSessionId ? (state.sessions.find(s => s.id === currentSessionId) || null) : null;
+}
+function goRoom() { navigate('?room=' + encodeURIComponent(roomId)); }
+function openSession(id) { navigate('?room=' + encodeURIComponent(roomId) + '&session=' + encodeURIComponent(id)); }
+// 주소의 세션이 없으면(삭제됨 등) 서버본을 받은 뒤 모임 화면으로 돌린다
+function checkMissingSession() {
+  if (viewMode !== 'detail' || !currentSessionId || currentSession() || !roomServerSynced) return;
+  setTimeout(() => {
+    if (viewMode === 'detail' && currentSessionId && !currentSession()) {
+      navigate('?room=' + encodeURIComponent(roomId), { replace: true });
+    }
+  }, 0);
+}
+
 function addSession() {
-  const newSession = {
-    id: uid(),
-    name: `세션 ${state.sessions.length + 1}`,
-    entries: {}
-  };
-  state.participants.forEach(p => {
-    newSession.entries[p.id] = { buyin: 0, remain: 0 };
-  });
-  state.sessions.push(newSession);
+  state.sessions.push(newSession(`세션 ${state.sessions.length + 1}`));
   save(); render();
 }
 
-function removeSession(id) {
-  // 첫 번째 세션(세션 1)은 삭제 불가
-  const index = state.sessions.findIndex(s => s.id === id);
-  if (index === 0) {
-    alert('세션 1은 삭제할 수 없어요');
+// 세션 화면 맨 아래 삭제 버튼 (첫 세션은 삭제 불가, D3)
+function removeCurrentSession() {
+  const s = currentSession();
+  if (!s || !canEditNow()) return;
+  if (state.sessions.indexOf(s) === 0) {
+    alert('첫 세션은 삭제할 수 없어요');
     return;
   }
-  if (!confirm('이 세션을 삭제할까요?')) return;
-  state.sessions = state.sessions.filter(s => s.id !== id);
-  save(); render();
-}
-
-function renameSession(id, name) {
-  const s = state.sessions.find(s => s.id === id);
-  if (s) { s.name = name; save(); }
-}
-
-function toggleSession(id) {
-  const s = state.sessions.find(s => s.id === id);
-  if (!s) return;
-  s.collapsed = !s.collapsed;
+  if (!confirm(`${s.name}을(를) 삭제할까요?`)) return;
+  state.sessions = state.sessions.filter(x => x !== s);
   save();
-  renderSessions();
+  navigate('?room=' + encodeURIComponent(roomId), { replace: true });
 }
 
-function updateEntry(sessionId, playerId, field, value) {
-  const s = state.sessions.find(s => s.id === sessionId);
-  if (!s) return;
-  if (!s.entries[playerId]) s.entries[playerId] = { buyin: 0, remain: 0 };
-  s.entries[playerId][field] = parseFloat(value) || 0;
+// 세션 이름: 탭하면 그 자리에서 입력칸으로
+function startRenameSession() {
+  const s = currentSession();
+  if (!s || !canEditNow()) return;
+  const btn = document.getElementById('sv-name');
+  const input = document.getElementById('sv-name-input');
+  input.value = s.name;
+  btn.style.display = 'none';
+  input.style.display = '';
+  input.focus();
+  input.select();
+}
+function finishRenameSession(commit) {
+  const btn = document.getElementById('sv-name');
+  const input = document.getElementById('sv-name-input');
+  if (input.style.display === 'none') return;
+  input.style.display = 'none';
+  btn.style.display = '';
+  const s = currentSession();
+  const name = input.value.trim();
+  if (commit && s && name && name !== s.name) { s.name = name; save(); }
+  renderSessionView();
+}
+function onRenameKey(ev) {
+  if (ev.key === 'Enter') { ev.preventDefault(); finishRenameSession(true); }
+  else if (ev.key === 'Escape') finishRenameSession(false);
+}
+
+// 딜러: "딜러+플레이"(null) 또는 명단 중 한 명. 명단에서 고르면 핸디에 자동 추가 (R3)
+function pickDealer(pid) {
+  const s = currentSession();
+  if (!s || !canEditNow()) return;
+  s.dealer = pid;
+  if (pid && !s.players.includes(pid)) {
+    s.players.push(pid);
+    s.entries[pid] = { buyin: 0, remain: null };
+  }
+  save(); renderSessionView();
+}
+
+// 핸디 켜고 끄기. 금액이 입력된 사람은 끌 수 없고, 딜러를 끄면 딜러+플레이로 (R3)
+function toggleHandi(pid) {
+  const s = currentSession();
+  if (!s || !canEditNow()) return;
+  if (s.players.includes(pid)) {
+    if (hasAmount(s, pid)) { showToast('금액이 입력된 사람은 뺄 수 없어요'); return; }
+    s.players = s.players.filter(x => x !== pid);
+    delete s.entries[pid];
+    if (s.dealer === pid) s.dealer = null;
+  } else {
+    s.players.push(pid);
+    s.entries[pid] = { buyin: 0, remain: null };
+  }
+  save(); renderSessionView();
+}
+
+const BUYIN_STEP = 100000; // 바인 증감 단위 (10만)
+
+// 바인을 10만 단위로 증감 (0 미만 불가)
+function stepBuyin(pid, direction) {
+  const s = currentSession();
+  if (!s || !canEditNow()) return;
+  const e = s.entries[pid];
+  if (!e) return;
+  e.buyin = Math.max(0, (e.buyin || 0) + direction * BUYIN_STEP);
   save();
-  // 입력 포커스 유지를 위해 전체 재렌더 대신 해당 행 손익 + 세션 검증만 갱신
-  updateSessionRowPnl(sessionId, playerId);
-  updateSessionValidation(sessionId);
-  renderSummary();
+  updateSessionRow(s, pid);
+  updateSessionCheck(s);
 }
 
-// 남은 금액을 '만' 단위 입력으로 받아 내부에는 원 단위로 저장 (예: 50 → 500000)
-function updateRemainMan(sessionId, playerId, value) {
-  const s = state.sessions.find(s => s.id === sessionId);
+// 남은 칩 입력: input 이벤트마다 그 줄 손익·검증 바만 갱신 (표를 다시 그리지 않아 포커스 유지), 저장은 디바운스
+function onRemainInput(input) {
+  const s = currentSession();
   if (!s) return;
-  if (!s.entries[playerId]) s.entries[playerId] = { buyin: 0, remain: 0 };
-  s.entries[playerId].remain = (parseFloat(value) || 0) * 10000;
+  const pid = input.dataset.pid;
+  const e = s.entries[pid];
+  if (!e) return;
+  let v = input.value.replace(/[^0-9.]/g, '');
+  const dot = v.indexOf('.');
+  if (dot !== -1) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, '');
+  if (v !== input.value) input.value = v;
+  const num = parseFloat(v);
+  e.remain = (v === '' || isNaN(num)) ? null : Math.round(num * 10000); // 만 단위 입력 → 원
   save();
-  updateSessionRowPnl(sessionId, playerId);
-  updateSessionValidation(sessionId);
-  renderSummary();
+  updateSessionRow(s, pid);
+  updateSessionCheck(s);
 }
-
-const BUYIN_STEP = 100000; // 바인 금액 증감 단위 (10만)
-
-// 바인 금액을 10만 단위로 증감
-function stepBuyin(sessionId, playerId, direction) {
-  const s = state.sessions.find(s => s.id === sessionId);
-  if (!s) return;
-  if (!s.entries[playerId]) s.entries[playerId] = { buyin: 0, remain: 0 };
-  let next = (s.entries[playerId].buyin || 0) + direction * BUYIN_STEP;
-  if (next < 0) next = 0;
-  s.entries[playerId].buyin = next;
-  save();
-  // 한글 표시 갱신
-  const card = document.querySelector(`[data-session="${sessionId}"]`);
-  if (card) {
-    const row = card.querySelector(`[data-row="${playerId}"]`);
-    if (row) {
-      const display = row.querySelector('.buyin-display');
-      if (display) display.textContent = fmtKor(next);
-    }
-  }
-  updateSessionRowPnl(sessionId, playerId);
-  updateSessionValidation(sessionId);
-  renderSummary();
-}
-
-// 특정 행의 손익 셀만 갱신 (포커스 유지)
-function updateSessionRowPnl(sessionId, playerId) {
-  const s = state.sessions.find(s => s.id === sessionId);
-  if (!s) return;
-  const entry = s.entries[playerId] || { buyin: 0, remain: 0 };
-  const pnl = entry.remain - entry.buyin;
-  const cls = pnl > 0 ? 'profit' : pnl < 0 ? 'loss' : 'zero';
-  const card = document.querySelector(`[data-session="${sessionId}"]`);
-  if (!card) return;
-  const row = card.querySelector(`[data-row="${playerId}"]`);
-  if (!row) return;
-  const pnlCell = row.querySelector('[data-label="손익"]');
-  if (pnlCell) {
-    pnlCell.className = cls;
-    pnlCell.dataset.label = '손익';
-    pnlCell.textContent = (pnl > 0 ? '+' : pnl < 0 ? '−' : '') + (pnl !== 0 ? fmtKor(Math.abs(pnl)) : '0');
-  }
-}
-
-// 세션 검증 상태(빨간 테두리/경고)만 갱신
-function updateSessionValidation(sessionId) {
-  const s = state.sessions.find(s => s.id === sessionId);
-  if (!s) return;
-  let totalBuyin = 0, totalRemain = 0;
-  state.participants.forEach(p => {
-    const entry = s.entries[p.id] || { buyin: 0, remain: 0 };
-    totalBuyin += entry.buyin;
-    totalRemain += entry.remain;
-  });
-  const isValid = totalBuyin === totalRemain;
-  const hasAnyValue = totalBuyin > 0 || totalRemain > 0;
-  const showWarning = state.participants.length > 0 && hasAnyValue && !isValid;
-  const showOk = state.participants.length > 0 && hasAnyValue && isValid;
-  const card = document.querySelector(`[data-session="${sessionId}"]`);
-  if (!card) return;
-  card.classList.toggle('invalid', showWarning);
-  const headerLeft = card.querySelector('.session-header > div');
-  let warningEl = card.querySelector('.session-warning');
-  let okEl = card.querySelector('.session-ok');
-  // 불일치 경고
-  if (showWarning) {
-    if (!warningEl && headerLeft) {
-      warningEl = document.createElement('span');
-      warningEl.className = 'session-warning';
-      headerLeft.appendChild(warningEl);
-    }
-    if (warningEl) warningEl.textContent = sessionDiffText(totalBuyin, totalRemain);
-  } else if (warningEl) {
-    warningEl.remove();
-  }
-  // 정산 일치 배지
-  if (showOk) {
-    if (!okEl && headerLeft) {
-      okEl = document.createElement('span');
-      okEl.className = 'session-ok';
-      okEl.textContent = '✓ 정산 일치';
-      headerLeft.appendChild(okEl);
-    }
-  } else if (okEl) {
-    okEl.remove();
-  }
+// 키패드 "다음"(Enter) → 다음 사람의 남은 칩 칸
+function onRemainKey(ev, input) {
+  if (ev.key !== 'Enter') return;
+  ev.preventDefault();
+  const all = Array.from(document.querySelectorAll('#sv-table .sv-remain'));
+  const next = all[all.indexOf(input) + 1];
+  if (next) next.focus(); else input.blur();
 }
 
 // ========== Expenses ==========
@@ -2146,21 +2431,22 @@ function getPlayerName(id) {
 
 function renderParticipantsDisplay() {
   const el = document.getElementById('participants-display');
+  document.getElementById('roster-count').textContent = state.participants.length ? state.participants.length + '명' : '';
   if (state.participants.length === 0) {
-    el.innerHTML = '<div class="empty">아직 참가자가 없어요. 위에서 이름을 입력하고 추가해주세요</div>';
+    el.innerHTML = '<div class="empty">아직 명단이 비어 있어요. 위에서 이름을 입력하고 추가해 주세요</div>';
     return;
   }
   el.innerHTML = state.participants.map(p => `
     <div class="player-chip selected">
       <span>${escapeHtml(p.name)}</span>
-      <button onclick="removePlayer('${p.id}')" title="제외">×</button>
+      <button onclick="removePlayer('${p.id}')" title="명단에서 빼기" aria-label="${escapeHtml(p.name)} 명단에서 빼기">×</button>
     </div>
   `).join('');
 }
 
 function renderPlayerHistory() {
   const datalist = document.getElementById('player-history');
-  // 이미 추가된 참가자는 자동완성에서 제외
+  // 이미 명단에 있는 이름은 자동완성에서 제외
   const availableNames = state.playerHistory.filter(n =>
     !state.participants.some(p => p.name === n)
   );
@@ -2169,89 +2455,117 @@ function renderPlayerHistory() {
   ).join('');
 }
 
-function renderSessions() {
+// 모임 화면의 세션 카드 (R2)
+function renderSessionCards() {
   const el = document.getElementById('sessions-container');
-  el.innerHTML = state.sessions.map((s, index) => {
-    const isFirst = index === 0;
-    const hasParticipants = state.participants.length > 0;
-
-    // 세션 검증: 총 바인 = 총 남은 금액
-    let totalBuyin = 0, totalRemain = 0;
-    state.participants.forEach(p => {
-      const entry = s.entries[p.id] || { buyin: 0, remain: 0 };
-      totalBuyin += entry.buyin;
-      totalRemain += entry.remain;
-    });
-    const isValid = totalBuyin === totalRemain;
-    const hasAnyValue = totalBuyin > 0 || totalRemain > 0;
-    const showWarning = hasParticipants && hasAnyValue && !isValid;
-    const showOk = hasParticipants && hasAnyValue && isValid;
-    const collapsed = !!s.collapsed;
-
+  el.innerHTML = state.sessions.map(s => {
+    const c = sessionCheck(s);
+    const dealer = s.dealer ? '딜러 ' + escapeHtml(getPlayerName(s.dealer)) : '딜러+플레이';
     return `
-    <div class="session-card session-${index % 2 === 0 ? 'even' : 'odd'}${showWarning ? ' invalid' : ''}${collapsed ? ' collapsed' : ''}" data-session="${s.id}">
-      <div class="session-header">
-        <div style="display: flex; align-items: center; flex: 1; flex-wrap: wrap; gap: 4px;">
-          <button class="collapse-toggle" onclick="toggleSession('${s.id}')" title="${collapsed ? '펼치기' : '접기'}">${collapsed ? '▶' : '▼'}</button>
-          <span class="session-name-label">${escapeHtml(s.name)}</span>
-          ${showWarning ? `<span class="session-warning">${sessionDiffText(totalBuyin, totalRemain)}</span>` : ''}
-          ${showOk ? `<span class="session-ok">✓ 정산 일치</span>` : ''}
-        </div>
-        <div class="session-header-actions">
-          <button class="btn-share-session session-share-btn" onclick="shareSession('${s.id}')">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            공유
-          </button>
-          ${isFirst ? '' : `<button class="btn-danger btn-delete-session" onclick="removeSession('${s.id}')">세션 삭제</button>`}
-        </div>
-      </div>
-      <div class="session-body">
-      <table>
-        <thead>
-          <tr>
-            <th>플레이어</th>
-            <th>바인 금액</th>
-            <th>남은 금액</th>
-            <th>손익</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${hasParticipants ? state.participants.map(p => {
-            const entry = s.entries[p.id] || { buyin: 0, remain: 0 };
-            const pnl = entry.remain - entry.buyin;
-            const cls = pnl > 0 ? 'profit' : pnl < 0 ? 'loss' : 'zero';
-            const remainManVal = entry.remain ? entry.remain / 10000 : '';
-            return `
-              <tr data-row="${p.id}">
-                <td data-label="플레이어" class="player-name-cell">${escapeHtml(p.name)}</td>
-                <td data-label="바인 금액">
-                  <div class="buyin-stepper">
-                    <button class="step-btn" onclick="stepBuyin('${s.id}', '${p.id}', -1)">−</button>
-                    <span class="buyin-display">${fmtKor(entry.buyin)}</span>
-                    <button class="step-btn" onclick="stepBuyin('${s.id}', '${p.id}', 1)">+</button>
-                  </div>
-                </td>
-                <td data-label="남은 금액">
-                  <div class="remain-input-wrap">
-                    <input type="number" inputmode="numeric" value="${remainManVal}" placeholder="0" min="0" step="1"
-                       onchange="updateRemainMan('${s.id}', '${p.id}', this.value)">
-                    <span class="unit-suffix">만</span>
-                  </div>
-                </td>
-                <td data-label="손익" class="${cls}">${pnl > 0 ? '+' : pnl < 0 ? '−' : ''}${pnl !== 0 ? fmtKor(Math.abs(pnl)) : '0'}</td>
-              </tr>
-            `;
-          }).join('') : `
-            <tr>
-              <td colspan="4" class="empty" style="padding: 16px;">참가자를 추가하면 입력란이 표시돼요</td>
-            </tr>
-          `}
-        </tbody>
-      </table>
-      </div>
-    </div>
-  `;
+      <div class="sc-card" role="button" tabindex="0" onclick="openSession('${s.id}')" onkeydown="if(event.key==='Enter')openSession('${s.id}')">
+        <span class="sc-main">
+          <span class="sc-name">${escapeHtml(s.name)}</span>
+          <span class="sc-meta">${s.players.length}명 · ${dealer} · 바인 ${fmtMan(c.buyin)}</span>
+        </span>
+        <span class="st-badge st-${c.kind}">${c.text}</span>
+        <span class="sc-chev">›</span>
+      </div>`;
   }).join('');
+}
+
+function pnlClass(v) { return v === null ? 'none' : v > 0 ? 'profit' : v < 0 ? 'loss' : 'zero'; }
+function entryPnl(e) { return e.remain === null ? null : e.remain - e.buyin; }
+
+// 세션 화면 (R3)
+function renderSessionView() {
+  if (!currentSessionId) return;
+  const s = currentSession();
+  const nameBtn = document.getElementById('sv-name');
+  const body = document.getElementById('sv-body');
+  if (!s) {
+    nameBtn.textContent = '불러오는 중…';
+    body.style.display = 'none';
+    document.getElementById('sv-check').className = 'sv-check st-empty';
+    document.getElementById('sv-check').innerHTML = '';
+    checkMissingSession();
+    return;
+  }
+  body.style.display = '';
+
+  // 다시 그려도 입력 중이던 칸의 포커스·커서를 유지
+  const ae = document.activeElement;
+  const focusPid = ae && ae.classList && ae.classList.contains('sv-remain') ? ae.dataset.pid : null;
+  const sel = focusPid ? [ae.selectionStart, ae.selectionEnd] : null;
+
+  if (document.getElementById('sv-name-input').style.display === 'none') nameBtn.textContent = s.name;
+  document.getElementById('sv-delete').style.display = state.sessions.indexOf(s) === 0 ? 'none' : '';
+
+  const ps = state.participants;
+  const dealerOpts = [{ id: null, name: '딜러+플레이' }].concat(ps);
+  document.getElementById('sv-dealer').innerHTML = dealerOpts.map(o => {
+    const on = (s.dealer || null) === o.id;
+    return `<button class="sv-chip dealer${on ? ' on' : ''}" aria-pressed="${on}" onclick="pickDealer(${o.id ? `'${o.id}'` : 'null'})">${escapeHtml(o.name)}</button>`;
+  }).join('');
+  document.getElementById('sv-handi').innerHTML = ps.length
+    ? ps.map(p => {
+        const on = s.players.includes(p.id);
+        return `<button class="sv-chip${on ? ' on' : ''}" aria-pressed="${on}" onclick="toggleHandi('${p.id}')">${on ? '✓ ' : ''}${escapeHtml(p.name)}</button>`;
+      }).join('')
+    : '<div class="sv-hint">모임 화면에서 참가 명단을 먼저 추가해 주세요</div>';
+
+  const rows = ps.filter(p => s.players.includes(p.id));
+  document.getElementById('sv-table').innerHTML = `
+    <div class="sv-row sv-row-head"><span>이름</span><span>바인</span><span>남은 칩</span><span>손익</span></div>
+    ${rows.length ? rows.map(p => {
+      const e = s.entries[p.id];
+      const pnl = entryPnl(e);
+      const val = e.remain === null ? '' : parseFloat((e.remain / 10000).toFixed(4));
+      return `
+      <div class="sv-row" data-pid="${p.id}">
+        <span class="sv-pname"><span>${escapeHtml(p.name)}</span>${s.dealer === p.id ? '<span class="dealer-badge">딜러</span>' : ''}</span>
+        <span class="sv-buyin">
+          <button class="step-btn" aria-label="바인 10만 빼기" onclick="stepBuyin('${p.id}', -1)">−</button>
+          <span class="sv-buyin-val">${fmtMan(e.buyin)}</span>
+          <button class="step-btn" aria-label="바인 10만 더하기" onclick="stepBuyin('${p.id}', 1)">+</button>
+        </span>
+        <span class="sv-remain-wrap">
+          <input class="sv-remain${e.remain === null ? ' missing' : ''}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off"
+            data-pid="${p.id}" value="${val}" placeholder="미입력" aria-label="${escapeHtml(p.name)} 남은 칩"
+            oninput="onRemainInput(this)" onkeydown="onRemainKey(event, this)">
+          <span class="unit-suffix">만</span>
+        </span>
+        <span class="sv-pnl ${pnlClass(pnl)}">${pnl === null ? '—' : fmtSignedMan(pnl)}</span>
+      </div>`;
+    }).join('') : '<div class="sv-empty">위에서 핸디를 골라 주세요</div>'}`;
+
+  updateSessionCheck(s);
+
+  if (focusPid) {
+    const el = document.querySelector(`#sv-table .sv-remain[data-pid="${focusPid}"]`);
+    if (el) {
+      el.focus({ preventScroll: true });
+      try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {}
+    }
+  }
+}
+// 한 줄(바인 표시·손익·미입력 테두리)만 갱신
+function updateSessionRow(s, pid) {
+  const row = document.querySelector(`#sv-table .sv-row[data-pid="${pid}"]`);
+  const e = s.entries[pid];
+  if (!row || !e) return;
+  const pnl = entryPnl(e);
+  row.querySelector('.sv-buyin-val').textContent = fmtMan(e.buyin);
+  const cell = row.querySelector('.sv-pnl');
+  cell.className = 'sv-pnl ' + pnlClass(pnl);
+  cell.textContent = pnl === null ? '—' : fmtSignedMan(pnl);
+  row.querySelector('.sv-remain').classList.toggle('missing', e.remain === null);
+}
+// 검증 바 (R5) — 상태 색은 배경으로 구분
+function updateSessionCheck(s) {
+  const c = sessionCheck(s);
+  const el = document.getElementById('sv-check');
+  el.className = 'sv-check st-' + c.kind;
+  el.innerHTML = `<span>바인 <strong>${fmtMan(c.buyin)}</strong> · 남은 칩 <strong>${fmtMan(c.remain)}</strong></span><strong class="sv-check-status">${c.text}</strong>`;
 }
 
 function renderExpenses() {
@@ -2264,178 +2578,58 @@ function renderExpenses() {
     ).join('');
   payerSelect.value = currentSelected;
 
+  // 목록: 이름 아래 작은 "OO 결제"(누르면 결제자 변경), 오른쪽 금액, 맨 아래 "총 N만" (R2)
   const el = document.getElementById('expense-list');
-  if (state.expenses.length === 0) {
-    el.innerHTML = '<div class="empty" style="padding: 10px;">아직 항목이 없어요</div>';
-  } else {
-    el.innerHTML = state.expenses.map((e, idx) => {
-      // 각 비용 항목의 결제자 드롭다운
-      const payerOptions = '<option value="">결제자 없음</option>' +
-        state.participants.map(p =>
-          `<option value="${p.id}" ${e.payerId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
-        ).join('');
-      return `
-        <div class="expense-item ${idx % 2 === 0 ? 'exp-even' : 'exp-odd'}">
-          <div class="exp-item-name">${escapeHtml(e.name)}</div>
-          <div class="exp-item-half">
-            <select onchange="updateExpensePayer('${e.id}', this.value)">${payerOptions}</select>
-            <span class="exp-item-amount">${fmt(e.amount)}</span>
-          </div>
-          <button class="btn-danger exp-item-del" onclick="removeExpense('${e.id}')">삭제</button>
-        </div>
-      `;
-    }).join('');
-  }
-  // 총 비용 표시
   const total = state.expenses.reduce((s, e) => s + e.amount, 0);
-  document.getElementById('expense-total-value').textContent = fmt(total);
+  const rows = state.expenses.map(e => {
+    const payer = e.payerId ? state.participants.find(p => p.id === e.payerId) : null;
+    const opts = '<option value="">결제자 미지정</option>' + state.participants.map(p =>
+      `<option value="${p.id}"${payer && payer.id === p.id ? ' selected' : ''}>${escapeHtml(p.name)} 결제</option>`
+    ).join('');
+    return `
+      <div class="ex-row">
+        <span class="ex-left">
+          <span class="ex-name">${escapeHtml(e.name)}</span>
+          <span class="ex-payer${payer ? '' : ' none'}">
+            <span>${payer ? escapeHtml(payer.name) + ' 결제' : '결제자 미지정'}<span class="ex-caret"> ▾</span></span>
+            <select aria-label="${escapeHtml(e.name)} 결제자" onchange="updateExpensePayer('${e.id}', this.value)">${opts}</select>
+          </span>
+        </span>
+        <span class="ex-amount">${fmtMan(e.amount)}</span>
+        <button class="exp-item-del ex-del" onclick="removeExpense('${e.id}')" aria-label="${escapeHtml(e.name)} 삭제">×</button>
+      </div>`;
+  }).join('');
+  el.innerHTML = (rows || '<div class="ex-empty">아직 항목이 없어요</div>') +
+    `<div class="ex-total"><span>총</span><strong>${fmtMan(total)}</strong></div>`;
 }
 
+// 최종 정산 (D1): 최종 금액(큰 글씨) + 게임 결과 / 비용 분담 / 결제 환급, 최종 금액 내림차순
 function renderSummary() {
-  // 플레이어별 누적 (모든 세션 합산)
-  const playerStats = {};
-  state.participants.forEach(p => {
-    playerStats[p.id] = { buyin: 0, remain: 0, pnl: 0, actualPnl: 0 };
-  });
-  state.sessions.forEach(s => {
-    state.participants.forEach(p => {
-      const e = s.entries[p.id] || { buyin: 0, remain: 0 };
-      playerStats[p.id].buyin += e.buyin;
-      playerStats[p.id].remain += e.remain;
-    });
-  });
-  state.participants.forEach(p => {
-    playerStats[p.id].pnl = playerStats[p.id].remain - playerStats[p.id].buyin;
-    // 실제 손익은 50% 적용
-    playerStats[p.id].actualPnl = playerStats[p.id].pnl * 0.5;
-  });
-
-  const totalExpense = state.expenses.reduce((s, e) => s + e.amount, 0);
-
-  // 결제자별 환급액 (실제 결제한 금액 — 정확히 보장)
-  const paymentRefund = {};
-  state.participants.forEach(p => { paymentRefund[p.id] = 0; });
-  state.expenses.forEach(e => {
-    if (e.payerId && paymentRefund[e.payerId] !== undefined) {
-      paymentRefund[e.payerId] += e.amount;
-    }
-  });
-  // 환급 대상 총액 (결제자가 지정된 비용만) / 미지정 비용
-  const totalRefund = Object.values(paymentRefund).reduce((s, v) => s + v, 0);
-  const unpaidExpense = totalExpense - totalRefund;
-
-  // 흑자 플레이어 풀 (실제 손익 기준)
-  const profitPlayers = state.participants.filter(p => playerStats[p.id].actualPnl > 0);
-  const totalProfit = profitPlayers.reduce((s, p) => s + playerStats[p.id].actualPnl, 0);
-
-  // ===== 비용 분담 (합계 정합성 + 결제자 우선) =====
-  const expenseShare = {};
-  state.participants.forEach(p => { expenseShare[p.id] = 0; });
-  let collected = 0;
-  let surplus = 0;
-  if (totalProfit > 0 && totalRefund > 0) {
-    // 1) 비율대로 1000원 단위 반올림
-    profitPlayers.forEach(p => {
-      const raw = totalRefund * (playerStats[p.id].actualPnl / totalProfit);
-      expenseShare[p.id] = Math.round(raw / 1000) * 1000;
-    });
-    collected = profitPlayers.reduce((sum, p) => sum + expenseShare[p.id], 0);
-    // 2) 모자라면 올림: 흑자 비율 큰 사람부터 1000원씩 추가
-    const ordered = [...profitPlayers].sort((a, b) =>
-      playerStats[b.id].actualPnl - playerStats[a.id].actualPnl
-    );
-    let i = 0;
-    let guard = 0;
-    while (collected < totalRefund && guard < 100000) {
-      const p = ordered[i % ordered.length];
-      expenseShare[p.id] += 1000;
-      collected += 1000;
-      i++; guard++;
-    }
-    // 3) 초과분(surplus)은 결제자에게 환급(가장 많이 낸 결제자)
-    surplus = collected - totalRefund; // >= 0
-    if (surplus > 0) {
-      let topPayer = null, max = 0;
-      state.participants.forEach(p => {
-        if (paymentRefund[p.id] > max) { max = paymentRefund[p.id]; topPayer = p.id; }
-      });
-      if (topPayer) paymentRefund[topPayer] += surplus;
-    }
-  }
-
-  // 정산 테이블
-  const tbody = document.getElementById('settlement-body');
-  const summaryEl = document.getElementById('settle-summary');
+  const r = computeSettlement(state);
+  const list = document.getElementById('fs-list');
   if (state.participants.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty">참가자가 없어요</td></tr>';
-    if (summaryEl) summaryEl.innerHTML = '';
+    list.innerHTML = '<div class="empty">참가 명단을 추가하면 정산이 보여요</div>';
   } else {
-    // 모바일 전용 최종 정산 요약 (specs/ledger-mobile-layout.md R2) — 아래 표와 같은 값, 같은 순서
-    if (summaryEl) {
-      summaryEl.innerHTML = state.participants.map(p => {
-        const s = playerStats[p.id];
-        const final = s.actualPnl - expenseShare[p.id] + paymentRefund[p.id];
-        const cls = final > 0 ? 'profit' : final < 0 ? 'loss' : 'zero';
-        const kor = final !== 0 ? (final > 0 ? '+' : '−') + fmtKor(Math.abs(final)) : '';
-        return `<div class="ss-row"><span class="ss-name">${escapeHtml(p.name)}</span><span class="ss-amount ${cls}">${final > 0 ? '+' : ''}${fmt(final)}${kor ? `<span class="ss-kor">${kor}</span>` : ''}</span></div>`;
-      }).join('');
-    }
-    tbody.innerHTML = state.participants.map((p, idx) => {
-      const s = playerStats[p.id];
-      const share = expenseShare[p.id];
-      const refund = paymentRefund[p.id];
-      const final = s.actualPnl - share + refund;
-      const cls = final > 0 ? 'profit' : final < 0 ? 'loss' : 'zero';
-      const pnlCls = s.actualPnl > 0 ? 'profit' : s.actualPnl < 0 ? 'loss' : 'zero';
+    list.innerHTML = r.rows.slice().sort((a, b) => b.final - a.final).map(x => {
+      const parts = ['게임 결과 ' + fmtSignedMan(x.game)];
+      if (x.share > 0) parts.push('비용 분담 −' + fmtMan(x.share));
+      if (x.refund > 0) parts.push('결제 환급 +' + fmtMan(x.refund));
       return `
-        <tr class="${idx % 2 === 0 ? 'settle-even' : 'settle-odd'}">
-          <td data-label="플레이어" class="player-name-cell">${escapeHtml(p.name)}</td>
-          <td data-label="바인 합계">${fmt(s.buyin)}</td>
-          <td data-label="남은 금액">${fmt(s.remain)}</td>
-          <td data-label="실제 손익" class="${pnlCls}">${s.actualPnl > 0 ? '+' : ''}${fmt(s.actualPnl)}</td>
-          <td data-label="비용 부담">${share > 0 ? '−' + fmt(share) : '—'}</td>
-          <td data-label="결제 환급">${refund > 0 ? '+' + fmt(refund) : '—'}</td>
-          <td data-label="최종 정산" class="final-cell ${cls}">${final > 0 ? '+' : ''}${fmt(final)}<span class="kor-unit">${final !== 0 ? (final > 0 ? '+' : '−') + fmtKor(Math.abs(final)) : ''}</span></td>
-        </tr>
-      `;
+        <div class="fs-row">
+          <span class="fs-name">${escapeHtml(x.name)}</span>
+          <span class="fs-right">
+            <span class="fs-amount ${pnlClass(x.final)}">${fmtSignedMan(x.final)}</span>
+            <span class="fs-detail">${parts.map(t => `<span class="fs-part">${t}</span>`).join(' / ')}</span>
+          </span>
+        </div>`;
     }).join('');
   }
-
-  // 분담 방식 안내
-  const note = document.getElementById('settlement-note');
-  let noteHtml = '';
-  if (totalRefund > 0 && totalProfit > 0) {
-    const detail = profitPlayers
-      .filter(p => expenseShare[p.id] > 0)
-      .map(p => {
-        const ratio = (playerStats[p.id].actualPnl / totalProfit * 100).toFixed(1);
-        return `${escapeHtml(p.name)}: ${ratio}% (${fmt(expenseShare[p.id])})`;
-      }).join(' · ');
-    noteHtml = `<strong style="color: var(--gold);">비용 분담 방식</strong><br>결제자에게 돌려줄 비용 ${fmt(totalRefund)}원을 흑자 플레이어들이 흑자 비율대로 천 원 단위로 부담합니다. 모자라는 경우 올림 처리해 결제자가 손해 보지 않도록 했어요.<br>${detail}`;
-
-    // 결제자 환급 안내
-    const refunders = state.participants.filter(p => paymentRefund[p.id] > 0);
-    if (refunders.length > 0) {
-      const refundDetail = refunders.map(p => `${escapeHtml(p.name)}: +${fmt(paymentRefund[p.id])}`).join(' · ');
-      noteHtml += `<br><br><strong style="color: var(--gold);">결제 환급</strong><br>${refundDetail}`;
-    }
-    if (surplus > 0) {
-      noteHtml += `<br><span style="color: var(--text-dim);">※ 올림으로 더 걷힌 ${fmt(surplus)}원은 결제자 환급에 포함했어요 (결제자에게 유리하게 처리).</span>`;
-    }
-    if (unpaidExpense > 0) {
-      noteHtml += `<br><br><span style="color: var(--red);">⚠ 결제자 미지정 비용 ${fmt(unpaidExpense)}원은 정산에서 제외했어요. 결제자를 지정하면 자동으로 분담·환급에 반영됩니다.</span>`;
-    }
-  } else if (totalExpense > 0 && totalProfit <= 0) {
-    noteHtml = `<strong style="color: var(--gold);">알림</strong> · 흑자 플레이어가 없어 비용 분담이 계산되지 않았어요. 모두 적자면 결제 비용은 별도 협의가 필요해요.`;
-    if (unpaidExpense > 0) {
-      noteHtml += `<br><span style="color: var(--red);">⚠ 결제자 미지정 비용 ${fmt(unpaidExpense)}원이 있어요.</span>`;
-    }
-  } else if (totalExpense > 0 && totalRefund === 0) {
-    noteHtml = `<span style="color: var(--red);">⚠ 모든 비용에 결제자가 지정되지 않았어요. 결제자를 지정하면 자동으로 분담·환급이 계산돼요.</span>`;
-  } else {
-    noteHtml = `비용을 입력하고 결제자를 지정하면 흑자 플레이어들의 비용 분담이 자동 계산돼요.`;
-  }
-  note.innerHTML = noteHtml;
+  // 경고만 한 줄씩
+  const warns = [];
+  if (r.excluded.length) warns.push(`${r.excluded.map(escapeHtml).join(', ')}에 미입력이 있어 최종 정산에서 뺐어요`);
+  if (r.unpaidExpense > 0) warns.push(`결제자 미지정 비용 ${fmtMan(r.unpaidExpense)}은 정산에서 뺐어요`);
+  if (r.totalRefund > 0 && r.totalBasis <= 0) warns.push('비용을 나눌 흑자인 사람이 없어 비용 분담이 계산되지 않았어요');
+  document.getElementById('fs-warn').innerHTML = warns.map(w => `<div>⚠ ${w}</div>`).join('');
 }
 
 function render() {
@@ -2461,9 +2655,10 @@ function render() {
   }
   renderParticipantsDisplay();
   renderPlayerHistory();
-  renderSessions();
+  renderSessionCards();
   renderExpenses();
   renderSummary();
+  renderSessionView();
 }
 
 function escapeHtml(str) {
@@ -2517,198 +2712,67 @@ async function captureAndShare(element, filename, shareTitle, shareText) {
   return navigator.canShare ? 'downloaded' : 'downloaded-notice';
 }
 
-// ========== 세션별 이미지 공유 ==========
-async function shareSession(sessionId) {
-  const session = state.sessions.find(s => s.id === sessionId);
-  if (!session) return;
-  if (state.participants.length === 0) {
-    alert('참가자가 없어요. 공유할 내용이 없습니다.');
-    return;
-  }
-
-  const card = document.querySelector(`[data-session="${sessionId}"]`);
-  if (!card) return;
-  const btn = card.querySelector('.session-share-btn');
-  const originalBtnHtml = btn ? btn.innerHTML : '';
-  if (btn) { btn.innerHTML = '⏳'; btn.disabled = true; }
-
-  try { await loadHtml2canvas(); }
-  catch (err) {
-    alert(err.message);
-    if (btn) { btn.innerHTML = originalBtnHtml; btn.disabled = false; }
-    return;
-  }
-
-  // 접혀있으면 임시로 펼치기
-  const wasCollapsed = card.classList.contains('collapsed');
-  if (wasCollapsed) card.classList.remove('collapsed');
-
-  // 데스크탑 폭 강제 없이, 폰 화면 그대로의 콤팩트한 폭으로 캡쳐
-  const CAPTURE_WIDTH = 390;
-  const originalCssText = card.style.cssText;
-  const originalBodyOverflow = document.body.style.overflow;
-  const bodyEl = card.querySelector('.session-body');
-  const prevBodyOverflowX = bodyEl ? bodyEl.style.overflowX : '';
-
-  // 화면 밖에서 렌더 (force-desktop-capture 미적용 → 모바일 레이아웃 유지)
-  card.style.width = CAPTURE_WIDTH + 'px';
-  card.style.maxWidth = 'none';
-  card.style.position = 'fixed';
-  card.style.left = '-9999px';
-  card.style.top = '0';
-  card.style.zIndex = '-1';
-  document.body.style.overflow = 'hidden';
-  if (bodyEl) bodyEl.style.overflowX = 'visible'; // 표가 잘리지 않도록
-  card.classList.add('session-capturing');
-
-  const restore = () => {
-    card.style.cssText = originalCssText;
-    document.body.style.overflow = originalBodyOverflow;
-    if (bodyEl) bodyEl.style.overflowX = prevBodyOverflowX;
-    card.classList.remove('session-capturing');
-    if (wasCollapsed) card.classList.add('collapsed');
-  };
-
+// ========== 이미지 공유 (임시 — 전용 카드는 ledger-share-cards.md에서 교체) ==========
+// 화면에 보이는 요소를 폰 폭 그대로 캡처한다
+async function captureElement(el, btn, filename, title, text, ignore) {
+  const originalHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.textContent = '⏳ 생성 중...'; btn.disabled = true; }
   try {
+    await loadHtml2canvas();
+    window.scrollTo(0, 0); // 고정(sticky) 요소가 제자리에 그려지도록
     await new Promise(r => setTimeout(r, 50));
-
-    // 내용이 더 넓으면 그만큼만 확장 (가로로 길어지지 않게)
-    const w = Math.max(CAPTURE_WIDTH, card.scrollWidth);
-    card.style.width = w + 'px';
-
-    const canvas = await html2canvas(card, {
-      backgroundColor: '#ffffff',
+    const canvas = await html2canvas(el, {
+      backgroundColor: '#f4f6fa',
       scale: 2,
-      width: w,
-      windowWidth: CAPTURE_WIDTH,
       logging: false,
-      useCORS: true
+      useCORS: true,
+      ignoreElements: ignore || (() => false)
     });
-
-    restore();
-
-    card.__pendingCanvas = canvas;
-    const safeName = (session.name || '세션').replace(/[\\/:*?"<>|]/g, '_');
-    const filename = `홀덤_${state.date || 'untitled'}_${safeName}.png`;
-    const result = await captureAndShare(
-      card,
-      filename,
-      `홀덤 정산 - ${session.name}`,
-      `홀덤 정산 결과 · ${session.name} (${state.date || ''})`
-    );
-    delete card.__pendingCanvas;
-
+    el.__pendingCanvas = canvas;
+    const result = await captureAndShare(el, filename, title, text);
+    delete el.__pendingCanvas;
     if (result === 'downloaded-notice') {
       setTimeout(() => {
         alert('이미지가 다운로드 되었어요!\n카톡 채팅창에 끌어다 놓으시면 공유 가능합니다.');
       }, 300);
     }
   } catch (err) {
-    restore();
     alert('이미지 생성 실패: ' + err.message);
   } finally {
-    if (btn) { btn.innerHTML = originalBtnHtml; btn.disabled = false; }
+    if (btn) { btn.innerHTML = originalHtml; btn.disabled = false; }
   }
 }
 
-// ========== Image Share (최종 정산 전체) ==========
-async function shareImage() {
+// 세션 결과 공유 (세션 화면 상단 버튼)
+async function shareSession(btn) {
+  const s = currentSession();
+  if (!s) return;
+  if (s.players.length === 0) {
+    alert('핸디가 없어요. 공유할 내용이 없어요.');
+    return;
+  }
+  const safeName = (s.name || '세션').replace(/[\\/:*?"<>|]/g, '_');
+  await captureElement(
+    document.getElementById('session-view'), btn,
+    `홀덤_${state.date || 'untitled'}_${safeName}.png`,
+    `홀덤 정산 - ${s.name}`,
+    `홀덤 정산 결과 · ${s.name} (${state.date || ''})`,
+    n => n.classList && (n.classList.contains('sv-delete') || n.classList.contains('sv-share'))
+  );
+}
+
+// 최종 정산 공유 (모임 화면 하단 버튼)
+async function shareImage(btn) {
   if (state.participants.length === 0) {
-    alert('참가자가 없어요. 정산할 내용이 없습니다.');
+    alert('참가 명단이 없어요. 정산할 내용이 없어요.');
     return;
   }
-
-  const section = document.getElementById('settlement-section');
-  const btn = event.target;
-  const originalText = btn.textContent;
-  btn.textContent = '⏳ 생성 중...';
-  btn.disabled = true;
-
-  try { await loadHtml2canvas(); }
-  catch (err) {
-    alert(err.message);
-    btn.textContent = originalText;
-    btn.disabled = false;
-    return;
-  }
-
-  // 데스크탑 너비로 강제 캡쳐를 위한 임시 스타일 적용
-  const DESKTOP_WIDTH = 1060; // 컨테이너 max-width 1100 - padding 고려
-  const originalCssText = section.style.cssText;
-  const originalBodyOverflow = document.body.style.overflow;
-
-  // 캡쳐용 임시 스타일
-  section.style.width = DESKTOP_WIDTH + 'px';
-  section.style.maxWidth = 'none';
-  section.style.position = 'fixed';
-  section.style.left = '-9999px';
-  section.style.top = '0';
-  section.style.zIndex = '-1';
-  document.body.style.overflow = 'hidden';
-  document.body.classList.add('force-desktop-capture');
-
-  try {
-    // DOM 렌더링 반영 대기
-    await new Promise(resolve => setTimeout(resolve, 50));
-
-    // 1. 정산 섹션을 캔버스로 캡쳐 (데스크탑 너비)
-    const canvas = await html2canvas(section, {
-      backgroundColor: '#ffffff',
-      scale: 2,
-      width: DESKTOP_WIDTH,
-      windowWidth: DESKTOP_WIDTH,
-      logging: false,
-      useCORS: true
-    });
-
-    // 원래 스타일 복원
-    section.style.cssText = originalCssText;
-    document.body.style.overflow = originalBodyOverflow;
-    document.body.classList.remove('force-desktop-capture');
-
-    // 2. Blob 생성
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    const filename = `홀덤정산_${state.date || 'untitled'}.png`;
-    const file = new File([blob], filename, { type: 'image/png' });
-
-    // 3. Web Share API 시도 (모바일에서 OS 공유 시트 → 카톡 선택 가능)
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: '홀덤 정산 결과',
-          text: `홀덤 정산 결과 (${state.date || ''})`
-        });
-        return;
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-        console.warn('Share API 실패, 다운로드로 전환:', err);
-      }
-    }
-
-    // 4. Fallback: 다운로드
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-
-    if (!navigator.canShare) {
-      setTimeout(() => {
-        alert('이미지가 다운로드 되었어요!\n카톡 채팅창에 끌어다 놓으시면 공유 가능합니다.');
-      }, 300);
-    }
-  } catch(err) {
-    // 에러 발생 시에도 스타일 복원
-    section.style.cssText = originalCssText;
-    document.body.style.overflow = originalBodyOverflow;
-    document.body.classList.remove('force-desktop-capture');
-    alert('이미지 생성 실패: ' + err.message);
-  } finally {
-    btn.textContent = originalText;
-    btn.disabled = false;
-  }
+  await captureElement(
+    document.getElementById('settlement-section'), btn,
+    `홀덤정산_${state.date || 'untitled'}.png`,
+    '홀덤 정산 결과',
+    `홀덤 정산 결과 (${state.date || ''})`
+  );
 }
 
 // ========== Import/Export ==========
@@ -2731,27 +2795,8 @@ function importData(event) {
     try {
       const data = JSON.parse(e.target.result);
       if (!data.sessions) throw new Error('형식 오류');
-      // 구버전 호환 마이그레이션
-      if (data.playerPool && Array.isArray(data.participants) && typeof data.participants[0] === 'string') {
-        const newParticipants = data.participants
-          .map(pid => data.playerPool.find(p => p.id === pid))
-          .filter(Boolean);
-        data.playerHistory = data.playerPool.map(p => p.name);
-        data.participants = newParticipants;
-        delete data.playerPool;
-      }
-      if (!data.participants) data.participants = [];
-      if (!data.playerHistory) data.playerHistory = [];
-      // venue/food → expenses 마이그레이션
-      if (!data.expenses) {
-        data.expenses = [];
-        if (Array.isArray(data.venue)) data.expenses.push(...data.venue);
-        if (Array.isArray(data.food)) data.expenses.push(...data.food);
-        delete data.venue;
-        delete data.food;
-      }
-      state = data;
-      if (roomId) state.date = roomId; // 방 안에서는 날짜를 doc ID로 고정
+      state = normalizeState(data); // 구버전 마이그레이션 + 핸디/딜러 변환 (R4)
+      if (roomId) state.date = roomId; // 모임 안에서는 날짜를 doc ID로 고정
       save(); render();
       alert('불러왔어요!');
     } catch(err) {
@@ -2772,16 +2817,34 @@ function closeResetModal() {
 
 function confirmReset() {
   localStorage.removeItem(STORAGE_KEY);
-  state = {
+  state = normalizeState({
     date: roomId || todayLocal(),
     participants: [],
     playerHistory: [],
-    sessions: [{ id: uid(), name: '세션 1', entries: {} }],
+    sessions: [],
     expenses: []
-  };
+  });
   save(); render();
   closeResetModal();
 }
+
+// ===== 하단 "더보기" 메뉴 (D2): 기록 저장/불러오기·전체 초기화 =====
+function toggleMoreMenu(ev) {
+  if (ev) ev.stopPropagation();
+  const m = document.getElementById('more-menu');
+  const open = !m.classList.contains('show');
+  m.classList.toggle('show', open);
+  document.getElementById('more-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeMoreMenu() {
+  const m = document.getElementById('more-menu');
+  if (!m) return;
+  m.classList.remove('show');
+  document.getElementById('more-btn').setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#more-menu') && !e.target.closest('#more-btn')) closeMoreMenu();
+});
 
 // ========== Init / Routing ==========
 document.getElementById('new-player-name').addEventListener('keypress', e => {
@@ -2795,11 +2858,13 @@ document.getElementById('reset-modal').addEventListener('click', e => {
 
 // 현재 URL을 읽어 화면을 그린다 — 첫 로드, pushState 이동, 뒤로/앞으로(popstate) 모두 여기로 온다 (R5)
 function route() {
+  flushSave(); // 이전 화면에서 대기 중이던 저장을 먼저 보낸다
+  closeMoreMenu();
   const params = new URLSearchParams(location.search);
   const nextRoom = params.get('room');
   const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : 'home');
 
-  // 방을 벗어나거나 다른 방으로 가면 이전 방 구독 해제 + 방 상태 초기화
+  // 모임을 벗어나거나 다른 모임으로 가면 이전 모임 구독 해제 + 모임 상태 초기화
   if (roomId && roomId !== nextRoom) {
     unsubscribeRoom();
     roomId = null;
@@ -2809,6 +2874,11 @@ function route() {
   const enteringRoom = nextRoom && nextRoom !== roomId;
   roomId = nextRoom;
   viewMode = nextMode;
+  // 세션 화면: ?room=YYYY-MM-DD&session={id} (ledger-meeting-session R1)
+  currentSessionId = viewMode === 'detail' ? (params.get('session') || null) : null;
+  document.body.classList.toggle('session-mode', !!currentSessionId);
+  const renameInput = document.getElementById('sv-name-input');
+  if (renameInput) { renameInput.style.display = 'none'; document.getElementById('sv-name').style.display = ''; }
 
   // 화면 전환 시 열려 있던 모달·날짜 입력 닫기
   closeResetModal();
@@ -2821,21 +2891,22 @@ function route() {
   if (viewMode === 'detail') {
     document.body.classList.add('detail-mode');
     document.body.classList.remove('lobby-mode', 'home-mode');
-    if (!enteringRoom) return; // 같은 방 그대로 (구독 유지)
+    if (!enteringRoom) { render(); return; } // 같은 모임 안 이동 (구독 유지)
+    roomServerSynced = false;
     load();
     // 캐시가 다른 날짜의 것이면 무시하고 새로 시작 (스냅샷이 곧 덮어씀). playerHistory는 보존.
     if (state.date !== roomId) {
-      state = {
+      state = normalizeState({
         date: roomId,
         participants: [],
         playerHistory: state.playerHistory || [],
-        sessions: [{ id: uid(), name: '세션 1', entries: {} }],
+        sessions: [],
         expenses: []
-      };
+      });
     }
     state.date = roomId;
     render();
-    subscribeRoom(); // 방이 있으면 원격 구독 → 곧 최신본으로 교체
+    subscribeRoom(); // 모임이 있으면 원격 구독 → 곧 최신본으로 교체
   } else if (viewMode === 'lobby') {
     document.body.classList.add('lobby-mode');
     document.body.classList.remove('detail-mode', 'home-mode');
