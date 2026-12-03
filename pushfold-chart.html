@@ -29,7 +29,9 @@
     padding:16px 12px 40px; display:flex; flex-direction:column; align-items:center;
     --hm-pad-top:16px; --hm-pad-x:12px;
   }
-  .wrap{width:100%; max-width:560px;}
+  /* 폰 폭 한 칸 고정 (specs/common-mobile-fixed.md): PC에서는 가운데 480px 칸만, 양옆은 배경색 */
+  body{ max-width:480px; margin:0 auto; }
+  .wrap{width:100%; max-width:480px;}
 
   header{margin:6px 2px 16px;}
   .title{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:24px; color:var(--navy); letter-spacing:-.01em; text-align:center; margin-top:10px;}
@@ -87,18 +89,18 @@
 
   /* ===== 모바일 설정 압축 (specs/pushfold-mobile-layout.md 방안 A) ===== */
   /* 인원·보유 칩은 한 줄 가로 스크롤 — 설정을 바꿔도 결과/차트가 첫 화면에 보이도록 */
-  @media (max-width:600px){
-    #players, #stacks{
-      flex-wrap:nowrap; overflow-x:auto; position:relative;
-      margin:0 -14px; padding:2px 14px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
-    }
-    #players::-webkit-scrollbar, #stacks::-webkit-scrollbar{ display:none; }
-    #players .chip, #stacks .chip{ flex:0 0 auto; white-space:nowrap; }
-    .row{ margin-bottom:10px; }
-    .hint{ margin-top:5px; }
-    header{ margin:0 2px 12px; }
-    .title{ margin-top:0; }
+  /* (폰 폭 고정: 원래 max-width:600px 규칙 — specs/common-mobile-fixed.md) */
+  #players, #stacks{
+    flex-wrap:nowrap; overflow-x:auto; position:relative;
+    margin:0 -14px; padding:2px 14px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
   }
+  #players::-webkit-scrollbar, #stacks::-webkit-scrollbar{ display:none; }
+  #players .chip, #stacks .chip{ flex:0 0 auto; white-space:nowrap; }
+  .row{ margin-bottom:10px; }
+  .hint{ margin-top:5px; }
+  header{ margin:0 2px 12px; }
+  .title{ margin-top:0; }
+
   /* ===== /모바일 설정 압축 ===== */
   /* ===== 공통 상단바 (specs/common-nav-header.md) — index.html의 .hero-banner.hm-topbar와 같은 모양 ===== */
   .hm-topbar{
