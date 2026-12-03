@@ -13,7 +13,7 @@
 | pushfold-mobile-layout.md | 완료 | 폰에서 설정 변경 시 차트가 바로 보이도록 설정 영역 압축(가로 스크롤) 또는 결과 고정 |
 | deal-mobile-input.md | 완료 | 딜 계산기 칩 입력칸 폭 수정(선택자 충돌 추정) + placeholder |
 | common-nav-header.md | 완료 | 홈 외 전 화면 공통 얇은 상단바로 뒤로가기/헤더 통일, 큰 로고 반복 제거 |
-| common-pwa-performance.md | 확정 | 홈 화면 설치(PWA)·렌더 블로킹 제거·Firestore 캐시·목록 20개씩·새로고침 없는 화면 전환 |
+| common-pwa-performance.md | 완료 | 홈 화면 설치(PWA)·렌더 블로킹 제거·Firestore 캐시·목록 20개씩·새로고침 없는 화면 전환 |
 | common-mobile-fixed.md | 확정 | 전 페이지 폰 폭(480px) 한 칸 고정, 데스크톱 레이아웃 제거 |
 | ledger-meeting-session.md | 확정 | 모임(로비)/세션 구조 분리, 세션별 핸디·딜러, 남은 칩 즉시 검증, 딜러 수익 비용 분담 제외 |
 | ledger-share-cards.md | 확정 | 세션 결과 공유·최종 정산 공유 전용 세로 카드로 이미지 공유 교체 |
@@ -23,7 +23,7 @@
 
 | 순서 | 스펙 | 브랜치 | 상태 | 비고 |
 |---|---|---|---|---|
-| 1 | common-pwa-performance.md | feature/pwa-performance | 대기 | |
+| 1 | common-pwa-performance.md | feature/pwa-performance | PR 대기 | 아이폰 실기기 설치·로그인 확인 필요 |
 | 2 | common-mobile-fixed.md | feature/mobile-fixed | 대기 | 1번 머지 후 |
 | 3 | ledger-meeting-session.md | feature/meeting-session | 대기 | 2번 머지 후. 코드 작성 전에 구현 계획을 먼저 보여주고 승인받기 |
 | 4 | ledger-share-cards.md | feature/share-cards | 대기 | 3번 머지 후. 2번에서 남긴 캡처용 CSS 제거 |
@@ -50,6 +50,7 @@
 | `pushfold-chart.html` | Push/Fold 차트 — 핸드 순서 배열 `ORDER`의 SOURCE OF TRUTH |
 | `hand-ranking.html` | Hand Ranking — `ORDER` 최종 169개 배열을 복제해 사용 |
 | `deal-calculator.html` | 딜 계산기 — 보유 칩 기준 상금 분배(간편/ICM), `index.html`과 코드/데이터 공유 없음 |
+| `manifest.webmanifest`, `sw.js`, `icons/` | PWA 설치 정보·서비스 워커(HTML network-first, CDN·아이콘 cache-first)·앱 아이콘 |
 
 ## 관리 규칙
 - 스펙 파일은 기능 단위로 하나씩 만든다. "확정 → 구현 → 완료" 사이클이 끝난 스펙에 큰 요구사항이 새로 붙으면, 같은 파일을 계속 늘리지 말고 새 파일로 분리한다.

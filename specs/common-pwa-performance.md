@@ -1,5 +1,5 @@
 # PWA 설치 + 로딩 속도 개선
-상태: 확정
+상태: 완료
 
 ## 목적 (한 줄)
 홈 화면에 설치해 앱처럼 쓰고, 재실행·화면 이동이 체감상 즉시 되도록 로딩 구조를 정리한다.
@@ -50,17 +50,25 @@
 - D2. 설치된 앱의 마스터 로그인은 redirect 우선 → 실패 시 사파리 안내
 
 ## 완료 조건 (무인 실행 시 스스로 검증할 기준)
-- [ ] 크롬 DevTools Application 탭에서 manifest 오류가 없고, 설치 가능(installable)으로 표시된다
-- [ ] 서비스 워커가 등록되고, 오프라인으로 바꿔 새로고침해도 4개 페이지의 앱 셸이 뜬다
-- [ ] 두 번째 로드에서 Firebase SDK의 `performance.getEntriesByType('resource')` `transferSize`가 0(캐시)이다
-- [ ] 공유 버튼을 누르기 전에는 html2canvas 요청이 없다
-- [ ] 4개 페이지 어디에도 `fonts.googleapis.com` 요청이 없다
-- [ ] 서비스 워커 캐시에 `firestore.googleapis.com` 응답이 없다
-- [ ] 모임 기록 첫 조회가 20개 이하이고, "더 보기"가 다음 20개를 중복 없이 붙인다
-- [ ] 홈 → 모임 기록 → 모임 → 뒤로가기를 할 때 `window`에 심어 둔 테스트 변수가 유지된다 (= 새로고침 없음)
-- [ ] 모임에서 나가면 활성 `onSnapshot` 구독이 0개다
-- [ ] Firebase 권한 구조(마스터 쓰기 / 잠김 시 읽기 전용 / 열림 시 편집)와 `firestore.rules`가 그대로다
-- [ ] 아이폰 실기기에서 설치·실행·마스터 로그인 확인 (사용자에게 요청)
+- [~] 크롬 DevTools Application 탭에서 manifest 오류가 없고, 설치 가능(installable)으로 표시된다 — 설치 조건(name·short_name·start_url·display standalone·192/512 아이콘·fetch 핸들러 있는 SW·보안 출처)은 스크립트로 모두 확인. 작업 환경 브라우저가 DevTools·설치 프롬프트를 지원하지 않아 Application 탭 표시는 사용자 확인 필요
+- [x] 서비스 워커가 등록되고, 오프라인으로 바꿔 새로고침해도 4개 페이지의 앱 셸이 뜬다 — 로컬 서버를 끈 상태에서 `/`, `?lobby`, `?room=…`, Push/Fold, Hand Ranking, 딜 계산기 모두 캐시로 표시
+- [x] 두 번째 로드에서 Firebase SDK의 `performance.getEntriesByType('resource')` `transferSize`가 0(캐시)이다 — 0 확인. 단 gstatic이 Timing-Allow-Origin을 안 보내 첫 로드도 0으로 찍히므로, SW 캐시 적중(`workerStart` > 0, 11~17ms, `hm-static-v1`에 3종 저장)을 함께 확인
+- [x] 공유 버튼을 누르기 전에는 html2canvas 요청이 없다 — 로드 후 리소스 0건, `loadHtml2canvas()` 호출 시에만 요청·SW 캐시
+- [x] 4개 페이지 어디에도 `fonts.googleapis.com` 요청이 없다 — 링크 제거, 웹폰트 이름(Montserrat·Noto Sans KR·Poppins)이 든 font-family 전부 시스템 스택으로 교체
+- [x] 서비스 워커 캐시에 `firestore.googleapis.com` 응답이 없다 — 캐시 전체 목록에 googleapis·firebaseapp 항목 0건 (SW가 허용 목록 외 다른 출처 요청은 가로채지 않음)
+- [x] 모임 기록 첫 조회가 20개 이하이고, "더 보기"가 다음 20개를 중복 없이 붙인다 — 실데이터 8개라 페이지 크기를 3으로 바꿔 검증: 3 → 6 → 8, 중복 0, 마지막에 버튼 숨김
+- [x] 홈 → 모임 기록 → 모임 → 뒤로가기를 할 때 `window`에 심어 둔 테스트 변수가 유지된다 (= 새로고침 없음) — 상단바 ← 목록/← 홈, 브라우저 뒤로/앞으로 모두 유지
+- [x] 모임에서 나가면 활성 `onSnapshot` 구독이 0개다 — 방 안 1개, 방→방 이동 시에도 1개, 목록·홈으로 나가면 0개
+- [x] Firebase 권한 구조(마스터 쓰기 / 잠김 시 읽기 전용 / 열림 시 편집)와 `firestore.rules`가 그대로다 — rules 무변경, isHost·canEdit·save 로직 무변경. 방을 벗어나면 roomId를 비워 다른 화면에서 저장이 나가지 않음
+- [~] 아이폰 실기기에서 설치·실행·마스터 로그인 확인 (사용자에게 요청)
+
+### 검증 메모 (2026-12-03)
+- R4 정렬: 문서 ID(`__name__`) 내림차순은 Firestore 복합 색인이 따로 필요해서(콘솔에서 만들어야 함) 문서 ID와 항상 같은 `state.date` 내림차순으로 조회한다. 실데이터 8개 모두 `state.date` = 문서 ID 확인. 생성·저장·날짜 변경·불러오기 경로가 모두 이 값을 맞춰 쓰므로 결과는 같고, 이후 스키마를 바꿀 때(ledger-meeting-session.md) 이 불변식을 유지해야 한다
+- R3: `enablePersistence`는 v12 compat에서 "곧 deprecated" 경고만 내고 정상 동작(IndexedDB `firestore/[DEFAULT]/holdem-mates/main` 생성 확인). 방 화면은 localStorage 캐시 → Firestore 캐시 스냅샷 → 서버 스냅샷 순으로 그려진다
+- R6: standalone 판별은 `display-mode: standalone` 또는 `navigator.standalone`. redirect 후 돌아왔는데 오류이거나 마스터가 아니면 "마스터 로그인은 사파리에서 해 주세요" 안내 (redirect 전에 sessionStorage 표시를 남겨 판단). 실기기 확인 필요
+- 아이콘: 스페이드 로고를 연한 배경(#f4f6fa) 위 60% 크기로 그려 192·512·180px PNG 생성(`icons/icon-source.svg` 원본 보관). 512는 maskable 겸용
+- 4개 페이지 `theme-color` 메타를 manifest와 같은 #13294B로 통일 (기존 index·딜 계산기는 #EAF1FC) — 사파리 상단 색이 남색으로 바뀜
+- 첫 공유 때는 html2canvas를 내려받는 시간만큼 공유 시트가 늦게 뜬다. iOS에서 공유 시트 대신 다운로드로 넘어가는지 실기기 확인 필요
 
 ## 제외 범위 (이번에 안 하는 것)
 - 레이아웃 변경 (common-mobile-fixed.md)
