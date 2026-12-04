@@ -22,7 +22,7 @@
 | common-color-hierarchy.md | 완료 | 스틸 바탕·흰 상단바·버튼 4단계 색 위계, 잠김 배지 비활성, 새 모임 버튼 위치, 더보기 삭제, 결제자 겹침 버그 |
 | common-zoom-disable.md | 완료 | 전 페이지 더블탭·핀치 확대 차단(viewport·touch-action·iOS 제스처 차단), 버튼 연타·스크롤 유지 |
 | common-zoom-disable.md | 확정 | 전 페이지 더블탭·핀치 확대 차단 (common-mobile-base의 핀치 줌 허용 대체) |
-| auth-member-login.md | 확정 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
+| auth-member-login.md | 완료 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
 | ledger-record-keeper.md | 확정 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
@@ -38,7 +38,7 @@
 | 6 | common-brand-colors.md | feature/brand-colors | 완료 | PR #12 머지 (2026-12-04). 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 | 7 | common-color-hierarchy.md | feature/color-hierarchy | 완료 | PR #13 머지 (2026-12-04) |
 | 8 | common-zoom-disable.md | feature/zoom-disable | 완료 | PR #14 머지 (2026-12-04) |
-| 9 | auth-member-login.md | feature/member-login | 대기 | 큼. 배포 순서(콘솔 수동 작업 포함)를 PR 설명에 안내 |
+| 9 | auth-member-login.md | feature/member-login | PR 대기 | PR #15. 큼. 배포 순서(콘솔 수동 작업 포함)를 PR 설명에 안내 |
 | 10 | ledger-record-keeper.md | feature/record-keeper | 대기 | 9번 머지·규칙 배포 후 진행 |
 
 ### 작업 큐 진행 규칙
