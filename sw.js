@@ -1,11 +1,11 @@
 // 홀덤메이트 서비스 워커 (specs/common-pwa-performance.md R1)
-// - HTML(페이지): network-first → 실패 시 캐시 (배포가 바로 반영되도록)
+// - HTML(페이지)·브랜드 색 토큰(/brand/tokens.css): network-first → 실패 시 캐시 (배포가 바로 반영되도록)
 // - CDN 라이브러리(Firebase SDK, html2canvas)·아이콘: cache-first
 // - Firestore·Firebase Auth 요청은 절대 가로채거나 캐시하지 않는다
 //   (아래 isCdnLib / 같은 출처 조건에 걸리지 않는 요청은 브라우저가 직접 처리)
 //
 // ⚠️ 캐시 구조를 바꾸면 CACHE_VERSION을 올린다 (이전 캐시는 activate 때 삭제됨)
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const PAGE_CACHE = 'hm-pages-' + CACHE_VERSION;
 const STATIC_CACHE = 'hm-static-' + CACHE_VERSION;
 
@@ -15,7 +15,8 @@ const PRECACHE_PAGES = [
   '/pushfold-chart.html',
   '/hand-ranking.html',
   '/deal-calculator.html',
-  '/manifest.webmanifest'
+  '/manifest.webmanifest',
+  '/brand/tokens.css'
 ];
 const PRECACHE_STATIC = [
   '/icons/icon-192.png',
@@ -58,7 +59,8 @@ function isPageRequest(req, url) {
   return req.mode === 'navigate' ||
          url.pathname === '/' ||
          url.pathname.endsWith('.html') ||
-         url.pathname.endsWith('.webmanifest');
+         url.pathname.endsWith('.webmanifest') ||
+         url.pathname === '/brand/tokens.css'; // 색을 바꾸면 바로 반영되도록 (specs/common-brand-colors.md R6)
 }
 
 self.addEventListener('fetch', event => {

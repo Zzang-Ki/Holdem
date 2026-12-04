@@ -18,7 +18,7 @@
 | ledger-meeting-session.md | 완료 | 모임(로비)/세션 구조 분리, 세션별 핸디·딜러, 남은 칩 즉시 검증, 딜러 수익 비용 분담 제외 |
 | ledger-share-cards.md | 완료 | 세션 결과 공유·최종 정산 공유 전용 세로 카드로 이미지 공유 교체 |
 | common-brand-logo.md | 완료 | 새 HM 로고 4종 적용, 공식 브랜드 색으로 recolor |
-| common-brand-colors.md | 개발중 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
+| common-brand-colors.md | 완료 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -30,7 +30,7 @@
 | 3 | ledger-meeting-session.md | feature/meeting-session | 완료 | PR #9 머지 (2026-12-04) |
 | 4 | ledger-share-cards.md | feature/share-cards | 완료 | PR #10 머지 (2026-12-04) |
 | 5 | common-brand-logo.md | feature/brand-logo | 완료 | PR #11 머지 (2026-12-04) |
-| 6 | common-brand-colors.md | feature/brand-colors | 진행중 | 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
+| 6 | common-brand-colors.md | feature/brand-colors | PR 대기 | 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
@@ -45,7 +45,6 @@
 - 스트럭쳐 자동 설계 도우미 — 초안
 - 홈 화면 최근 게임 카드 노출 — 미정, 논의 중
 - 계정별 권한 시스템 (마스터의 계정 등록 권한, 참여자 본인 게임만 목록 노출) — 미정, 규모 큼 (Firestore 스키마 변경 + 보안 규칙 재설계 선행 필요)
-- Push/Fold 차트 팔레트를 홈 화면과 통일 — 미정, 논의 중
 - 핸드 순서 배열(`ORDER`) 공용 파일(`hand-order.js`) 분리 — 미정, 이 배열을 쓰는 3번째 페이지가 생기면 착수 (현재는 `pushfold-chart.html`이 원본, `hand-ranking.html`이 복제본)
 - Hand Ranking 1대1 승률(equity) 표시 — 미정, v1 실사용 후 "고급 정보 접기" 형태로 재검토 (hand-ranking.md 제외 범위)
 

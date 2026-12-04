@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hand Ranking — HoldemMates</title>
-<meta name="theme-color" content="#13294B">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -22,21 +22,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="홀덤메이트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/brand/tokens.css">
 <style>
   :root{
-    --navy:#1F3A5F; --navy-deep:#16294a;
-    --teal:#14919B; --teal-dark:#0B6E77; --teal-soft:#E3F4F5;
-    --green:#14A06A; --green-dark:#0C7A4F; --green-soft:#E4F5EE;
-    --cream:#FBF8F1; --card:#FFFFFF;
-    --ink:#2B3442; --ink-soft:#6B7686;
-    --line:#E5E1D6;
     --radius:14px;
-    /* 레어리티 6색 — 격자 내부 / 범례 / 등급 배지에만 사용 */
-    --t0:#E53E3E; --t1:#F97316; --t2:#A855F7; --t3:#3B82F6; --t4:#10B981; --t5:#9CA3AF;
+    /* 레어리티 6색은 brand/tokens.css의 --viz-rarity-0~5 — 격자 내부 / 범례 / 등급 배지에만 사용 */
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   body{
-    margin:0; background:var(--cream); color:var(--ink);
+    margin:0; background:var(--color-bg); color:var(--color-text);
     font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     padding:16px 12px 40px; display:flex; flex-direction:column; align-items:center;
     --hm-pad-top:16px; --hm-pad-x:12px;
@@ -46,30 +40,30 @@
   .wrap{width:100%; max-width:480px;}
 
   header{margin:6px 2px 16px;}
-  .title{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:24px; color:var(--navy); letter-spacing:-.01em; text-align:center; margin-top:10px;}
-  .t-hand{color:var(--teal);}
+  .title{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:24px; color:var(--color-text); letter-spacing:-.01em; text-align:center; margin-top:10px;}
+  .t-hand{color:var(--color-text);}
 
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(31,58,95,.05);}
+  .card{background:var(--color-surface); border:1px solid var(--color-line); border-radius:var(--radius);
+    padding:14px; margin-bottom:12px; box-shadow:var(--shadow-card);}
 
   .row{margin-bottom:16px;}
   .row:last-child{margin-bottom:0;}
-  .label{font-size:14px; font-weight:700; color:var(--navy); letter-spacing:.06em; margin-bottom:6px;}
-  .hint{font-size:12px; color:var(--ink-soft); margin-top:7px; line-height:1.5;}
+  .label{font-size:14px; font-weight:700; color:var(--color-text); letter-spacing:.06em; margin-bottom:6px;}
+  .hint{font-size:12px; color:var(--color-text-muted); margin-top:7px; line-height:1.5;}
   .chips{display:flex; flex-wrap:wrap; gap:8px;}
   .chip{
-    border:1.5px solid var(--line); background:#fff; color:var(--ink);
+    border:1.5px solid var(--color-line); background:var(--color-surface); color:var(--color-text);
     border-radius:999px; padding:7px 13px; font-size:12px; font-weight:600;
     cursor:pointer; transition:all .12s; user-select:none;
   }
-  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .chip.on{background:var(--color-primary); border-color:var(--color-primary); color:var(--color-on-primary);}
   .chip:active{transform:scale(.95);}
 
   .stats{display:flex; align-items:center; gap:14px; padding:10px 4px 2px;}
-  .stat-main{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:34px; color:var(--teal-dark); line-height:1;}
+  .stat-main{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:34px; color:var(--color-text); line-height:1;}
   .stat-main small{font-size:16px;}
-  .stat-side{font-size:12px; color:var(--ink-soft); line-height:1.5;}
-  .stat-side b{color:var(--navy);}
+  .stat-side{font-size:12px; color:var(--color-text-muted); line-height:1.5;}
+  .stat-side b{color:var(--color-text);}
 
   .grid{
     display:grid; grid-template-columns:repeat(13,1fr); gap:2px;
@@ -78,36 +72,36 @@
   .cell{
     aspect-ratio:1; display:flex; align-items:center; justify-content:center;
     font-size:clamp(7px,2.3vw,11px); font-weight:600; border-radius:4px;
-    color:#fff; cursor:pointer; transition:filter .1s;
+    color:var(--color-text-inverse); cursor:pointer; transition:filter .1s;
   }
-  /* 일반(Common)은 흰 글자 대비가 부족 → 진한 잉크색 사용 */
-  .cell.ink{color:var(--ink);}
+  /* 일반(Common)·백분위 농도처럼 밝은 칸은 흰 글자 대비가 부족 → 진한 글자 */
+  .cell.dark-text{color:var(--color-on-primary);}
   /* 상위 % 하이라이트: 배경색을 덮지 않고 굵은 테두리만 겹쳐 그림 */
-  .cell.hl{outline:2.5px solid var(--navy); outline-offset:-2.5px;}
+  .cell.hl{outline:2.5px solid var(--color-text); outline-offset:-2.5px;}
   .cell.sel{filter:brightness(.78);}
 
   .info{
-    margin-top:10px; min-height:20px; font-size:13px; color:var(--ink);
-    background:var(--teal-soft); border-radius:8px; padding:10px 12px; display:none; line-height:1.7;
+    margin-top:10px; min-height:20px; font-size:13px; color:var(--color-text);
+    background:var(--color-surface-accent); border-radius:8px; padding:10px 12px; display:none; line-height:1.7;
   }
   .info.show{display:block;}
-  .info b{color:var(--teal-dark);}
-  .info .badge{display:inline-block; color:#fff; border-radius:6px; padding:1px 8px; font-size:12px; font-weight:700; vertical-align:1px;}
-  .info .cmt{display:block; margin-top:4px; font-size:12px; color:var(--ink-soft);}
+  .info b{color:var(--color-text);}
+  .info .badge{display:inline-block; color:var(--color-text-inverse); border-radius:6px; padding:1px 8px; font-size:12px; font-weight:700; vertical-align:1px;}
+  .info .cmt{display:block; margin-top:4px; font-size:12px; color:var(--color-text-muted);}
 
-  .legend{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:10px; font-size:12px; color:var(--ink-soft); align-items:center;}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:10px; font-size:12px; color:var(--color-text-muted); align-items:center;}
   .dot{width:11px; height:11px; border-radius:3px; display:inline-block; vertical-align:-1px; margin-right:4px;}
 
-  .note{font-size:12px; color:var(--ink-soft); line-height:1.6; margin-top:4px; padding:0 4px;}
-  .xlink{display:block; text-align:center; margin-top:14px; font-size:12px; color:var(--teal-dark); font-weight:600; text-decoration:underline;}
+  .note{font-size:12px; color:var(--color-text-muted); line-height:1.6; margin-top:4px; padding:0 4px;}
+  .xlink{display:block; text-align:center; margin-top:14px; font-size:12px; color:var(--color-text); font-weight:600; text-decoration:underline;}
 
   /* ===== 공통 상단바 (specs/common-nav-header.md) — index.html의 .hero-banner.hm-topbar와 같은 모양 ===== */
   .hm-topbar{
     position:relative; display:flex; align-items:center; justify-content:center;
     align-self:stretch; min-height:52px; padding:0 16px;
     margin:calc(-1 * var(--hm-pad-top)) calc(-1 * max(var(--hm-pad-x), env(safe-area-inset-right))) 14px calc(-1 * max(var(--hm-pad-x), env(safe-area-inset-left)));
-    background:linear-gradient(160deg, #E8F0FB 0%, #F4F6FA 100%);
-    border-bottom:1px solid #d4dcea;
+    background:var(--color-bg);
+    border-bottom:1px solid var(--color-line);
   }
   .hm-topbar .hm-brand{ display:flex; align-items:center; gap:6px; text-decoration:none; }
   .hm-topbar .hm-logo-horizontal{ width:132px; height:auto; display:block; }
@@ -115,10 +109,10 @@
     position:absolute; top:50%; transform:translateY(-50%);
     left:max(var(--hm-pad-x), env(safe-area-inset-left));
     display:inline-flex; align-items:center; gap:4px; height:40px; padding:0 12px; border-radius:9px;
-    background:#fff; border:1px solid #d4dcea; color:#2563c9;
+    background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text);
     font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size:13px; font-weight:700; text-decoration:none;
   }
-  .hm-topbar .hm-back:hover{ border-color:#2563c9; }
+  .hm-topbar .hm-back:hover{ border-color:var(--color-primary); }
   /* ===== /공통 상단바 ===== */
 </style>
 </head>
@@ -225,12 +219,12 @@ function rangeUpTo(pct){
 /* 등급 경계 — 이 배열 한 줄만 고치면 색칠·범례·정보가 함께 갱신됨 */
 const TIER_BOUNDS = [3, 8, 15, 30, 50, 100];
 const TIERS = [
-  {ko:'신화', en:'Mythic',   color:'var(--t0)', hex:'#E53E3E', ink:false, cmt:'이 핸드에 내 칩 모두하고 내 손모가지를 건다'},
-  {ko:'전설', en:'Legendary',color:'var(--t1)', hex:'#F97316', ink:false, cmt:'묻고 더블로 가!'},
-  {ko:'영웅', en:'Epic',     color:'var(--t2)', hex:'#A855F7', ink:false, cmt:'끝까지 가면 내가 다 이겨'},
-  {ko:'희귀', en:'Rare',     color:'var(--t3)', hex:'#3B82F6', ink:false, cmt:'"이 정도면 나쁘지 않은데?" 하고 들어갔다가 칩 녹는 핸드'},
-  {ko:'고급', en:'Uncommon', color:'var(--t4)', hex:'#10B981', ink:false, cmt:'쌀 때 플랍까지만 보는 핸드'},
-  {ko:'일반', en:'Common',   color:'var(--t5)', hex:'#9CA3AF', ink:true,  cmt:'묻지도 따지지도 말고 Fold'}
+  {ko:'신화', en:'Mythic',   color:'var(--viz-rarity-0)', darkText:false, cmt:'이 핸드에 내 칩 모두하고 내 손모가지를 건다'},
+  {ko:'전설', en:'Legendary',color:'var(--viz-rarity-1)', darkText:false, cmt:'묻고 더블로 가!'},
+  {ko:'영웅', en:'Epic',     color:'var(--viz-rarity-2)', darkText:false, cmt:'끝까지 가면 내가 다 이겨'},
+  {ko:'희귀', en:'Rare',     color:'var(--viz-rarity-3)', darkText:false, cmt:'"이 정도면 나쁘지 않은데?" 하고 들어갔다가 칩 녹는 핸드'},
+  {ko:'고급', en:'Uncommon', color:'var(--viz-rarity-4)', darkText:false, cmt:'쌀 때 플랍까지만 보는 핸드'},
+  {ko:'일반', en:'Common',   color:'var(--viz-rarity-5)', darkText:true,  cmt:'묻지도 따지지도 말고 Fold'}
 ];
 
 /* 등급 판정: 경계선을 넘기 직전까지의 핸드가 그 등급 (상위 N% 레인지와 동일한 기준) */
@@ -243,11 +237,11 @@ function tierRangeText(i){
   return (i===0 ? '~' : TIER_BOUNDS[i-1]+'~') + TIER_BOUNDS[i] + '%';
 }
 
-/* 백분위 농도: --teal 단색 농도 그라데이션 */
+/* 백분위 농도: --color-primary 단색 농도 그라데이션 (흰 바탕과 섞는 비율) — 어느 농도에서도 진한 글자가 읽힌다 */
 function densityStyle(h){
   const t = 1 - topPct(h)/100;               // 1 = 최상위, 0 = 최하위
   const a = 0.08 + 0.92*Math.pow(t, 1.15);
-  return {bg:`rgba(20,145,155,${a.toFixed(3)})`, ink:a < 0.5};
+  return {bg:`color-mix(in srgb, var(--color-primary) ${(a*100).toFixed(1)}%, var(--color-surface))`, darkText:true};
 }
 
 /* 상태 */
@@ -295,18 +289,18 @@ function render(){
   for(let r=0;r<13;r++) for(let c=0;c<13;c++){
     const h=handName(r,c);
     const d=document.createElement('div');
-    let useInk;
+    let darkText;
     if(S.view==='tier'){
       const ti=tierOf(h);
       d.style.background = TIERS[ti].color;
-      useInk = TIERS[ti].ink;
+      darkText = TIERS[ti].darkText;
     } else {
       const ds=densityStyle(h);
       d.style.background = ds.bg;
-      useInk = ds.ink;
+      darkText = ds.darkText;
     }
     d.className='cell'
-      + (useInk?' ink':'')
+      + (darkText?' dark-text':'')
       + (hlRange && hlRange.set.has(h) ? ' hl':'')
       + (S.sel===h ? ' sel':'');
     d.textContent=h;
@@ -318,7 +312,7 @@ function render(){
   const lg=document.getElementById('legend');
   lg.innerHTML = TIERS.map((t,i)=>
     `<span><span class="dot" style="background:${t.color}"></span>${t.ko} (${t.en}) ${tierRangeText(i)}</span>`
-  ).join('') + '<span><span class="dot" style="background:#fff;border:2.5px solid var(--navy)"></span>하이라이트 구간</span>';
+  ).join('') + '<span><span class="dot" style="background:var(--color-surface);border:2.5px solid var(--color-text)"></span>하이라이트 구간</span>';
 
   /* 선택 핸드 정보 */
   const info=document.getElementById('info');
@@ -326,7 +320,7 @@ function render(){
     const h=S.sel, ti=tierOf(h), t=TIERS[ti];
     info.className='info show';
     info.innerHTML =
-      `<b>${h}</b> <span class="badge" style="background:${t.color}${t.ink?';color:var(--ink)':''}">${t.ko} (${t.en})</span><br>` +
+      `<b>${h}</b> <span class="badge" style="background:${t.color}${t.darkText?';color:var(--color-on-primary)':''}">${t.ko} (${t.en})</span><br>` +
       `169개 중 <b>${ORDER_INDEX[h]+1}위</b> · 상위 <b>${fmtPct(topPct(h))}%</b> · ${combosOf(h)}콤보` +
       `<span class="cmt">${t.cmt}</span>`;
   } else {
