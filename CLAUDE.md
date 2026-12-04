@@ -105,3 +105,7 @@
 ## 세션 종료 시
 1. 작업이 끝나면 변경사항을 커밋하고 push까지 완료했는지 확인할 것. 스펙 문서는 초안(WIP) 상태여도 커밋해서 올려둔다.
 2. 커밋하지 않고 남긴 변경사항이 있으면 사용자에게 목록으로 알려줄 것.
+
+## 디자인
+- 색: brand/tokens.css가 유일한 원본. 페이지는 --color-* 역할 토큰만 사용, 색 값 직접 입력 금지. 색 작업 후 python3 brand/check-colors.py 통과 필수 (specs/common-brand-colors.md)
+- 로고: brand/source/ 원본 PNG 4종, 페이지용 파생 파일은 icons/ (brand/build-icons.py로 생성)
