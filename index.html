@@ -1109,6 +1109,7 @@
   .hd-btn.sec{ background:var(--color-secondary); border-color:var(--color-secondary); color:var(--color-on-secondary); }
   .hd-btn.pri{ background:var(--color-primary); border-color:var(--color-primary); color:var(--color-on-primary); }
   .hd-btn.danger{ color:var(--color-negative); border-color:var(--color-negative); background:transparent; }
+  .hd-btn:disabled{ background:var(--color-disabled); border-color:var(--color-line); color:var(--color-on-disabled); cursor:default; } /* 처리 중 (auth-handi-delete R5) */
   .hd-btn:hover{ filter:brightness(.97); }
   .hd-select{ width:100%; }
   .hd-add-row{ display:flex; gap:8px; margin-bottom:16px; }
@@ -2704,7 +2705,8 @@ async function loadHdRooms() {
     hdRooms = snap.docs.map(d => {
       const data = d.data() || {};
       const st = data.state || {};
-      return { id: d.id, participants: Array.isArray(st.participants) ? st.participants : [], handiIds: Array.isArray(data.handiIds) ? data.handiIds : [] };
+      return { id: d.id, participants: Array.isArray(st.participants) ? st.participants : [], handiIds: Array.isArray(data.handiIds) ? data.handiIds : [],
+               keeperHandiIds: Array.isArray(data.keeperHandiIds) ? data.keeperHandiIds : [] };
     });
   } catch (e) {
     console.warn('모임 전체 조회 오류', e);
@@ -2803,6 +2805,7 @@ function renderHandis() {
           <button class="hd-btn" onclick="renameHandi('${h.id}')">이름 변경</button>
           ${acc ? `<button class="hd-btn" onclick="unlinkHandi('${h.id}')">연결 해제</button>
                    <button class="hd-btn sec" onclick="issueReset('${h.id}')">비번 초기화</button>` : ''}
+          <button class="hd-btn danger" onclick="deleteHandi('${h.id}')"${hdBusy ? ' disabled' : ''}>삭제</button>
         </div>
       </div>`;
   }).join('') : '<div class="hd-empty">아직 핸디가 없어요</div>';
@@ -2912,6 +2915,78 @@ async function issueReset(id) {
     document.getElementById('reset-modal-code').textContent = code;
     document.getElementById('reset-modal').hidden = false;
   } catch (e) { alert('비번 초기화 실패: ' + e.message); }
+}
+
+// --- 핸디 삭제 (specs/auth-handi-delete.md) ---
+// 이 핸디가 들어 있는 모임: 참가 핸디 목록·명단·기록 담당 중 어디든 있으면 (R3)
+function roomHasHandi(r, id) {
+  return (r.handiIds || []).includes(id) || (r.keeperHandiIds || []).includes(id) ||
+         (r.participants || []).some(p => p && p.handiId === id);
+}
+// 모임 문서에서 이 핸디를 뺀 결과 — 명단 항목은 지우지 않고 handiId만 null (이름·id 유지 → 정산·세션 참조 그대로)
+function roomWithoutHandi(data, id) {
+  const st = data.state || {};
+  const participants = (Array.isArray(st.participants) ? st.participants : [])
+    .map(p => (p && p.handiId === id) ? Object.assign({}, p, { handiId: null }) : p);
+  return {
+    'state.participants': participants,
+    handiIds: (Array.isArray(data.handiIds) ? data.handiIds : []).filter(x => x !== id),
+    keeperHandiIds: (Array.isArray(data.keeperHandiIds) ? data.keeperHandiIds : []).filter(x => x !== id)
+  };
+}
+// 일괄 쓰기 500건 제한 → 나눠서 커밋 (R3)
+async function commitInChunks(ops) {
+  for (let i = 0; i < ops.length; i += 450) {
+    const batch = db.batch();
+    ops.slice(i, i + 450).forEach(op => op(batch));
+    await batch.commit();
+  }
+}
+async function deleteHandi(id) {
+  if (hdBusy || !isHost) return;
+  const name = handiName(id);
+  // 참가 횟수를 못 불러왔으면 막는다 (R2)
+  if (!hdRooms) { alert('모임 기록을 아직 불러오지 못했어요. 잠시 후 다시 시도해 주세요'); loadHdRooms(); return; }
+  const accs = hdAccounts.filter(a => a.handiId === id);
+  const acc = linkedAccount(id) || accs[0] || null;
+  const n = hdRooms.filter(r => roomHasHandi(r, id)).length;
+  // 확인창 (R2): 계정이 없으면 계정 문장, 모임 0회면 기록 문장을 뺀다
+  const parts = [];
+  if (n && acc) parts.push(`모임 ${n}회 기록에는 이름만 남고, 연결된 계정(${acc.nickname})은 더 이상 기록을 볼 수 없어요.`);
+  else if (n) parts.push(`모임 ${n}회 기록에는 이름만 남아요.`);
+  else if (acc) parts.push(`연결된 계정(${acc.nickname})은 더 이상 기록을 볼 수 없어요.`);
+  if (!confirm(`'${name}' 핸디를 삭제할까요?\n${parts.length ? parts.join('') + '\n' : ''}되돌릴 수 없어요.`)) return;
+
+  hdBusy = true;
+  renderHandis();
+  try {
+    // 순서 (R4): 모임 정리 → 계정 해제 → reset 삭제 → 핸디 삭제. 중간에 실패해도 기록이 깨지지 않는다
+    // 1) 모임: 최신 문서를 다시 읽어서 고친다 (화면의 목록은 오래됐을 수 있음)
+    const roomsSnap = await db.collection('rooms').get();
+    const roomOps = [];
+    roomsSnap.docs.forEach(d => {
+      const data = d.data() || {};
+      const st = data.state || {};
+      const view = { handiIds: data.handiIds, keeperHandiIds: data.keeperHandiIds, participants: Array.isArray(st.participants) ? st.participants : [] };
+      if (roomHasHandi(view, id)) roomOps.push(b => b.update(d.ref, roomWithoutHandi(data, id)));
+    });
+    await commitInChunks(roomOps);
+    // 2) 연결 계정 해제 (기존 [연결 해제]와 같음). 닉네임 문서는 그대로
+    await commitInChunks(accs.map(a => b => b.update(db.collection('accounts').doc(a.uid), { handiId: null, status: 'revoked' })));
+    // 3) 이 핸디의 비번 초기화 코드
+    const resetsSnap = await db.collection('resets').where('handiId', '==', id).get();
+    await commitInChunks(resetsSnap.docs.map(d => b => b.delete(d.ref)));
+    // 4) 핸디
+    await db.collection('handis').doc(id).delete();
+    showToast('삭제했어요');
+  } catch (e) {
+    console.warn('핸디 삭제 실패', e);
+    alert('삭제 실패: ' + e.message);
+  } finally {
+    hdBusy = false;
+    renderHandis();
+    await loadHdRooms(); // 참가 횟수 다시 계산 (핸디 목록은 구독으로 갱신)
+  }
 }
 
 // --- 지난 기록 정리 (R19) ---
