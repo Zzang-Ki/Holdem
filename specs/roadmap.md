@@ -32,7 +32,7 @@
 | 4 | ledger-share-cards.md | feature/share-cards | 완료 | PR #10 머지 (2026-12-04) |
 | 5 | common-brand-logo.md | feature/brand-logo | 완료 | PR #11 머지 (2026-12-04) |
 | 6 | common-brand-colors.md | feature/brand-colors | 완료 | PR #12 머지 (2026-12-04). 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
-| 7 | common-color-hierarchy.md | feature/color-hierarchy | PR 대기 | PR #13 |
+| 7 | common-color-hierarchy.md | feature/color-hierarchy | 완료 | PR #13 머지 (2026-12-04) |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
