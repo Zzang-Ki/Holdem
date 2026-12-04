@@ -1016,7 +1016,91 @@
     body:not(.not-host) .hero-banner.hm-topbar .hm-logo-horizontal{ display:none; }
     body:not(.not-host) .hero-banner.hm-topbar .hm-mark-circle{ display:block; width:28px; height:28px; }
   }
+  body.handis-mode .hero-banner.hm-topbar .hm-back-home{ display:inline-flex; }
   /* ===== /공통 상단바 ===== */
+
+  /* ===== 회원 로그인·핸디 관리 (specs/auth-member-login.md) ===== */
+  #gate-view, #handis-view{ display:none; }
+  body.gate-mode #gate-view{ display:block; }
+  body.gate-mode #lobby-view,
+  body.gate-mode #detail-view,
+  body.gate-mode .toolbar-fixed,
+  body.gate-mode .footer-spacer{ display:none !important; }
+  body.handis-mode #handis-view{ display:block; }
+  body.handis-mode #home-view,
+  body.handis-mode #lobby-view,
+  body.handis-mode #detail-view,
+  body.handis-mode .toolbar-fixed,
+  body.handis-mode .footer-spacer{ display:none !important; }
+  /* 잠김/열림 배지·토글은 숨긴다 (R26 — ledger-record-keeper.md가 대체) */
+  #room-lock-badge, .lock-toggle-btn{ display:none !important; }
+
+  .gate-card{ padding:24px 20px; }
+  .gate-title{ font-size:20px; font-weight:700; color:var(--color-text); margin-bottom:6px; }
+  .gate-desc{ font-size:14px; color:var(--color-text-muted); line-height:1.5; margin-bottom:18px; }
+  .gate-form{ display:flex; flex-direction:column; gap:12px; }
+  .gate-label{ display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:700; color:var(--color-text); }
+  .gate-label input{ width:100%; }
+  .gate-err{ min-height:18px; font-size:13px; font-weight:600; color:var(--color-negative); }
+  .gate-ok{ color:var(--color-positive); }
+  .gate-primary{ height:48px; border:none; border-radius:10px; background:var(--color-strong); color:var(--color-on-strong); font-size:15px; font-weight:700; letter-spacing:0; text-transform:none; }
+  .gate-primary:hover{ color:var(--color-on-strong); filter:brightness(.95); }
+  .gate-primary:disabled{ background:var(--color-disabled); color:var(--color-on-disabled); cursor:default; }
+  .gate-links{ display:flex; flex-direction:column; gap:4px; margin-top:6px; }
+  .gate-link{ min-height:40px; background:transparent; border:none; color:var(--color-text); font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; text-decoration:underline; text-underline-offset:3px; }
+  .gate-link:hover{ color:var(--color-text); }
+  .gate-basic{ height:44px; border-radius:10px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; }
+  .gate-msg{ text-align:center; padding:8px 0 4px; }
+  .gate-msg .gate-title{ margin-bottom:8px; line-height:1.4; }
+  .gate-msg .gate-basic{ margin-top:14px; min-width:140px; }
+
+  .lobby-head-actions{ display:flex; gap:8px; align-items:center; }
+  .lobby-me{ height:40px; padding:0 14px; border-radius:10px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; white-space:nowrap; }
+  .my-info .mi-nick{ font-size:14px; color:var(--color-text-muted); margin-bottom:14px; }
+  .my-info .mi-nick strong{ color:var(--color-text); }
+  .my-info .mi-actions{ display:flex; gap:8px; margin-top:14px; }
+  .my-info .mi-actions > *{ flex:1; }
+
+  /* 명단 추가: 핸디 선택 (R22·R23) */
+  .roster-picker{ margin-bottom:14px; }
+  .roster-picker input{ width:100%; }
+  .roster-options{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; max-height:168px; overflow-y:auto; }
+  .roster-opt{ min-height:40px; padding:0 14px; border-radius:20px; background:var(--color-primary); border:1px solid var(--color-primary); color:var(--color-on-primary); font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; }
+  .roster-opt:hover{ color:var(--color-on-primary); filter:brightness(.95); }
+  .roster-none, .roster-hint{ font-size:12px; color:var(--color-text-muted); }
+  .roster-hint{ margin-top:8px; }
+  body.view-only .roster-picker{ display:none !important; }
+
+  /* 핸디 관리 */
+  .hd-row{ display:flex; flex-direction:column; gap:10px; padding:14px 0; border-top:1px solid var(--color-line); }
+  .hd-row:first-child{ border-top:none; padding-top:0; }
+  .hd-row-top{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .hd-name{ font-size:16px; font-weight:700; color:var(--color-text); }
+  .hd-meta{ font-size:13px; color:var(--color-text-muted); }
+  .hd-meta.linked{ color:var(--color-positive); font-weight:600; }
+  .hd-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .hd-btn{ min-height:40px; padding:0 12px; border-radius:9px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-size:13px; font-weight:700; letter-spacing:0; text-transform:none; }
+  .hd-btn.sec{ background:var(--color-secondary); border-color:var(--color-secondary); color:var(--color-on-secondary); }
+  .hd-btn.pri{ background:var(--color-primary); border-color:var(--color-primary); color:var(--color-on-primary); }
+  .hd-btn.danger{ color:var(--color-negative); border-color:var(--color-negative); background:transparent; }
+  .hd-btn:hover{ filter:brightness(.97); }
+  .hd-select{ width:100%; }
+  .hd-add-row{ display:flex; gap:8px; margin-bottom:16px; }
+  .hd-add-row input{ flex:1; min-width:0; }
+  .hd-empty{ font-size:13px; color:var(--color-text-muted); padding:6px 0; }
+  .hd-cleanup-desc{ font-size:13px; color:var(--color-text-muted); line-height:1.5; margin:-8px 0 12px; }
+  .hd-apply{ width:100%; height:48px; margin-top:8px; border:none; border-radius:10px; background:var(--color-strong); color:var(--color-on-strong); font-size:15px; font-weight:700; letter-spacing:0; text-transform:none; }
+  .hd-apply:hover{ color:var(--color-on-strong); filter:brightness(.95); }
+  .hd-apply:disabled{ background:var(--color-disabled); color:var(--color-on-disabled); }
+
+  /* 비번 초기화 코드 표시 */
+  .hm-modal{ position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.45); }
+  .hm-modal[hidden]{ display:none; }
+  .hm-modal-card{ width:100%; max-width:360px; background:var(--color-surface); border-radius:16px; padding:24px 20px 20px; text-align:center; }
+  .hm-modal-title{ font-size:16px; font-weight:700; color:var(--color-text); margin-bottom:12px; }
+  .reset-code{ font-size:40px; font-weight:800; letter-spacing:8px; color:var(--color-text); font-variant-numeric:tabular-nums; margin:8px 0; }
+  .reset-note{ font-size:14px; color:var(--color-text-muted); line-height:1.5; margin-bottom:16px; }
+  /* ===== /회원 로그인·핸디 관리 ===== */
 
   /* ===== 모임 / 세션 (specs/ledger-meeting-session.md) ===== */
   /* 상태 색 (R5): 배경으로 구분 */
@@ -1232,10 +1316,50 @@
 <div class="container" id="lobby-view">
   <div class="lobby-head">
     <div class="lobby-title">모임 기록</div>
-    <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
+    <div class="lobby-head-actions">
+      <button class="lobby-me" id="lobby-me" onclick="toggleMyInfo()" style="display:none">내 정보</button>
+      <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
+    </div>
+  </div>
+  <!-- 내 정보: 비번 변경·로그아웃 (R8·R21) -->
+  <div class="section my-info" id="my-info" hidden>
+    <div class="section-title">내 정보</div>
+    <div class="mi-nick">닉네임 <strong id="mi-nick"></strong></div>
+    <form class="gate-form" onsubmit="changePassword(); return false;">
+      <label class="gate-label">현재 비밀번호<input type="password" id="mi-cur" autocomplete="current-password"></label>
+      <label class="gate-label">새 비밀번호 (6자 이상)<input type="password" id="mi-new" autocomplete="new-password"></label>
+      <label class="gate-label">새 비밀번호 확인<input type="password" id="mi-new2" autocomplete="new-password"></label>
+      <div class="gate-err" id="mi-err"></div>
+      <button type="submit" class="gate-primary" id="mi-submit">비밀번호 변경</button>
+    </form>
+    <div class="mi-actions">
+      <button class="gate-basic" onclick="memberLogout()">로그아웃</button>
+      <button class="gate-basic" onclick="toggleMyInfo(false)">닫기</button>
+    </div>
   </div>
   <div id="lobby-list"><div class="lobby-loading">불러오는 중…</div></div>
   <button class="lobby-more" id="lobby-more" onclick="loadMoreLobby()" style="display:none">더 보기</button>
+</div>
+
+<!-- ===== 로그인·가입·대기 (specs/auth-member-login.md R11) ===== -->
+<div class="container" id="gate-view">
+  <div class="section gate-card" id="gate-card"></div>
+</div>
+
+<!-- ===== 핸디 관리 (마스터 전용, ?handis — R16~R19) ===== -->
+<div class="container" id="handis-view">
+  <div class="lobby-head"><div class="lobby-title">핸디 관리</div></div>
+  <div id="hd-body"></div>
+</div>
+
+<!-- 비번 초기화 코드 (R18) -->
+<div class="hm-modal" id="reset-modal" role="dialog" aria-modal="true" hidden>
+  <div class="hm-modal-card">
+    <div class="hm-modal-title" id="reset-modal-title"></div>
+    <div class="reset-code" id="reset-modal-code"></div>
+    <div class="reset-note">30분 동안 유효해요.<br>친구에게 이 코드를 알려주고, 로그인 화면의<br>[비번을 잊었어요]에서 새 비번을 정하게 해 주세요.</div>
+    <button class="gate-primary" style="width:100%" onclick="document.getElementById('reset-modal').hidden = true">확인</button>
+  </div>
 </div>
 
 <!-- ===== Detail (상세 화면) ===== -->
@@ -1258,10 +1382,11 @@
 <!-- 참가 명단 -->
 <div class="section">
   <div class="section-title">참가 명단 <span class="section-count" id="roster-count"></span></div>
-  <div class="row" style="margin-bottom: 12px;">
-    <input type="text" id="new-player-name" placeholder="이름 입력" style="flex: 1;" list="player-history">
-    <datalist id="player-history"></datalist>
-    <button class="btn-primary btn-small" onclick="addPlayer()">+ 추가</button>
+  <!-- 명단 추가는 핸디 목록에서 고르기만 한다 (R22·R23) -->
+  <div class="roster-picker">
+    <input type="text" id="roster-search" placeholder="핸디 이름 검색" autocomplete="off" oninput="renderRosterPicker()">
+    <div class="roster-options" id="roster-options"></div>
+    <div class="roster-hint">명단에 없으면 가입 후 마스터 승인이 필요해요</div>
   </div>
   <div class="player-pool" id="participants-display"></div>
 </div>
@@ -1361,8 +1486,8 @@
 // ========== State ==========
 let state = {
   date: new Date().toISOString().split('T')[0],
-  participants: [], // [{id, name}] - 오늘 참가자 (id는 세션 entries 키로 사용)
-  playerHistory: [], // [name] - 자동완성용 이전 사용 이름들
+  participants: [], // [{id, name, handiId}] - 오늘 참가자 (id는 세션 entries 키, handiId는 handis 문서 ID — auth-member-login R4)
+  playerHistory: [], // (사용 안 함 — 명단은 핸디 선택으로만 추가, auth-member-login R22. 옛 문서 호환용으로만 남김)
   sessions: [], // [{id, name, players: [playerId], dealer: playerId|null, entries: {playerId: {buyin, remain(null=미입력)}}}]
   expenses: []  // [{id, name, amount}] - 비용 통합 (대관료, 식음료비 등)
 };
@@ -1568,11 +1693,19 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-// Firestore 로컬 캐시 (specs/common-pwa-performance.md R3) — 다른 Firestore 호출보다 먼저 켜야 한다.
-// 실패(사파리 프라이빗 모드, 다른 탭 충돌 등)해도 경고만 남기고 메모리 캐시로 그대로 진행한다.
-db.enablePersistence({ synchronizeTabs: true })
-  .catch(e => console.warn('Firestore 로컬 캐시 사용 불가 — 메모리 캐시로 진행', e.code || e));
 const auth = firebase.auth();
+// 로컬 검증 전용: localhost에서 localStorage 'hm-emu'가 '1'이면 Firebase 에뮬레이터에 붙는다
+// (실제 데이터 보호 — CLAUDE.md 규칙 11. 배포 사이트에서는 절대 켜지지 않음)
+const USE_EMULATOR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('hm-emu') === '1';
+if (USE_EMULATOR) {
+  db.useEmulator('127.0.0.1', 8080);
+  auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true });
+} else {
+  // Firestore 로컬 캐시 (specs/common-pwa-performance.md R3) — 다른 Firestore 호출보다 먼저 켜야 한다.
+  // 실패(사파리 프라이빗 모드, 다른 탭 충돌 등)해도 경고만 남기고 메모리 캐시로 그대로 진행한다.
+  db.enablePersistence({ synchronizeTabs: true })
+    .catch(e => console.warn('Firestore 로컬 캐시 사용 불가 — 메모리 캐시로 진행', e.code || e));
+}
 const HOST_EMAIL = "iamrlgns@gmail.com"; // 이 계정만 수정 가능(방장)
 
 // 라우팅: ?room=YYYY-MM-DD → 상세 / ?lobby → 리스트 / 파라미터 없음 → 홈
@@ -1580,7 +1713,8 @@ const HOST_EMAIL = "iamrlgns@gmail.com"; // 이 계정만 수정 가능(방장)
 let roomId = null; // 날짜(doc ID)
 let viewMode = 'home';
 let currentUser = null, roomHostUid = null, isHost = false;
-let roomLocked = true; // rooms/{id}.locked — 필드 없으면 잠김으로 간주 (R1)
+let roomLocked = true; // rooms/{id}.locked — 화면에 쓰지 않음 (auth-member-login R26: 편집은 마스터만)
+let roomLockedRaw;      // 문서의 locked 원래 값 (날짜 변경으로 문서를 옮길 때 그대로 승계 — 필드를 지우지 않음)
 let applyingRemote = false; // 원격 반영 중 재저장 방지
 let roomUnsub = null; // 현재 방 onSnapshot 구독 해제 함수 (방을 벗어나면 호출)
 
@@ -1627,34 +1761,356 @@ function hostLogout() { auth.signOut(); }
   });
 })();
 
-// 페이지 로드 시 로그인 세션 복원을 기다렸다가, 세션이 없을 때만 익명 인증을 시도한다.
-// ⚠️ auth.currentUser를 즉시 체크하면 세션 복원 전(null)에 걸려 마스터 세션을 덮어쓸 위험이 있으므로
-//    onAuthStateChanged의 "첫 콜백"에서만 판단한다 (R2, C3 회귀 방지).
+// 로그인 상태는 기기에 유지된다 (Firebase 기본 local persistence — R9). 익명 인증은 쓰지 않는다.
+// ⚠️ 세션 복원 전에는 currentUser가 null이라 "미로그인"으로 오판할 수 있으므로 첫 콜백 전에는 'loading'으로 본다
 let authRestored = false;
 auth.onAuthStateChanged(u => {
+  // 예전 버전이 만든 익명 세션은 정리한다 (R9)
+  if (u && u.isAnonymous) { auth.signOut(); return; }
   currentUser = u;
+  authRestored = true;
   recomputeRole();
-  if (!authRestored) {
-    authRestored = true;
-    if (!u) {
-      auth.signInAnonymously().catch(e => console.warn('익명 인증 실패', e));
-    }
-  }
+  watchAccount();
 });
 
 function recomputeRole() {
   isHost = !!(currentUser && currentUser.email === HOST_EMAIL && currentUser.emailVerified);
   applyPermissionUI();
-  // 리스트 화면이면 '새 게임' 버튼 노출 갱신
-  if (viewMode === 'lobby') {
-    const btn = document.getElementById('lobby-new-game');
-    if (btn) btn.style.display = isHost ? 'flex' : 'none';
+  watchHandis();
+  // 리스트 화면이면 '새 게임'·'내 정보' 버튼 노출 갱신
+  if (viewMode === 'lobby') updateLobbyHeadButtons();
+  if (viewMode === 'home') renderHome(); // 핸디 관리 카드는 마스터에게만 (R16)
+}
+
+// ===== 회원 로그인 (specs/auth-member-login.md) =====
+const MEMBER_EMAIL_DOMAIN = 'members.holdemmates.com';
+let memberAccount = null;        // accounts/{내 uid} 문서 (마스터·미로그인이면 null)
+let memberAccountLoaded = false;
+let accountUnsub = null;
+let authBusy = false;            // 가입·재설정 처리 중 — 계정 문서가 써지기 전 화면이 바뀌지 않게
+let gateMode = 'login';          // 미로그인 화면: login | signup | reset
+let lastMemberKey = '';
+
+function nicknameKey(n) { return String(n || '').trim().toLowerCase(); }
+function isValidNickname(n) { return /^[가-힣A-Za-z0-9]{2,12}$/.test(n); }
+function randomToken(len) {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const buf = new Uint32Array(len);
+  crypto.getRandomValues(buf);
+  return Array.from(buf, v => chars[v % chars.length]).join('');
+}
+// 내부 로그인 이메일 — 닉네임과 무관한 무작위 값, 메일은 보내지 않는다 (R6)
+function internalEmail() { return 'm-' + randomToken(16) + '@' + MEMBER_EMAIL_DOMAIN; }
+
+// loading | anon | master | pending | approved | denied
+function memberStatus() {
+  if (!authRestored) return 'loading';
+  if (isHost) return 'master';
+  if (!currentUser) return 'anon';
+  if (!memberAccountLoaded) return 'loading';
+  const a = memberAccount;
+  if (a && a.status === 'approved' && a.handiId) return 'approved';
+  if (a && a.status === 'pending') return 'pending';
+  return 'denied'; // rejected·revoked·계정 문서 없음(마스터가 아닌 구글 계정 등)
+}
+function canViewRecords() { const st = memberStatus(); return st === 'master' || st === 'approved'; }
+function myHandiId() { return memberStatus() === 'approved' ? memberAccount.handiId : null; }
+
+// 내 계정 문서를 구독한다 — 승인되면 대기 화면이 자동으로 목록으로 바뀐다 (R11)
+function watchAccount() {
+  if (accountUnsub) { accountUnsub(); accountUnsub = null; }
+  memberAccount = null;
+  memberAccountLoaded = false;
+  if (!currentUser || isHost) { memberAccountLoaded = true; onMemberChange(); return; }
+  const uid = currentUser.uid;
+  accountUnsub = db.collection('accounts').doc(uid).onSnapshot(snap => {
+    if (!currentUser || currentUser.uid !== uid) return;
+    if (!snap.exists && snap.metadata.fromCache) return; // 캐시에 없을 뿐일 수 있으니 서버 응답을 기다린다
+    memberAccount = snap.exists ? snap.data() : null;
+    memberAccountLoaded = true;
+    onMemberChange();
+  }, err => {
+    console.warn('계정 구독 오류', err);
+    memberAccount = null;
+    memberAccountLoaded = true;
+    onMemberChange();
+  });
+}
+// 회원 상태(또는 내 핸디)가 바뀌면 지금 화면을 다시 그린다
+function onMemberChange(force) {
+  if (authBusy) return;
+  const key = memberStatus() + ':' + (myHandiId() || '');
+  if (!force && key === lastMemberKey) return;
+  lastMemberKey = key;
+  if (viewMode === 'lobby' || viewMode === 'detail' || viewMode === 'handis') route();
+}
+
+// --- 미로그인 화면 (R11) ---
+function setGateMode(mode) { gateMode = mode; renderGate(); }
+function gateError(msg) { const el = document.getElementById('g-err'); if (el) el.textContent = msg || ''; }
+function setGateBusy(busy, label) {
+  const btn = document.getElementById('g-submit');
+  if (!btn) return;
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.disabled = busy;
+  btn.textContent = busy ? (label || '처리 중…') : btn.dataset.label;
+}
+function gateInput(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+function renderGate() {
+  const el = document.getElementById('gate-card');
+  if (!el) return;
+  const st = memberStatus();
+  if (roomDenied && st === 'approved') {
+    el.innerHTML = `<div class="gate-msg">
+        <div class="gate-title">이 모임은 볼 수 없어요</div>
+        <div class="gate-desc">내가 참가한 모임만 볼 수 있어요</div>
+        <button class="gate-basic" onclick="goLobby()">모임 목록으로</button>
+      </div>`;
+    return;
+  }
+  if (st === 'loading') { el.innerHTML = '<div class="lobby-loading">불러오는 중…</div>'; return; }
+  if (st === 'pending') {
+    el.innerHTML = `<div class="gate-msg">
+        <div class="gate-title">마스터 승인 대기 중이에요</div>
+        <div class="gate-desc">마스터가 승인하면 이 화면이 내 모임 목록으로 바뀌어요</div>
+        <button class="gate-basic" onclick="memberLogout()">로그아웃</button>
+      </div>`;
+    return;
+  }
+  if (st === 'denied') {
+    el.innerHTML = `<div class="gate-msg">
+        <div class="gate-title">기록을 볼 수 없는 계정이에요.<br>마스터에게 문의해 주세요</div>
+        <button class="gate-basic" onclick="memberLogout()">로그아웃</button>
+      </div>`;
+    return;
+  }
+  // 미로그인
+  if (gateMode === 'signup') {
+    el.innerHTML = `
+      <div class="gate-title">가입하기</div>
+      <div class="gate-desc">가입하면 마스터가 승인한 뒤부터 내 모임 기록을 볼 수 있어요</div>
+      <form class="gate-form" onsubmit="memberSignup(); return false;">
+        <label class="gate-label">닉네임 (2~12자, 한글·영문·숫자)<input type="text" id="g-nick" maxlength="12" autocomplete="username" autocapitalize="off"></label>
+        <label class="gate-label">비밀번호 (6자 이상)<input type="password" id="g-pw" autocomplete="new-password"></label>
+        <label class="gate-label">비밀번호 확인<input type="password" id="g-pw2" autocomplete="new-password"></label>
+        <div class="gate-err" id="g-err"></div>
+        <button type="submit" class="gate-primary" id="g-submit">가입하기</button>
+      </form>
+      <div class="gate-links"><button class="gate-link" onclick="setGateMode('login')">이미 가입했어요 · 로그인</button></div>`;
+  } else if (gateMode === 'reset') {
+    el.innerHTML = `
+      <div class="gate-title">비번 다시 정하기</div>
+      <div class="gate-desc">마스터에게 받은 초기화 코드 6자리를 넣고 새 비번을 정해요. 기록은 그대로예요</div>
+      <form class="gate-form" onsubmit="memberReset(); return false;">
+        <label class="gate-label">닉네임<input type="text" id="g-nick" maxlength="12" autocomplete="username" autocapitalize="off"></label>
+        <label class="gate-label">초기화 코드<input type="text" id="g-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+        <label class="gate-label">새 비밀번호 (6자 이상)<input type="password" id="g-pw" autocomplete="new-password"></label>
+        <label class="gate-label">새 비밀번호 확인<input type="password" id="g-pw2" autocomplete="new-password"></label>
+        <div class="gate-err" id="g-err"></div>
+        <button type="submit" class="gate-primary" id="g-submit">새 비번으로 로그인</button>
+      </form>
+      <div class="gate-links"><button class="gate-link" onclick="setGateMode('login')">로그인으로 돌아가기</button></div>`;
+  } else {
+    el.innerHTML = `
+      <div class="gate-title">모임 기록 로그인</div>
+      <div class="gate-desc">모임 기록은 참가한 사람만 볼 수 있어요</div>
+      <form class="gate-form" onsubmit="memberLogin(); return false;">
+        <label class="gate-label">닉네임<input type="text" id="g-nick" maxlength="12" autocomplete="username" autocapitalize="off"></label>
+        <label class="gate-label">비밀번호<input type="password" id="g-pw" autocomplete="current-password"></label>
+        <div class="gate-err" id="g-err"></div>
+        <button type="submit" class="gate-primary" id="g-submit">로그인</button>
+      </form>
+      <div class="gate-links">
+        <button class="gate-link" onclick="setGateMode('signup')">처음이에요? 가입하기</button>
+        <button class="gate-link" onclick="setGateMode('reset')">비번을 잊었어요</button>
+      </div>`;
   }
 }
 
+// 닉네임+비번 로그인 = nicknames/{키}에서 내부 이메일을 찾아 이메일 로그인 (R6)
+async function memberLogin() {
+  const nick = gateInput('g-nick').trim(), pw = gateInput('g-pw');
+  if (!nick || !pw) { gateError('닉네임과 비밀번호를 입력해 주세요'); return; }
+  gateError('');
+  setGateBusy(true, '로그인 중…');
+  try {
+    const snap = await db.collection('nicknames').doc(nicknameKey(nick)).get();
+    if (!snap.exists) throw { code: 'hm/no-nickname' };
+    await auth.signInWithEmailAndPassword(snap.data().email, pw);
+  } catch (e) {
+    console.warn('로그인 실패', e.code || e);
+    gateError(e.code === 'auth/too-many-requests' ? '시도가 너무 많아요. 잠시 후 다시 해 주세요' : '닉네임 또는 비밀번호가 맞지 않아요');
+    setGateBusy(false);
+  }
+}
+
+// 비번 규칙 (R8) — 맞으면 빈 문자열
+function passwordProblem(pw, pw2) {
+  if (pw.length < 6) return '비밀번호는 6자 이상이에요';
+  if (pw !== pw2) return '비밀번호 확인이 달라요';
+  return '';
+}
+
+// 가입 (R10): 닉네임 확인 → 인증 계정 생성 → nicknames·accounts 일괄 쓰기
+async function memberSignup() {
+  const nick = gateInput('g-nick').trim(), pw = gateInput('g-pw'), pw2 = gateInput('g-pw2');
+  if (!isValidNickname(nick)) { gateError('닉네임은 2~12자 한글·영문·숫자만 쓸 수 있어요'); return; }
+  const pwErr = passwordProblem(pw, pw2);
+  if (pwErr) { gateError(pwErr); return; }
+  gateError('');
+  setGateBusy(true, '가입 중…');
+  authBusy = true;
+  let cred = null;
+  try {
+    const key = nicknameKey(nick);
+    const existing = await db.collection('nicknames').doc(key).get({ source: 'server' });
+    if (existing.exists) throw { code: 'hm/nickname-taken' };
+    const email = internalEmail();
+    cred = await auth.createUserWithEmailAndPassword(email, pw);
+    const uid = cred.user.uid;
+    const batch = db.batch();
+    batch.set(db.collection('nicknames').doc(key), { uid, email });
+    batch.set(db.collection('accounts').doc(uid), {
+      nickname: nick, handiId: null, status: 'pending',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await batch.commit();
+  } catch (e) {
+    console.warn('가입 실패', e.code || e);
+    // 문서를 못 만들었으면 방금 만든 인증 계정은 지운다 (남아도 기능 영향은 없음 — R10)
+    if (cred && cred.user) { try { await cred.user.delete(); } catch (_) { await auth.signOut().catch(() => {}); } }
+    authBusy = false;
+    renderGate();
+    gateInputRestore(nick);
+    gateError(e.code === 'hm/nickname-taken' || e.code === 'permission-denied' ? '이미 쓰는 닉네임이에요' : '가입하지 못했어요. 잠시 후 다시 해 주세요');
+    return;
+  }
+  authBusy = false;
+  onMemberChange(true);
+}
+function gateInputRestore(nick) { const el = document.getElementById('g-nick'); if (el) el.value = nick; }
+
+// 비번 재설정 (R20): 새 인증 계정 → { 새 accounts(승인·같은 핸디·검증용 코드), nicknames 덮어쓰기, resets 삭제 } 일괄 쓰기
+// 코드 일치·만료 여부는 보안 규칙이 검사한다. 핸디 ID는 마스터가 초기화할 때 nicknames 문서에 적어 둔다 (resetHandiId)
+async function memberReset() {
+  const nick = gateInput('g-nick').trim(), code = gateInput('g-code').trim();
+  const pw = gateInput('g-pw'), pw2 = gateInput('g-pw2');
+  if (!nick) { gateError('닉네임을 입력해 주세요'); return; }
+  if (!/^\d{6}$/.test(code)) { gateError('초기화 코드 6자리를 입력해 주세요'); return; }
+  const pwErr = passwordProblem(pw, pw2);
+  if (pwErr) { gateError(pwErr); return; }
+  gateError('');
+  setGateBusy(true, '처리 중…');
+  authBusy = true;
+  let cred = null;
+  const BAD = '코드가 맞지 않거나 만료됐어요';
+  try {
+    const key = nicknameKey(nick);
+    const nsnap = await db.collection('nicknames').doc(key).get({ source: 'server' });
+    const handiId = nsnap.exists ? nsnap.data().resetHandiId : null;
+    if (!handiId) throw { code: 'hm/bad-code' };
+    const email = internalEmail();
+    cred = await auth.createUserWithEmailAndPassword(email, pw);
+    const uid = cred.user.uid;
+    const batch = db.batch();
+    batch.set(db.collection('accounts').doc(uid), {
+      nickname: nick, handiId, status: 'approved', resetCode: code,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    batch.set(db.collection('nicknames').doc(key), { uid, email });
+    batch.delete(db.collection('resets').doc(key));
+    await batch.commit();
+  } catch (e) {
+    console.warn('재설정 실패', e.code || e);
+    if (cred && cred.user) { try { await cred.user.delete(); } catch (_) { await auth.signOut().catch(() => {}); } }
+    authBusy = false;
+    renderGate();
+    gateInputRestore(nick);
+    gateError(e.code === 'hm/bad-code' || e.code === 'permission-denied' ? BAD : '처리하지 못했어요. 잠시 후 다시 해 주세요');
+    return;
+  }
+  authBusy = false;
+  onMemberChange(true);
+}
+
+function memberLogout() {
+  toggleMyInfo(false);
+  gateMode = 'login';
+  auth.signOut();
+}
+
+// --- 내 정보 (R8·R21) ---
+function updateLobbyHeadButtons() {
+  const btn = document.getElementById('lobby-new-game');
+  if (btn) btn.style.display = isHost ? 'flex' : 'none';
+  const me = document.getElementById('lobby-me');
+  if (me) me.style.display = memberStatus() === 'approved' ? 'inline-flex' : 'none';
+}
+function toggleMyInfo(show) {
+  const box = document.getElementById('my-info');
+  if (!box) return;
+  const open = show === undefined ? box.hidden : !!show;
+  box.hidden = !open;
+  if (open) {
+    document.getElementById('mi-nick').textContent = memberAccount ? memberAccount.nickname : '';
+    ['mi-cur', 'mi-new', 'mi-new2'].forEach(id => { document.getElementById(id).value = ''; });
+    const err = document.getElementById('mi-err');
+    err.textContent = ''; err.classList.remove('gate-ok');
+  }
+}
+async function changePassword() {
+  const cur = document.getElementById('mi-cur').value;
+  const pw = document.getElementById('mi-new').value, pw2 = document.getElementById('mi-new2').value;
+  const err = document.getElementById('mi-err');
+  err.classList.remove('gate-ok');
+  if (!cur) { err.textContent = '현재 비밀번호를 입력해 주세요'; return; }
+  const pwErr = passwordProblem(pw, pw2);
+  if (pwErr) { err.textContent = pwErr; return; }
+  const btn = document.getElementById('mi-submit');
+  btn.disabled = true;
+  try {
+    const user = auth.currentUser;
+    await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, cur));
+    await user.updatePassword(pw);
+    ['mi-cur', 'mi-new', 'mi-new2'].forEach(id => { document.getElementById(id).value = ''; });
+    err.textContent = '비밀번호를 바꿨어요';
+    err.classList.add('gate-ok');
+  } catch (e) {
+    console.warn('비번 변경 실패', e.code || e);
+    err.textContent = (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/invalid-login-credentials')
+      ? '현재 비밀번호가 맞지 않아요' : '바꾸지 못했어요. 잠시 후 다시 해 주세요';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ===== 핸디 (마스터: 목록 구독 — 명단 추가·핸디 관리에서 사용) =====
+let handis = [];         // [{id, name, createdAt}] 이름순
+let handisUnsub = null;
+function watchHandis() {
+  if (isHost && !handisUnsub) {
+    handisUnsub = db.collection('handis').onSnapshot(snap => {
+      handis = snap.docs.map(d => Object.assign({ id: d.id }, d.data()))
+        .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ko'));
+      renderRosterPicker();
+      if (viewMode === 'handis') renderHandis();
+    }, err => console.warn('핸디 구독 오류', err));
+  } else if (!isHost && handisUnsub) {
+    handisUnsub(); handisUnsub = null; handis = [];
+  }
+}
+function handiName(id) { const h = handis.find(x => x.id === id); return h ? h.name : ''; }
+// 모임 문서의 handiIds = participants의 handiId 목록 (R4) — 저장할 때마다 다시 계산한다
+function roomHandiIds(st) {
+  const ids = [];
+  (st.participants || []).forEach(p => { if (typeof p.handiId === 'string' && p.handiId && !ids.includes(p.handiId)) ids.push(p.handiId); });
+  return ids;
+}
+
 function applyPermissionUI() {
-  // 편집 가능 조건: 마스터이거나, 방이 열려 있으면(locked === false) 누구나 (R6)
-  const canEdit = isHost || roomLocked === false;
+  // 편집은 마스터만 (auth-member-login R15·R26 — 잠김/열림은 더 이상 권한에 쓰지 않음)
+  const canEdit = isHost;
   document.body.classList.toggle('view-only', !canEdit);
   document.body.classList.toggle('not-host', !isHost); // 날짜수정/삭제/잠금토글 등 마스터 전용 관리 버튼은 항상 isHost 기준
   renderLockBadge();
@@ -1719,7 +2175,9 @@ function subscribeRoom() {
     if (!snap.exists) { checkMissingSession(); return; }
     const data = snap.data();
     roomHostUid = data.hostUid || null;
-    roomLocked = data.locked !== false; // 필드 없으면 잠김으로 간주 (R1)
+    roomLocked = data.locked !== false;
+    roomLockedRaw = data.locked;
+    if (roomDenied) { roomDenied = false; document.body.classList.remove('gate-mode'); }
     recomputeRole();
     if (snap.metadata.hasPendingWrites) return; // 내가 방금 쓴 변경은 무시(루프 방지)
     if (saveTimer) return; // 내 입력이 아직 저장 대기 중이면 원격본으로 덮지 않는다 (입력값·포커스 보호)
@@ -1732,8 +2190,18 @@ function subscribeRoom() {
       state = next;
       try { render(); } finally { applyingRemote = false; }
     }
-  }, err => console.error('구독 오류', err));
+  }, err => {
+    console.error('구독 오류', err);
+    // 내가 참가하지 않은 모임(또는 없는 모임)은 규칙이 읽기를 막는다 → 안내 화면 (R24)
+    if (err.code === 'permission-denied' && roomId === subscribedId && !isHost) {
+      roomDenied = true;
+      document.body.classList.add('gate-mode');
+      document.body.classList.remove('session-mode');
+      renderGate();
+    }
+  });
 }
+let roomDenied = false;
 function unsubscribeRoom() {
   if (roomUnsub) { roomUnsub(); roomUnsub = null; }
 }
@@ -1757,14 +2225,13 @@ async function createGame() {
     const fresh = {
       date: today,
       participants: [],
-      playerHistory: state.playerHistory || [],
       sessions: [newSession('세션 1')],
       expenses: []
     };
     await ref.set({
       hostUid: auth.currentUser.uid,
       hostName: auth.currentUser.displayName || '',
-      locked: true, // 신규 방은 항상 잠김 상태로 생성 (R1)
+      handiIds: [], // 참가 핸디 목록 — 읽기 권한 판별용 (auth-member-login R4)
       state: fresh,
       lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1800,10 +2267,19 @@ const HOME_ENTRIES = [
   }
 ];
 
+// 마스터 전용 카드 (auth-member-login R16)
+const HOME_MASTER_ENTRIES = [
+  {
+    id: 'handis', title: '핸디 관리', desc: '가입 승인 · 핸디 목록',
+    href: '?handis', category: null,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>'
+  }
+];
+
 function renderHome() {
   const el = document.getElementById('home-grid');
   if (!el) return;
-  el.innerHTML = HOME_ENTRIES.map(e => `
+  el.innerHTML = HOME_ENTRIES.concat(isHost ? HOME_MASTER_ENTRIES : []).map(e => `
     <a class="home-card" href="${e.href}" data-id="${e.id}"${e.href.startsWith('?') ? ' data-spa' : ''}>
       <span class="hc-icon">${e.icon}</span>
       <span class="hc-title">${e.title}</span>
@@ -1876,7 +2352,8 @@ async function onDateInputChange() {
     await db.collection('rooms').doc(newDate).set({
       hostUid: roomHostUid || auth.currentUser.uid,
       hostName: auth.currentUser.displayName || '',
-      locked: (typeof roomLocked === 'boolean' ? roomLocked : true), // 잠금 상태는 그대로 승계
+      ...(roomLockedRaw !== undefined ? { locked: roomLockedRaw } : {}), // 옛 locked 필드는 지우지 않고 그대로 승계 (R26)
+      handiIds: roomHandiIds(newState),
       state: newState,
       lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1930,10 +2407,11 @@ let lobbyLoadSeq = 0;     // 오래된 응답이 늦게 도착해 목록을 덮�
 //    state.date(자동 단일 필드 색인)로 정렬한다. 방을 만들거나 저장·날짜 변경할 때 state.date = 문서 ID를
 //    항상 맞춰 쓰므로(createGame / route / subscribeRoom / onDateInputChange) 결과는 같다.
 //    state.date가 없는 문서는 이 목록에서 빠지니, 스키마를 바꿀 때 이 불변식을 유지할 것.
+// 승인된 계정은 내 핸디가 참가한 모임만 (auth-member-login R13 — 복합 색인 handiIds + state.date desc 필요)
 function lobbyQuery() {
-  return db.collection('rooms')
-    .orderBy('state.date', 'desc')
-    .limit(LOBBY_PAGE_SIZE);
+  let q = db.collection('rooms');
+  if (!isHost) q = q.where('handiIds', 'array-contains', myHandiId() || '-');
+  return q.orderBy('state.date', 'desc').limit(LOBBY_PAGE_SIZE);
 }
 function lobbyRoomsFromSnap(snap) {
   const rooms = [];
@@ -1941,7 +2419,7 @@ function lobbyRoomsFromSnap(snap) {
     const data = doc.data() || {};
     const st = data.state || {};
     const names = Array.isArray(st.participants) ? st.participants.map(p => p.name) : [];
-    rooms.push({ id: doc.id, date: st.date || doc.id, players: names, locked: data.locked !== false });
+    rooms.push({ id: doc.id, date: st.date || doc.id, players: names });
   });
   return rooms;
 }
@@ -1964,7 +2442,8 @@ async function renderLobby() {
     if (seq !== lobbyLoadSeq) return;
     const rooms = lobbyRoomsFromSnap(snap);
     if (rooms.length === 0) {
-      listEl.innerHTML = '<div class="lobby-empty">아직 기록이 없어요.</div>';
+      listEl.innerHTML = isHost ? '<div class="lobby-empty">아직 기록이 없어요.</div>'
+                                : '<div class="lobby-empty">아직 참가한 모임이 없어요</div>'; // R14
     } else {
       listEl.innerHTML = rooms.map((r, i) => lobbyCard(r, i)).join('');
       lobbyShown = rooms.length;
@@ -1976,8 +2455,7 @@ async function renderLobby() {
     console.error('리스트 조회 오류', e);
     listEl.innerHTML = '<div class="lobby-empty">목록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>';
   }
-  const btn = document.getElementById('lobby-new-game');
-  if (btn) btn.style.display = isHost ? 'flex' : 'none';
+  updateLobbyHeadButtons();
 }
 
 async function loadMoreLobby() {
@@ -2012,7 +2490,6 @@ function lobbyCard(r, i) {
       <div class="lobby-card-top">
         <span class="lobby-date">${formatDateKor(r.date)}</span>
         <span class="dow">${dowKor(r.date)}</span>
-        <span class="room-badge ${r.locked ? 'locked' : 'open'}">${r.locked ? '🔒 잠김' : '🔓 열림'}</span>
         <span style="flex:1"></span>
         <button class="lobby-del" onclick="event.stopPropagation(); deleteGame('${r.id}', true)">삭제</button>
         <span class="lobby-chevron">&rsaquo;</span>
@@ -2024,6 +2501,330 @@ function lobbyCard(r, i) {
     </div>
   `;
 }
+// ===== 핸디 관리 (마스터 전용, ?handis — auth-member-login R16~R19) =====
+let hdAccounts = [];        // accounts 전체 [{uid, nickname, handiId, status, createdAt}]
+let hdAccountsUnsub = null;
+let hdRooms = null;         // 전체 모임 [{id, participants, handiIds}] — 참가 횟수·지난 기록 정리용
+let hdRoomsLoading = false;
+let cleanupChoice = {};     // 지난 기록 정리: 이름 → 'new' | 'skip' | 'h:{핸디ID}' | 'n:{다른 이름}'
+let hdBusy = false;
+
+function enterHandis() {
+  if (!isHost) {
+    document.getElementById('hd-body').innerHTML = authRestored
+      ? '<div class="section"><div class="hd-empty">마스터만 볼 수 있어요</div></div>'
+      : '<div class="lobby-loading">불러오는 중…</div>';
+    stopHandisWatch();
+    return;
+  }
+  if (!hdAccountsUnsub) {
+    hdAccountsUnsub = db.collection('accounts').onSnapshot(snap => {
+      hdAccounts = snap.docs.map(d => Object.assign({ uid: d.id }, d.data()));
+      if (viewMode === 'handis') renderHandis();
+    }, err => console.warn('계정 목록 오류', err));
+  }
+  loadHdRooms();
+  renderHandis();
+}
+function stopHandisWatch() {
+  if (hdAccountsUnsub) { hdAccountsUnsub(); hdAccountsUnsub = null; }
+  hdAccounts = [];
+}
+async function loadHdRooms() {
+  if (hdRoomsLoading) return;
+  hdRoomsLoading = true;
+  try {
+    const snap = await db.collection('rooms').get();
+    hdRooms = snap.docs.map(d => {
+      const data = d.data() || {};
+      const st = data.state || {};
+      return { id: d.id, participants: Array.isArray(st.participants) ? st.participants : [], handiIds: Array.isArray(data.handiIds) ? data.handiIds : [] };
+    });
+  } catch (e) {
+    console.warn('모임 전체 조회 오류', e);
+    hdRooms = null;
+  } finally {
+    hdRoomsLoading = false;
+  }
+  if (viewMode === 'handis') renderHandis();
+}
+function linkedAccount(handiId) {
+  return hdAccounts.find(a => a.handiId === handiId && a.status === 'approved') || null;
+}
+function fmtDateShort(ts) {
+  if (!ts || !ts.toDate) return '';
+  const d = ts.toDate();
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// 지난 기록 정리 대상: handiId 필드가 아예 없는 참가자 (연결 안 함을 고르면 handiId: null로 표시해 다시 묻지 않는다)
+function legacyNames() {
+  const map = new Map();
+  (hdRooms || []).forEach(r => r.participants.forEach(p => {
+    if (p && p.handiId === undefined && p.name) {
+      if (!map.has(p.name)) map.set(p.name, new Set());
+      map.get(p.name).add(r.id);
+    }
+  }));
+  return Array.from(map, ([name, rooms]) => ({ name, count: rooms.size }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+}
+function defaultCleanupChoice(name) {
+  const same = handis.find(h => h.name === name);
+  return same ? 'h:' + same.id : 'new';
+}
+
+function renderHandis() {
+  const body = document.getElementById('hd-body');
+  if (!body || !isHost) return;
+  const pending = hdAccounts.filter(a => a.status === 'pending')
+    .sort((a, b) => ((a.createdAt && a.createdAt.seconds) || 0) - ((b.createdAt && b.createdAt.seconds) || 0));
+  const unlinked = handis.filter(h => !linkedAccount(h.id));
+  const roomCount = id => hdRooms ? hdRooms.filter(r => r.handiIds.includes(id)).length : null;
+
+  // 지난 기록 정리 (R19)
+  let cleanupHtml = '';
+  const legacy = hdRooms ? legacyNames() : [];
+  if (legacy.length) {
+    legacy.forEach(l => { if (!cleanupChoice[l.name]) cleanupChoice[l.name] = defaultCleanupChoice(l.name); });
+    const newNames = legacy.filter(l => cleanupChoice[l.name] === 'new').map(l => l.name);
+    cleanupHtml = `
+      <div class="section" id="hd-cleanup">
+        <div class="section-title">지난 기록 정리 <span class="section-count">${legacy.length}명</span></div>
+        <div class="hd-cleanup-desc">핸디 없이 이름만 남은 지난 기록이에요. 이름마다 연결할 핸디를 고르고 [적용]을 누르면, 그 핸디가 자기 모임으로 볼 수 있어요</div>
+        ${legacy.map((l, i) => {
+          const cur = cleanupChoice[l.name];
+          const opts = [`<option value="new"${cur === 'new' ? ' selected' : ''}>새 핸디 만들기 (${escapeHtml(l.name)})</option>`]
+            .concat(handis.map(h => `<option value="h:${h.id}"${cur === 'h:' + h.id ? ' selected' : ''}>기존 핸디: ${escapeHtml(h.name)}</option>`))
+            .concat(newNames.filter(n => n !== l.name).map(n => `<option value="n:${escapeHtml(n)}"${cur === 'n:' + n ? ' selected' : ''}>새로 만들 핸디와 묶기: ${escapeHtml(n)}</option>`))
+            .concat([`<option value="skip"${cur === 'skip' ? ' selected' : ''}>연결 안 함 (글자로만 남김)</option>`]);
+          return `<div class="hd-row">
+              <div class="hd-row-top"><span class="hd-name">${escapeHtml(l.name)}</span><span class="hd-meta">모임 ${l.count}회</span></div>
+              <select class="hd-select" data-idx="${i}" onchange="setCleanupChoice(${i}, this.value)">${opts.join('')}</select>
+            </div>`;
+        }).join('')}
+        <button class="hd-apply" onclick="applyCleanup()"${hdBusy ? ' disabled' : ''}>적용</button>
+      </div>`;
+  }
+
+  // 가입 대기 (R17)
+  const pendingHtml = pending.length ? pending.map(a => `
+      <div class="hd-row">
+        <div class="hd-row-top"><span class="hd-name">${escapeHtml(a.nickname || '')}</span><span class="hd-meta">가입 ${fmtDateShort(a.createdAt)}</span></div>
+        <select class="hd-select" id="ap-sel-${a.uid}" onchange="onApproveSelect('${a.uid}')">
+          <option value="new">새 핸디로 승인</option>
+          ${unlinked.map(h => `<option value="h:${h.id}">기존 핸디에 연결: ${escapeHtml(h.name)}</option>`).join('')}
+        </select>
+        <input type="text" id="ap-name-${a.uid}" maxlength="20" placeholder="새 핸디 이름" value="${escapeHtml(a.nickname || '')}">
+        <div class="hd-actions">
+          <button class="hd-btn pri" onclick="approveAccount('${a.uid}')">승인</button>
+          <button class="hd-btn danger" onclick="rejectAccount('${a.uid}')">거절</button>
+        </div>
+      </div>`).join('') : '<div class="hd-empty">가입 대기 중인 계정이 없어요</div>';
+
+  // 핸디 목록 (R18)
+  const listHtml = handis.length ? handis.map(h => {
+    const acc = linkedAccount(h.id);
+    const n = roomCount(h.id);
+    return `
+      <div class="hd-row">
+        <div class="hd-row-top">
+          <span class="hd-name">${escapeHtml(h.name)}</span>
+          <span class="hd-meta${acc ? ' linked' : ''}">${acc ? '연결: ' + escapeHtml(acc.nickname || '') : '미연결'}</span>
+          <span class="hd-meta">· 모임 ${n === null ? '…' : n}회</span>
+        </div>
+        <div class="hd-actions">
+          <button class="hd-btn" onclick="renameHandi('${h.id}')">이름 변경</button>
+          ${acc ? `<button class="hd-btn" onclick="unlinkHandi('${h.id}')">연결 해제</button>
+                   <button class="hd-btn sec" onclick="issueReset('${h.id}')">비번 초기화</button>` : ''}
+        </div>
+      </div>`;
+  }).join('') : '<div class="hd-empty">아직 핸디가 없어요</div>';
+
+  body.innerHTML = cleanupHtml + `
+    <div class="section">
+      <div class="section-title">가입 대기 <span class="section-count">${pending.length ? pending.length + '명' : ''}</span></div>
+      ${pendingHtml}
+    </div>
+    <div class="section">
+      <div class="section-title">핸디 <span class="section-count">${handis.length ? handis.length + '명' : ''}</span></div>
+      <form class="hd-add-row" onsubmit="addHandi(); return false;">
+        <input type="text" id="hd-new-name" maxlength="20" placeholder="새 핸디 이름">
+        <button type="submit" class="hd-btn pri">+ 핸디 추가</button>
+      </form>
+      ${listHtml}
+    </div>`;
+  pending.forEach(a => onApproveSelect(a.uid));
+}
+
+function onApproveSelect(uid) {
+  const sel = document.getElementById('ap-sel-' + uid);
+  const name = document.getElementById('ap-name-' + uid);
+  if (sel && name) name.style.display = sel.value === 'new' ? '' : 'none';
+}
+
+async function addHandi() {
+  const input = document.getElementById('hd-new-name');
+  const name = (input.value || '').trim();
+  if (!name) return;
+  if (handis.some(h => h.name === name) && !confirm(`'${name}' 핸디가 이미 있어요. 그래도 추가할까요?`)) return;
+  try {
+    await db.collection('handis').add({ name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    input.value = '';
+  } catch (e) { alert('핸디 추가 실패: ' + e.message); }
+}
+
+// 승인 = 계정을 핸디에 연결 (R17). 핸디 하나에 계정은 최대 1개 (R18)
+async function approveAccount(uid) {
+  const sel = document.getElementById('ap-sel-' + uid).value;
+  const batch = db.batch();
+  let handiId;
+  if (sel === 'new') {
+    const name = (document.getElementById('ap-name-' + uid).value || '').trim();
+    if (!name) { alert('새 핸디 이름을 입력해 주세요'); return; }
+    const ref = db.collection('handis').doc();
+    handiId = ref.id;
+    batch.set(ref, { name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+  } else {
+    handiId = sel.slice(2);
+    if (linkedAccount(handiId)) { alert('그 핸디에는 이미 연결된 계정이 있어요'); return; }
+  }
+  batch.update(db.collection('accounts').doc(uid), { handiId, status: 'approved' });
+  try { await batch.commit(); showToast('승인했어요'); }
+  catch (e) { alert('승인 실패: ' + e.message); }
+}
+async function rejectAccount(uid) {
+  const a = hdAccounts.find(x => x.uid === uid);
+  if (!confirm(`'${a ? a.nickname : ''}' 가입을 거절할까요?`)) return;
+  try { await db.collection('accounts').doc(uid).update({ handiId: null, status: 'rejected' }); }
+  catch (e) { alert('거절 실패: ' + e.message); }
+}
+
+// 이름 변경: 새로 추가하는 모임부터 반영, 지난 기록 이름은 그대로 (R18)
+async function renameHandi(id) {
+  const cur = handiName(id);
+  const name = (prompt('새 이름을 입력해 주세요.\n지난 모임 기록의 이름은 바뀌지 않아요.', cur) || '').trim();
+  if (!name || name === cur) return;
+  try { await db.collection('handis').doc(id).update({ name }); }
+  catch (e) { alert('이름 변경 실패: ' + e.message); }
+}
+async function unlinkHandi(id) {
+  const acc = linkedAccount(id);
+  if (!acc) return;
+  if (!confirm(`'${handiName(id)}'에서 계정(${acc.nickname})을 연결 해제할까요?\n그 계정은 더 이상 기록을 볼 수 없어요.`)) return;
+  try { await db.collection('accounts').doc(acc.uid).update({ handiId: null, status: 'revoked' }); }
+  catch (e) { alert('연결 해제 실패: ' + e.message); }
+}
+
+// 비번 초기화 (R18): 6자리 코드(30분) 발급 + 기존 계정 즉시 연결 해제
+async function issueReset(id) {
+  const acc = linkedAccount(id);
+  if (!acc) return;
+  if (!confirm(`'${handiName(id)}'의 비번을 초기화할까요?\n지금 쓰던 계정은 바로 연결 해제되고, 새 코드로 비번을 다시 정해야 해요.`)) return;
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  const code = String(buf[0] % 1000000).padStart(6, '0');
+  const key = nicknameKey(acc.nickname);
+  const batch = db.batch();
+  batch.set(db.collection('resets').doc(key), {
+    code, handiId: id,
+    expiresAt: firebase.firestore.Timestamp.fromMillis(Date.now() + 30 * 60 * 1000)
+  });
+  batch.update(db.collection('accounts').doc(acc.uid), { handiId: null, status: 'revoked' });
+  batch.update(db.collection('nicknames').doc(key), { resetHandiId: id });
+  try {
+    await batch.commit();
+    document.getElementById('reset-modal-title').textContent = `${handiName(id)} · 닉네임 ${acc.nickname}`;
+    document.getElementById('reset-modal-code').textContent = code;
+    document.getElementById('reset-modal').hidden = false;
+  } catch (e) { alert('비번 초기화 실패: ' + e.message); }
+}
+
+// --- 지난 기록 정리 (R19) ---
+function setCleanupChoice(i, value) {
+  const legacy = legacyNames();
+  const name = legacy[i] && legacy[i].name;
+  if (!name) return;
+  const prev = cleanupChoice[name];
+  cleanupChoice[name] = value;
+  // 이 이름이 '새 핸디'가 아니게 되면, 이 이름과 묶어 둔 다른 이름들은 기본값으로 되돌린다
+  if (prev === 'new' && value !== 'new') {
+    Object.keys(cleanupChoice).forEach(n => {
+      if (cleanupChoice[n] === 'n:' + name) cleanupChoice[n] = defaultCleanupChoice(n);
+    });
+  }
+  renderHandis();
+}
+async function applyCleanup() {
+  if (hdBusy) return;
+  const legacy = legacyNames();
+  if (!legacy.length) return;
+  const choice = {};
+  legacy.forEach(l => { choice[l.name] = cleanupChoice[l.name] || defaultCleanupChoice(l.name); });
+  const newNames = legacy.map(l => l.name).filter(n => choice[n] === 'new');
+  const toExisting = legacy.filter(l => choice[l.name].startsWith('h:'));
+  const merged = legacy.filter(l => choice[l.name].startsWith('n:'));
+  const skipped = legacy.filter(l => choice[l.name] === 'skip');
+  const affected = (hdRooms || []).filter(r => r.participants.some(p => p && p.handiId === undefined && choice[p.name]));
+  const lines = [
+    `새 핸디 ${newNames.length}명 만들기${newNames.length ? ': ' + newNames.join(', ') : ''}`,
+    `기존 핸디에 연결 ${toExisting.length}명${toExisting.length ? ': ' + toExisting.map(l => l.name + '→' + handiName(choice[l.name].slice(2))).join(', ') : ''}`,
+    merged.length ? `다른 이름과 묶기 ${merged.length}명: ${merged.map(l => l.name + '→' + choice[l.name].slice(2)).join(', ')}` : '',
+    `연결 안 함 ${skipped.length}명${skipped.length ? ': ' + skipped.map(l => l.name).join(', ') : ''}`,
+    `고칠 모임 ${affected.length}개`
+  ].filter(Boolean);
+  if (!confirm('지난 기록을 이렇게 정리할까요?\n\n' + lines.join('\n'))) return;
+
+  hdBusy = true;
+  renderHandis();
+  const failed = [];
+  try {
+    // 1) 새 핸디 만들기
+    const created = {};
+    if (newNames.length) {
+      const batch = db.batch();
+      newNames.forEach(n => {
+        const ref = db.collection('handis').doc();
+        created[n] = ref.id;
+        batch.set(ref, { name: n, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      });
+      await batch.commit();
+    }
+    const resolve = n => {
+      const c = choice[n];
+      if (c === 'new') return created[n];
+      if (c.startsWith('h:')) return c.slice(2);
+      if (c.startsWith('n:')) return created[c.slice(2)] || null;
+      return null; // 연결 안 함
+    };
+    // 2) 모임을 하나씩 순차 저장, 실패는 모아서 보고
+    for (const r of affected) {
+      const participants = r.participants.map(p => (p && p.handiId === undefined && choice[p.name])
+        ? Object.assign({}, p, { handiId: resolve(p.name) }) : p);
+      try {
+        await db.collection('rooms').doc(r.id).update({
+          'state.participants': participants,
+          handiIds: roomHandiIds({ participants })
+        });
+      } catch (e) {
+        console.warn('정리 실패', r.id, e);
+        failed.push(formatDateKor(r.id) + ' (' + (e.code || e.message) + ')');
+      }
+    }
+  } catch (e) {
+    alert('새 핸디를 만들지 못해서 정리를 멈췄어요: ' + e.message);
+    hdBusy = false;
+    renderHandis();
+    return;
+  }
+  hdBusy = false;
+  cleanupChoice = {};
+  await loadHdRooms();
+  if (failed.length) alert('일부 모임은 저장하지 못했어요. 다시 [적용]을 눌러 주세요.\n\n' + failed.join('\n'));
+  else showToast('지난 기록을 정리했어요');
+}
+// ===== /핸디 관리 =====
+
 // ===== /Firebase =====
 
 // 저장: localStorage는 바로, Firestore 쓰기는 마지막 편집 후 500ms 디바운스 (ledger-meeting-session R3)
@@ -2051,17 +2852,17 @@ function cancelSave() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
 window.addEventListener('pagehide', flushSave);
 function writeRoom() {
-  const canEdit = isHost || roomLocked === false; // R6: 마스터 또는 열린 모임이면 저장 가능
-  if (roomId && canEdit) {
+  if (roomId && isHost) { // 저장은 마스터만 (auth-member-login R15·R24)
     roomRef().set({
       hostUid: roomHostUid || (auth.currentUser && auth.currentUser.uid),
+      handiIds: roomHandiIds(state), // 명단이 바뀌면 함께 갱신 (R4)
       state: state,
       lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true }).catch(e => {
       console.error('저장 오류', e);
       if (e.code === 'permission-denied') {
-        alert('이 모임은 잠겨 있어요. 마스터에게 열어 달라고 해 주세요.');
+        alert('저장 권한이 없어요. 마스터 로그인 상태를 확인해 주세요.');
       }
     });
   }
@@ -2075,25 +2876,22 @@ function load() {
   state = normalizeState(state); // 구버전 마이그레이션 + 핸디/딜러 변환 (R4)
 }
 
-// 지금 편집할 수 있는지 (마스터이거나 열린 모임)
-function canEditNow() { return isHost || roomLocked === false; }
+// 지금 편집할 수 있는지 — 이번 스펙에선 마스터만 (auth-member-login R15)
+function canEditNow() { return isHost; }
 
 // ========== 참가 명단 ==========
-function addPlayer() {
-  const input = document.getElementById('new-player-name');
-  const name = input.value.trim();
-  if (!name) return;
-  if (state.participants.some(p => p.name === name)) {
+// 명단 추가는 핸디 선택으로만 (R22). name은 추가 당시 핸디 이름의 스냅샷 (R4)
+function addPlayer(handiId) {
+  if (!canEditNow()) return;
+  const h = handis.find(x => x.id === handiId);
+  if (!h) return;
+  if (state.participants.some(p => p.handiId === handiId)) {
     alert('이미 명단에 있어요');
     return;
   }
-  state.participants.push({ id: uid(), name });
-  // 히스토리에 저장 (자동완성용, 최대 30개)
-  if (!state.playerHistory.includes(name)) {
-    state.playerHistory.unshift(name);
-    if (state.playerHistory.length > 30) state.playerHistory.pop();
-  }
-  input.value = '';
+  state.participants.push({ id: uid(), name: h.name, handiId });
+  const search = document.getElementById('roster-search');
+  if (search) search.value = '';
   save(); render();
 }
 
@@ -2113,10 +2911,7 @@ function removePlayer(id) {
   save(); render();
 }
 
-function removeFromHistory(name) {
-  state.playerHistory = state.playerHistory.filter(n => n !== name);
-  save(); render();
-}
+
 
 // ========== 세션 ==========
 let currentSessionId = null;   // ?session= 값 (세션 화면일 때만)
@@ -2298,7 +3093,7 @@ function renderParticipantsDisplay() {
   const el = document.getElementById('participants-display');
   document.getElementById('roster-count').textContent = state.participants.length ? state.participants.length + '명' : '';
   if (state.participants.length === 0) {
-    el.innerHTML = '<div class="empty">아직 명단이 비어 있어요. 위에서 이름을 입력하고 추가해 주세요</div>';
+    el.innerHTML = '<div class="empty">아직 명단이 비어 있어요. 위에서 핸디를 골라 추가해 주세요</div>';
     return;
   }
   el.innerHTML = state.participants.map(p => `
@@ -2309,15 +3104,19 @@ function renderParticipantsDisplay() {
   `).join('');
 }
 
-function renderPlayerHistory() {
-  const datalist = document.getElementById('player-history');
-  // 이미 명단에 있는 이름은 자동완성에서 제외
-  const availableNames = state.playerHistory.filter(n =>
-    !state.participants.some(p => p.name === n)
-  );
-  datalist.innerHTML = availableNames.map(name =>
-    `<option value="${escapeHtml(name)}">`
-  ).join('');
+// 핸디 선택 목록 (R22): 검색어로 거르고, 이미 명단에 있는 핸디는 뺀다
+function renderRosterPicker() {
+  const el = document.getElementById('roster-options');
+  if (!el) return;
+  const q = (document.getElementById('roster-search').value || '').trim().toLowerCase();
+  const inRoster = new Set(state.participants.map(p => p.handiId).filter(Boolean));
+  const list = handis.filter(h => !inRoster.has(h.id) && (!q || String(h.name).toLowerCase().includes(q)));
+  if (list.length) {
+    el.innerHTML = list.map(h => `<button class="roster-opt" onclick="addPlayer('${h.id}')">+ ${escapeHtml(h.name)}</button>`).join('');
+  } else {
+    el.innerHTML = `<div class="roster-none">${!handis.length ? '핸디가 없어요. 홈의 핸디 관리에서 먼저 추가해 주세요'
+      : (q ? '검색 결과가 없어요' : '명단에 모두 들어 있어요')}</div>`;
+  }
 }
 
 // 모임 화면의 세션 카드 (R2)
@@ -2514,7 +3313,7 @@ function render() {
     dateDisplay.textContent = '';
   }
   renderParticipantsDisplay();
-  renderPlayerHistory();
+  renderRosterPicker();
   renderSessionCards();
   renderExpenses();
   renderSummary();
@@ -2764,9 +3563,6 @@ async function shareFromPreview(btn) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareKind) closeSharePreview(); });
 
 // ========== Init / Routing ==========
-document.getElementById('new-player-name').addEventListener('keypress', e => {
-  if (e.key === 'Enter') addPlayer();
-});
 
 // 현재 URL을 읽어 화면을 그린다 — 첫 로드, pushState 이동, 뒤로/앞으로(popstate) 모두 여기로 온다 (R5)
 function route() {
@@ -2774,20 +3570,26 @@ function route() {
   closeSharePreview();
   const params = new URLSearchParams(location.search);
   const nextRoom = params.get('room');
-  const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : 'home');
+  const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : (params.has('handis') ? 'handis' : 'home'));
 
   // 모임을 벗어나거나 다른 모임으로 가면 이전 모임 구독 해제 + 모임 상태 초기화
-  if (roomId && roomId !== nextRoom) {
+  // 모임 기록은 마스터·승인 계정만 (auth-member-login R11) — 아니면 로그인/대기 화면
+  const gated = (nextMode === 'lobby' || nextMode === 'detail') && !canViewRecords();
+  if (roomId && (roomId !== nextRoom || gated || roomDenied)) {
     unsubscribeRoom();
     roomId = null;
     roomHostUid = null;
     roomLocked = true;
+    roomLockedRaw = undefined;
   }
+  roomDenied = false;
+  document.body.classList.toggle('gate-mode', gated);
+  toggleMyInfo(false);
   const enteringRoom = nextRoom && nextRoom !== roomId;
-  roomId = nextRoom;
+  roomId = gated ? null : nextRoom;
   viewMode = nextMode;
   // 세션 화면: ?room=YYYY-MM-DD&session={id} (ledger-meeting-session R1)
-  currentSessionId = viewMode === 'detail' ? (params.get('session') || null) : null;
+  currentSessionId = (viewMode === 'detail' && !gated) ? (params.get('session') || null) : null;
   document.body.classList.toggle('session-mode', !!currentSessionId);
   const renameInput = document.getElementById('sv-name-input');
   if (renameInput) { renameInput.style.display = 'none'; document.getElementById('sv-name').style.display = ''; }
@@ -2799,18 +3601,23 @@ function route() {
   // 홈 외 화면은 히어로를 얇은 공통 상단바로 축소 (specs/common-nav-header.md)
   document.querySelector('.hero-banner').classList.toggle('hm-topbar', viewMode !== 'home');
   recomputeRole();
+  if (gated) {
+    document.body.classList.add(viewMode + '-mode');
+    document.body.classList.remove(...['detail-mode', 'lobby-mode', 'home-mode', 'handis-mode'].filter(c => c !== viewMode + '-mode'));
+    renderGate();
+    return;
+  }
   if (viewMode === 'detail') {
     document.body.classList.add('detail-mode');
-    document.body.classList.remove('lobby-mode', 'home-mode');
+    document.body.classList.remove('lobby-mode', 'home-mode', 'handis-mode');
     if (!enteringRoom) { render(); return; } // 같은 모임 안 이동 (구독 유지)
     roomServerSynced = false;
     load();
-    // 캐시가 다른 날짜의 것이면 무시하고 새로 시작 (스냅샷이 곧 덮어씀). playerHistory는 보존.
+    // 캐시가 다른 날짜의 것이면 무시하고 새로 시작 (스냅샷이 곧 덮어씀)
     if (state.date !== roomId) {
       state = normalizeState({
         date: roomId,
         participants: [],
-        playerHistory: state.playerHistory || [],
         sessions: [],
         expenses: []
       });
@@ -2820,11 +3627,15 @@ function route() {
     subscribeRoom(); // 모임이 있으면 원격 구독 → 곧 최신본으로 교체
   } else if (viewMode === 'lobby') {
     document.body.classList.add('lobby-mode');
-    document.body.classList.remove('detail-mode', 'home-mode');
+    document.body.classList.remove('detail-mode', 'home-mode', 'handis-mode');
     renderLobby();
+  } else if (viewMode === 'handis') {
+    document.body.classList.add('handis-mode');
+    document.body.classList.remove('lobby-mode', 'detail-mode', 'home-mode');
+    enterHandis();
   } else {
     document.body.classList.add('home-mode');
-    document.body.classList.remove('lobby-mode', 'detail-mode');
+    document.body.classList.remove('lobby-mode', 'detail-mode', 'handis-mode');
     renderHome();
   }
 }
