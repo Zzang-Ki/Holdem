@@ -862,97 +862,6 @@
   .session-card tbody tr:has(td.empty) { background: transparent; }
   .session-card tbody td.empty { display: table-cell; text-align: center; white-space: normal; }
 
-
-  /* 이미지 캡쳐 시 데스크탑 테이블 레이아웃 강제 (모바일 미디어쿼리 무시) */
-  .force-desktop-capture .settlement-table { display: table !important; }
-  .force-desktop-capture .settlement-table thead { display: table-header-group !important; }
-  .force-desktop-capture .settlement-table tbody { display: table-row-group !important; }
-  .force-desktop-capture .settlement-table tbody tr {
-    display: table-row !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .force-desktop-capture .settlement-table tbody td {
-    display: table-cell !important;
-    text-align: right !important;
-    padding: 10px 8px !important;
-    border-bottom: 1px solid var(--border) !important;
-    border-top: none !important;
-  }
-  .force-desktop-capture .settlement-table tbody td:first-child { text-align: left !important; }
-  .force-desktop-capture .settlement-table tbody td::before { display: none !important; }
-  .force-desktop-capture .player-name-cell {
-    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
-    font-size: 13px !important;
-    color: var(--text) !important;
-    border-bottom: 1px solid var(--border) !important;
-    padding-bottom: 10px !important;
-    margin-bottom: 0 !important;
-  }
-  .force-desktop-capture .final-cell {
-    font-size: 13px !important;
-    border-top: none !important;
-    padding-top: 10px !important;
-    margin-top: 0 !important;
-  }
-
-  /* 폰 폭 고정(specs/common-mobile-fixed.md)으로 모바일 규칙이 항상 켜지면서 최종 정산 캡처에 새로 끼어든 값을
-     예전 데스크톱 폭 캡처 값으로 되돌린다. ledger-share-cards.md 구현 때 위 캡처 CSS와 함께 제거 */
-  .force-desktop-capture #settlement-section { padding: 24px !important; margin-bottom: 20px !important; }
-  .force-desktop-capture .settlement-table tbody td { font-size: 13px !important; }
-  .force-desktop-capture .settlement-table tbody tr { border-radius: 0 !important; box-shadow: none !important; }
-  .force-desktop-capture .settlement-table tbody tr.settle-even td { background: #f4f7fc !important; }
-  .force-desktop-capture .settlement-table tbody tr.settle-odd td { background: #f1f8f3 !important; }
-  .force-desktop-capture #settlement-section .kor-unit { font-size: 11px !important; }
-
-  /* === 세션 캡쳐 시 데스크탑 테이블 레이아웃 강제 (모바일 미디어쿼리 무시) === */
-  .force-desktop-capture .session-card table { display: table !important; }
-  .force-desktop-capture .session-card thead { display: table-header-group !important; }
-  .force-desktop-capture .session-card tbody { display: table-row-group !important; }
-  .force-desktop-capture .session-card tbody tr {
-    display: table-row !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-  }
-  .force-desktop-capture .session-card tbody td {
-    display: table-cell !important;
-    text-align: right !important;
-    padding: 10px 8px !important;
-    border-bottom: 1px solid var(--border) !important;
-    border-top: none !important;
-  }
-  .force-desktop-capture .session-card tbody td:first-child { text-align: left !important; }
-  .force-desktop-capture .session-card tbody td::before { display: none !important; }
-  .force-desktop-capture .session-card .player-name-cell {
-    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    color: var(--text) !important;
-    border-bottom: 1px solid var(--border) !important;
-    padding-bottom: 10px !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* === 세션 이미지 캡쳐 중: 버튼류 숨기고 입력칸을 깔끔한 텍스트로 === */
-  .session-capturing .collapse-toggle,
-  .session-capturing .session-header-actions,
-  .session-capturing .step-btn,
-  .session-capturing .session-warning { display: none !important; }
-  .session-capturing .session-header > div:first-child { gap: 0 !important; }
-  .session-capturing td input {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    text-align: right !important;
-    padding: 6px 0 !important;
-  }
-  .session-capturing .buyin-stepper { gap: 0 !important; }
-
   /* ===== HERO BANNER ===== */
   .hero-banner{
     --logo-gap: 9px;             /* 로고 ↔ 워드마크 간격 */
@@ -1127,7 +1036,7 @@
   .detail-topbar .lock-toggle-btn{ margin-left:0; }
 
 
-  /* R2. 최종 정산 상단 요약 — 모바일 전용, 이미지 공유(데스크톱 폭 캡처)에는 넣지 않는다 */
+  /* R2. 최종 정산 상단 요약 — 모바일 전용 */
   .settle-summary{ display:none; }
   /* (폰 폭 고정: 원래 max-width:768px 규칙 — specs/common-mobile-fixed.md) */
   .settle-summary{ display:block; background:#fff; border:1px solid var(--border); border-radius:8px; padding:2px 14px; margin-bottom:14px; box-shadow:0 2px 8px rgba(30,36,51,.05); }
@@ -1140,8 +1049,6 @@
   .ss-amount.loss{ color:var(--red); }
   .ss-amount.zero{ color:var(--text-dim); }
   .ss-kor{ margin-left:6px; font-size:12px; font-weight:500; color:var(--text-dim); }
-
-  .force-desktop-capture .settle-summary{ display:none !important; }
 
   /* R3. iPhone 홈 인디케이터/노치 safe-area (viewport-fit=cover와 짝) */
   :root{ --pad-x:20px; }
@@ -1275,7 +1182,7 @@
   .sv-name::after{ content:' ✎'; font-size:14px; color:var(--text-dim); font-weight:400; }
   .sv-name-input{ flex:1; min-width:0; height:44px; background:#fff; font-weight:700; }
   .sv-share{ flex:0 0 auto; height:44px; padding:0 12px; background:#fff; border:1px solid var(--border); border-radius:9px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
-  .sv-check{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; padding:10px 14px; border-radius:10px; font-size:14px; }
+  .sv-check{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; padding:10px 14px; border-radius:10px; font-size:14px; }
   .sv-check:empty{ display:none; }
   .sv-check-status{ white-space:nowrap; }
   .sv-sec{ margin:10px 0 16px; }
@@ -1326,6 +1233,54 @@
   .toast{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); z-index:300; transform:translate(-50%, 12px); max-width:calc(100% - 40px); padding:12px 18px; border-radius:12px; background:rgba(19,41,75,.94); color:#fff; font-size:14px; font-weight:600; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
   .toast.show{ opacity:1; transform:translate(-50%, 0); }
   /* ===== /모임 / 세션 ===== */
+  /* ===== 공유 카드 미리보기 (specs/ledger-share-cards.md) ===== */
+  body.share-open{ overflow:hidden; }
+  .share-preview{ position:fixed; inset:0; z-index:250; display:flex; flex-direction:column; background:#dfe5f0; }
+  .share-preview[hidden]{ display:none; }
+  .sp-head{ flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:8px; height:52px; padding:env(safe-area-inset-top) max(12px, calc((100% - 456px) / 2)) 0; background:#fff; border-bottom:1px solid #d4dcea; box-sizing:content-box; }
+  .sp-close{ height:44px; padding:0 12px; border:1px solid #d4dcea; border-radius:9px; background:#fff; color:#2563c9; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .sp-title{ font-size:15px; font-weight:700; color:#1e2433; }
+  .sp-spacer{ width:70px; }
+  .sp-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .sp-cards{ max-width:480px; margin:0 auto; padding:20px 16px; box-sizing:border-box; }
+  .sp-foot{ flex-shrink:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #d4dcea; }
+  .sp-share-btn{ display:block; width:100%; max-width:448px; margin:0 auto; height:52px; border:none; border-radius:12px; background:#11a84a; color:#fff; font-size:16px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .sp-share-btn:disabled{ opacity:.7; cursor:default; }
+  /* 캡처 전용 사본 — 화면 밖에 폭 390px로 그려 두고 html2canvas가 이것만 찍는다 */
+  .share-capture{ position:fixed; top:0; left:-10000px; width:390px; box-sizing:border-box; padding:16px; background:#dfe5f0; color:#1e2433; font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; pointer-events:none; }
+  .share-capture:empty{ display:none; }
+
+  /* 카드 (미리보기·캡처 공통) */
+  .shc-card{ display:flex; flex-direction:column; gap:4px; padding:22px 20px; background:#fff; border-radius:18px; color:#1e2433; text-align:left; }
+  .shc-card + .shc-card{ margin-top:12px; }
+  .shc-mark{ font-size:12px; font-weight:800; color:#2563c9; letter-spacing:1px; }
+  .shc-sub{ font-size:13px; color:#5d6680; }
+  .shc-title{ margin:2px 0 12px; font-size:22px; font-weight:800; color:#13294B; }
+  .shc-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid #eef2f9; }
+  .shc-name{ flex:0 1 auto; max-width:40%; display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; padding-top:1px; font-size:16px; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
+  .shc-badge{ font-size:11px; font-weight:800; color:#fff; background:#13294B; padding:2px 6px; border-radius:5px; white-space:nowrap; }
+  .shc-right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-end; gap:3px; text-align:right; }
+  .shc-amt{ font-size:17px; font-weight:800; white-space:nowrap; } /* tabular-nums는 html2canvas에서 글자 간격이 벌어져 쓰지 않는다 */
+  .shc-amt.profit{ color:#0f7a50; }
+  .shc-amt.loss{ color:#b3283a; }
+  .shc-amt.zero{ color:#5d6680; }
+  .shc-amt.none{ color:#8089a0; }
+  .shc-detail{ font-size:12px; color:#5d6680; }
+  .shc-part{ white-space:nowrap; }
+  .shc-totals{ margin-top:12px; display:flex; justify-content:space-between; gap:8px; font-size:13px; color:#5d6680; }
+  .shc-status{ margin-top:10px; padding:12px; border-radius:10px; font-size:13px; font-weight:700; }
+  .shc-card .shc-row + .shc-status{ margin-top:14px; }
+  .shc-foot{ margin-top:10px; font-size:12px; color:#5d6680; }
+  .shc-expense{ gap:0; padding:18px 20px; }
+  .shc-h2{ margin:0 0 4px; font-size:17px; font-weight:800; color:#13294B; }
+  .shc-ex-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid #eef2f9; }
+  .shc-ex-left{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .shc-ex-name{ font-size:15px; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
+  .shc-ex-payer{ font-size:12px; color:#5d6680; }
+  .shc-ex-amount{ font-size:15px; font-weight:700; white-space:nowrap; }
+  .shc-ex-total{ display:flex; justify-content:space-between; padding-top:12px; font-size:15px; }
+  .shc-ex-total span{ font-weight:700; color:#5d6680; }
+  .shc-ex-total strong{ font-weight:800; }
 </style>
 </head>
 <body>
@@ -1432,9 +1387,8 @@
       <button class="sv-name" id="sv-name" onclick="startRenameSession()" title="이름 바꾸기"></button>
       <input type="text" class="sv-name-input" id="sv-name-input" style="display:none" maxlength="20" enterkeyhint="done"
         aria-label="세션 이름" onblur="finishRenameSession(true)" onkeydown="onRenameKey(event)">
-      <button class="sv-share" onclick="shareSession(this)">세션 결과 공유</button>
+      <button class="sv-share" onclick="openSharePreview('session')">세션 결과 공유</button>
     </div>
-    <div class="sv-check st-empty" id="sv-check"></div>
   </div>
   <div id="sv-body">
     <div class="sv-sec">
@@ -1446,6 +1400,8 @@
       <div class="sv-chips" id="sv-handi"></div>
     </div>
     <div class="sv-table" id="sv-table"></div>
+    <!-- 검증 바 (R5): 입력 표 바로 아래 -->
+    <div class="sv-check st-empty" id="sv-check"></div>
     <button class="sv-delete" id="sv-delete" onclick="removeCurrentSession()">이 세션 삭제</button>
   </div>
 </div>
@@ -1453,7 +1409,7 @@
 <div class="toolbar-fixed">
   <div class="toolbar-inner">
     <div class="toolbar-row">
-      <button class="btn-action btn-action-share" onclick="shareImage(this)">
+      <button class="btn-action btn-action-share" onclick="openSharePreview('final')">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         최종 정산 공유
       </button>
@@ -1471,6 +1427,19 @@
 </div>
 <div class="footer-spacer"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 공유 카드 미리보기 (specs/ledger-share-cards.md) -->
+<div class="share-preview" id="share-preview" role="dialog" aria-modal="true" aria-labelledby="sp-title" hidden>
+  <div class="sp-head">
+    <button class="sp-close" onclick="closeSharePreview()">← 닫기</button>
+    <span class="sp-title" id="sp-title"></span>
+    <span class="sp-spacer"></span>
+  </div>
+  <div class="sp-body"><div class="sp-cards" id="sp-cards"></div></div>
+  <div class="sp-foot"><button class="sp-share-btn" id="sp-share-btn" onclick="shareFromPreview(this)">이미지로 공유하기</button></div>
+</div>
+<!-- 캡처 전용 사본: 화면 밖, 폭 390px 고정 (D1). 버튼·입력 없음 -->
+<div class="share-capture" id="share-capture" aria-hidden="true"></div>
 
 <!-- 전체 초기화 확인 모달 -->
 <div class="modal-overlay" id="reset-modal">
@@ -2610,19 +2579,14 @@ function renderSummary() {
   if (state.participants.length === 0) {
     list.innerHTML = '<div class="empty">참가 명단을 추가하면 정산이 보여요</div>';
   } else {
-    list.innerHTML = r.rows.slice().sort((a, b) => b.final - a.final).map(x => {
-      const parts = ['게임 결과 ' + fmtSignedMan(x.game)];
-      if (x.share > 0) parts.push('비용 분담 −' + fmtMan(x.share));
-      if (x.refund > 0) parts.push('결제 환급 +' + fmtMan(x.refund));
-      return `
+    list.innerHTML = finalRowsView(r).map(x => `
         <div class="fs-row">
           <span class="fs-name">${escapeHtml(x.name)}</span>
           <span class="fs-right">
-            <span class="fs-amount ${pnlClass(x.final)}">${fmtSignedMan(x.final)}</span>
-            <span class="fs-detail">${parts.map(t => `<span class="fs-part">${t}</span>`).join(' / ')}</span>
+            <span class="fs-amount ${pnlClass(x.final)}">${x.amount}</span>
+            <span class="fs-detail">${x.parts.map(t => `<span class="fs-part">${t}</span>`).join(' / ')}</span>
           </span>
-        </div>`;
-    }).join('');
+        </div>`).join('');
   }
   // 경고만 한 줄씩
   const warns = [];
@@ -2659,6 +2623,7 @@ function render() {
   renderExpenses();
   renderSummary();
   renderSessionView();
+  updateSharePreview();
 }
 
 function escapeHtml(str) {
@@ -2685,10 +2650,8 @@ function loadHtml2canvas() {
 }
 
 // ========== 공통 캡쳐 → 공유/다운로드 헬퍼 ==========
-async function captureAndShare(element, filename, shareTitle, shareText) {
-  const blob = await new Promise(resolve =>
-    element.__pendingCanvas.toBlob(resolve, 'image/png')
-  );
+// blob: 미리 만들어 둔 PNG (공유 시트가 사용자 탭 직후 바로 열리도록 탭 전에 준비한다)
+async function captureAndShare(blob, filename, shareTitle, shareText) {
   const file = new File([blob], filename, { type: 'image/png' });
 
   // Web Share API 시도 (모바일에서 OS 공유 시트 → 카톡 선택 가능)
@@ -2712,25 +2675,184 @@ async function captureAndShare(element, filename, shareTitle, shareText) {
   return navigator.canShare ? 'downloaded' : 'downloaded-notice';
 }
 
-// ========== 이미지 공유 (임시 — 전용 카드는 ledger-share-cards.md에서 교체) ==========
-// 화면에 보이는 요소를 폰 폭 그대로 캡처한다
-async function captureElement(el, btn, filename, title, text, ignore) {
-  const originalHtml = btn ? btn.innerHTML : '';
-  if (btn) { btn.textContent = '⏳ 생성 중...'; btn.disabled = true; }
-  try {
-    await loadHtml2canvas();
-    window.scrollTo(0, 0); // 고정(sticky) 요소가 제자리에 그려지도록
-    await new Promise(r => setTimeout(r, 50));
-    const canvas = await html2canvas(el, {
-      backgroundColor: '#f4f6fa',
-      scale: 2,
+// ========== 공유 카드 (specs/ledger-share-cards.md) ==========
+// 미리보기(#sp-cards)와 캡처용 390px 사본(#share-capture)에 같은 카드 HTML을 넣고, 캡처는 사본만 한다
+const SHARE_CAPTURE_WIDTH = 390; // D1
+let shareKind = null;       // 'session' | 'final' | null(닫힘)
+let shareHtml = '';
+let sharePrepared = null;   // Promise<Blob> — 카드 HTML이 바뀌면 다시 만든다
+
+// 최종 정산 행 (화면의 최종 정산과 공유 카드가 같은 문구를 쓴다): 최종 금액 내림차순
+function finalRowsView(r) {
+  return r.rows.slice().sort((a, b) => b.final - a.final).map(x => {
+    const parts = ['게임 결과 ' + fmtSignedMan(x.game)];
+    if (x.share > 0) parts.push('비용 분담 −' + fmtMan(x.share));
+    if (x.refund > 0) parts.push('결제 환급 +' + fmtMan(x.refund));
+    return { name: x.name, final: x.final, amount: fmtSignedMan(x.final), parts };
+  });
+}
+function shareDateText() {
+  return state.date ? `${formatDateKor(state.date)} ${dowKor(state.date)}` : '';
+}
+function shcParts(parts) {
+  return parts.map(t => `<span class="shc-part">${escapeHtml(t)}</span>`).join(' / ');
+}
+
+// R2. 세션 결과 카드
+function sessionCardHtml(s) {
+  const c = sessionCheck(s);
+  const nameOf = pid => (state.participants.find(p => p.id === pid) || {}).name || '';
+  const dealer = s.dealer ? '딜러 ' + nameOf(s.dealer) : '딜러+플레이';
+  const rows = s.players.map(pid => {
+    const e = s.entries[pid] || { buyin: 0, remain: null };
+    const pnl = e.remain === null ? null : e.remain - (e.buyin || 0);
+    const badge = s.dealer === pid ? '<span class="shc-badge">딜러</span>' : '';
+    return `
+      <div class="shc-row">
+        <span class="shc-name">${escapeHtml(nameOf(pid))}${badge}</span>
+        <span class="shc-right">
+          <span class="shc-amt ${pnlClass(pnl)}">${pnl === null ? '—' : fmtSignedMan(pnl)}</span>
+          <span class="shc-detail">${shcParts(['바인 ' + fmtMan(e.buyin || 0), e.remain === null ? '남은 칩 미입력' : '남은 칩 ' + fmtMan(e.remain)])}</span>
+        </span>
+      </div>`;
+  }).join('');
+  const status = c.kind === 'ok' ? '✓ 바인과 남은 칩이 일치해요' : c.text;
+  return `
+    <div class="shc-card">
+      <span class="shc-mark">HOLDEMMATES</span>
+      <span class="shc-sub">${escapeHtml(shareDateText() + ' 모임 · ' + dealer)}</span>
+      <div class="shc-title">${escapeHtml(s.name)} 결과</div>
+      ${rows}
+      <div class="shc-totals"><span>바인 합계 ${fmtMan(c.buyin)}</span><span>남은 칩 합계 ${fmtMan(c.remain)}</span></div>
+      <div class="shc-status st-${c.kind}">${escapeHtml(status)}</div>
+      <span class="shc-foot">칩 기준 손익이에요 · 최종 금액은 최종 정산 공유에서 확인해요</span>
+    </div>`;
+}
+
+// R3. 최종 정산 카드 + 비용 카드 (비용 0건이면 비용 카드 없음)
+function finalCardsHtml() {
+  const r = computeSettlement(state);
+  const rows = finalRowsView(r).map(x => `
+      <div class="shc-row">
+        <span class="shc-name">${escapeHtml(x.name)}</span>
+        <span class="shc-right">
+          <span class="shc-amt ${pnlClass(x.final)}">${x.amount}</span>
+          <span class="shc-detail">${shcParts(x.parts)}</span>
+        </span>
+      </div>`).join('');
+  const n = state.sessions.length;
+  const bad = state.sessions.filter(s => sessionCheck(s).kind !== 'ok').map(s => s.name);
+  const status = bad.length === 0
+    ? `<div class="shc-status st-ok">✓ 세션 ${n}개 모두 바인·남은 칩 일치</div>`
+    : `<div class="shc-status st-missing">⚠ ${escapeHtml(bad.join(', '))} 정산이 아직 안 맞아요. 공유 전에 확인해 주세요</div>`;
+  let html = `
+    <div class="shc-card">
+      <span class="shc-mark">HOLDEMMATES</span>
+      <span class="shc-sub">${escapeHtml(shareDateText() + ' · 세션 ' + n + '개')}</span>
+      <div class="shc-title">최종 정산</div>
+      ${rows}
+      ${status}
+    </div>`;
+  if (state.expenses.length) {
+    const total = state.expenses.reduce((sum, e) => sum + e.amount, 0);
+    const items = state.expenses.map(e => {
+      const payer = e.payerId ? state.participants.find(p => p.id === e.payerId) : null;
+      return `
+        <div class="shc-ex-row">
+          <span class="shc-ex-left">
+            <span class="shc-ex-name">${escapeHtml(e.name)}</span>
+            <span class="shc-ex-payer">${payer ? escapeHtml(payer.name) + ' 결제' : '결제자 미지정'}</span>
+          </span>
+          <span class="shc-ex-amount">${fmtMan(e.amount)}</span>
+        </div>`;
+    }).join('');
+    html += `
+    <div class="shc-card shc-expense">
+      <div class="shc-h2">비용</div>
+      ${items}
+      <div class="shc-ex-total"><span>총</span><strong>${fmtMan(total)}</strong></div>
+    </div>`;
+  }
+  return html;
+}
+
+// "세션 결과 공유" / "최종 정산 공유" 버튼 → 미리보기
+function openSharePreview(kind) {
+  if (kind === 'session') {
+    const s = currentSession();
+    if (!s) return;
+    if (s.players.length === 0) { showToast('핸디가 없어요. 공유할 내용이 없어요'); return; }
+  } else if (state.participants.length === 0) {
+    showToast('참가 명단이 없어요. 정산할 내용이 없어요'); return;
+  }
+  shareKind = kind;
+  document.getElementById('sp-title').textContent = kind === 'session' ? '세션 결과 공유' : '최종 정산 공유';
+  shareHtml = '';
+  updateSharePreview();
+  document.body.classList.add('share-open');
+  document.getElementById('share-preview').hidden = false;
+  document.querySelector('#share-preview .sp-body').scrollTop = 0;
+  prepareShareImage().catch(() => {}); // 실패하면 "이미지로 공유하기"에서 다시 시도하고 그때 알린다
+}
+function closeSharePreview() {
+  if (!shareKind) return;
+  shareKind = null; shareHtml = ''; sharePrepared = null;
+  document.getElementById('share-preview').hidden = true;
+  document.body.classList.remove('share-open');
+  document.getElementById('sp-cards').innerHTML = '';
+  document.getElementById('share-capture').innerHTML = '';
+}
+// 미리보기 중 데이터가 바뀌면(실시간 동기화) 카드를 다시 그린다
+function updateSharePreview() {
+  if (!shareKind) return;
+  let html;
+  if (shareKind === 'session') {
+    const s = currentSession();
+    if (!s) { closeSharePreview(); return; }
+    html = sessionCardHtml(s);
+  } else {
+    html = finalCardsHtml();
+  }
+  if (html === shareHtml) return;
+  shareHtml = html;
+  sharePrepared = null;
+  document.getElementById('sp-cards').innerHTML = html;
+  document.getElementById('share-capture').innerHTML = html;
+}
+// 캡처용 사본(390px)을 PNG로. html2canvas는 공유 버튼을 누른 뒤에 처음 불러온다 (common-pwa-performance R2)
+function prepareShareImage() {
+  if (sharePrepared) return sharePrepared;
+  const p = (async () => {
+    const h2c = await loadHtml2canvas();
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await h2c(document.getElementById('share-capture'), {
+      backgroundColor: '#dfe5f0',
+      scale: window.devicePixelRatio || 1,
       logging: false,
-      useCORS: true,
-      ignoreElements: ignore || (() => false)
+      useCORS: true
     });
-    el.__pendingCanvas = canvas;
-    const result = await captureAndShare(el, filename, title, text);
-    delete el.__pendingCanvas;
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('이미지를 만들지 못했어요');
+    return blob;
+  })();
+  sharePrepared = p;
+  p.catch(() => { if (sharePrepared === p) sharePrepared = null; });
+  return p;
+}
+async function shareFromPreview(btn) {
+  if (!shareKind) return;
+  const kind = shareKind;
+  const s = kind === 'session' ? currentSession() : null;
+  const safeName = s ? (s.name || '세션').replace(/[\\/:*?"<>|]/g, '_') : '';
+  const filename = kind === 'session' ? `홀덤_${state.date || 'untitled'}_${safeName}.png` : `홀덤정산_${state.date || 'untitled'}.png`;
+  const title = kind === 'session' ? `홀덤 정산 - ${s.name}` : '홀덤 정산 결과';
+  const text = kind === 'session' ? `홀덤 정산 결과 · ${s.name} (${state.date || ''})` : `홀덤 정산 결과 (${state.date || ''})`;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ 이미지 만드는 중...';
+  try {
+    const blob = await prepareShareImage();
+    const result = await captureAndShare(blob, filename, title, text);
     if (result === 'downloaded-notice') {
       setTimeout(() => {
         alert('이미지가 다운로드 되었어요!\n카톡 채팅창에 끌어다 놓으시면 공유 가능합니다.');
@@ -2739,41 +2861,11 @@ async function captureElement(el, btn, filename, title, text, ignore) {
   } catch (err) {
     alert('이미지 생성 실패: ' + err.message);
   } finally {
-    if (btn) { btn.innerHTML = originalHtml; btn.disabled = false; }
+    btn.disabled = false;
+    btn.textContent = label;
   }
 }
-
-// 세션 결과 공유 (세션 화면 상단 버튼)
-async function shareSession(btn) {
-  const s = currentSession();
-  if (!s) return;
-  if (s.players.length === 0) {
-    alert('핸디가 없어요. 공유할 내용이 없어요.');
-    return;
-  }
-  const safeName = (s.name || '세션').replace(/[\\/:*?"<>|]/g, '_');
-  await captureElement(
-    document.getElementById('session-view'), btn,
-    `홀덤_${state.date || 'untitled'}_${safeName}.png`,
-    `홀덤 정산 - ${s.name}`,
-    `홀덤 정산 결과 · ${s.name} (${state.date || ''})`,
-    n => n.classList && (n.classList.contains('sv-delete') || n.classList.contains('sv-share'))
-  );
-}
-
-// 최종 정산 공유 (모임 화면 하단 버튼)
-async function shareImage(btn) {
-  if (state.participants.length === 0) {
-    alert('참가 명단이 없어요. 정산할 내용이 없어요.');
-    return;
-  }
-  await captureElement(
-    document.getElementById('settlement-section'), btn,
-    `홀덤정산_${state.date || 'untitled'}.png`,
-    '홀덤 정산 결과',
-    `홀덤 정산 결과 (${state.date || ''})`
-  );
-}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareKind) closeSharePreview(); });
 
 // ========== Import/Export ==========
 function exportData() {
@@ -2860,6 +2952,7 @@ document.getElementById('reset-modal').addEventListener('click', e => {
 function route() {
   flushSave(); // 이전 화면에서 대기 중이던 저장을 먼저 보낸다
   closeMoreMenu();
+  closeSharePreview();
   const params = new URLSearchParams(location.search);
   const nextRoom = params.get('room');
   const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : 'home');
