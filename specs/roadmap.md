@@ -18,7 +18,7 @@
 | ledger-meeting-session.md | 완료 | 모임(로비)/세션 구조 분리, 세션별 핸디·딜러, 남은 칩 즉시 검증, 딜러 수익 비용 분담 제외 |
 | ledger-share-cards.md | 완료 | 세션 결과 공유·최종 정산 공유 전용 세로 카드로 이미지 공유 교체 |
 | common-brand-logo.md | 완료 | 새 HM 로고 4종 적용, 공식 브랜드 색으로 recolor |
-| common-brand-colors.md | 확정 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
+| common-brand-colors.md | 개발중 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -30,7 +30,7 @@
 | 3 | ledger-meeting-session.md | feature/meeting-session | 완료 | PR #9 머지 (2026-12-04) |
 | 4 | ledger-share-cards.md | feature/share-cards | 완료 | PR #10 머지 (2026-12-04) |
 | 5 | common-brand-logo.md | feature/brand-logo | 완료 | PR #11 머지 (2026-12-04) |
-| 6 | common-brand-colors.md | feature/brand-colors | 대기 | 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
+| 6 | common-brand-colors.md | feature/brand-colors | 진행중 | 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
