@@ -1182,7 +1182,7 @@
   .sv-name::after{ content:' ✎'; font-size:14px; color:var(--text-dim); font-weight:400; }
   .sv-name-input{ flex:1; min-width:0; height:44px; background:#fff; font-weight:700; }
   .sv-share{ flex:0 0 auto; height:44px; padding:0 12px; background:#fff; border:1px solid var(--border); border-radius:9px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
-  .sv-check{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; padding:10px 14px; border-radius:10px; font-size:14px; }
+  .sv-check{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; padding:10px 14px; border-radius:10px; font-size:14px; }
   .sv-check:empty{ display:none; }
   .sv-check-status{ white-space:nowrap; }
   .sv-sec{ margin:10px 0 16px; }
@@ -1389,7 +1389,6 @@
         aria-label="세션 이름" onblur="finishRenameSession(true)" onkeydown="onRenameKey(event)">
       <button class="sv-share" onclick="openSharePreview('session')">세션 결과 공유</button>
     </div>
-    <div class="sv-check st-empty" id="sv-check"></div>
   </div>
   <div id="sv-body">
     <div class="sv-sec">
@@ -1401,6 +1400,8 @@
       <div class="sv-chips" id="sv-handi"></div>
     </div>
     <div class="sv-table" id="sv-table"></div>
+    <!-- 검증 바 (R5): 입력 표 바로 아래 -->
+    <div class="sv-check st-empty" id="sv-check"></div>
     <button class="sv-delete" id="sv-delete" onclick="removeCurrentSession()">이 세션 삭제</button>
   </div>
 </div>
