@@ -881,10 +881,6 @@
   .lobby-del{ background:transparent; border:1px solid var(--color-negative); color:var(--color-negative); border-radius:7px; padding:4px 11px; font-size:11px; font-weight:700; cursor:pointer; flex:0 0 auto; text-transform:none; letter-spacing:0; }
   .lobby-del:hover{ background:var(--color-negative); color:var(--color-text-inverse); border-color:var(--color-negative); }
   body.not-host .lobby-del{ display:none !important; }
-  /* 방 상태 배지 — 잠김은 비활성(회색 채움), 열림은 눈에 띄게 (room-lock R4, common-color-hierarchy R4) */
-  .room-badge{ display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; border-radius:8px; padding:3px 10px; flex:0 0 auto; white-space:nowrap; }
-  .room-badge.locked{ color:var(--color-on-disabled); background:var(--color-disabled); filter:grayscale(1); } /* 자물쇠 이모지도 흑백 */
-  .room-badge.open{ color:var(--color-text-inverse); background:var(--color-positive); }
   .lobby-players{ display:flex; align-items:center; gap:12px; }
   .lobby-pcount{ font-size:16px; font-weight:700; color:var(--color-text); white-space:nowrap; font-variant-numeric:tabular-nums; flex:0 0 auto; }
   .lobby-names{ display:flex; flex-wrap:wrap; gap:6px; flex:1; }
@@ -912,10 +908,26 @@
   .date-edit-btn:hover{ border-color:var(--color-primary); background:var(--color-surface-subtle); }
   .date-edit-input{ margin-left:8px; padding:9px 12px; border:1px solid var(--color-line); border-radius:8px; background:var(--color-surface); font-size:14px; }
   body.not-host .date-edit-btn{ display:none !important; }
-  /* 잠금 토글 — 중립 톤. 삭제(위험/빨강)와 시각적으로 명확히 구분 (R5) */
-  .lock-toggle-btn{ margin-left:6px; background:var(--color-secondary); border:1px solid var(--color-secondary); border-radius:8px; height:34px; padding:0 12px; color:var(--color-on-secondary); font-size:12px; font-weight:700; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
-  .lock-toggle-btn:hover{ border-color:var(--color-primary); color:var(--color-on-secondary); }
-  body.not-host .lock-toggle-btn{ display:none !important; }
+  /* 기록 담당 (specs/ledger-record-keeper.md R3) — 잠김 배지·열어주기 자리 */
+  .keeper-row{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; flex:1 1 0; min-width:0; } /* basis 0 — 칩이 많으면 버튼을 밀지 않고 안에서 줄바꿈 */
+  .keeper-row:empty{ display:none; }
+  .keeper-label{ font-size:12px; font-weight:700; color:var(--color-text-muted); white-space:nowrap; }
+  .keeper-chip{ font-size:12px; font-weight:700; color:var(--color-on-secondary); background:var(--color-secondary); border-radius:12px; padding:3px 10px; white-space:nowrap; }
+  .keeper-none{ font-size:12px; color:var(--color-text-muted); }
+  .keeper-me{ display:inline-flex; align-items:center; font-size:12px; font-weight:700; color:var(--color-text-inverse); background:var(--color-positive); border-radius:8px; padding:3px 10px; white-space:nowrap; flex:0 0 auto; }
+  .keeper-me[hidden]{ display:none; }
+  /* 담당자 변경 — 보조 단계(연한 파랑). 삭제(빨강)와 구분 */
+  .keeper-edit-btn{ background:var(--color-secondary); border:1px solid var(--color-secondary); border-radius:8px; height:40px; padding:0 12px; color:var(--color-on-secondary); font-size:12px; font-weight:700; cursor:pointer; flex:0 0 auto; white-space:nowrap; letter-spacing:0; text-transform:none; }
+  .keeper-edit-btn:hover{ border-color:var(--color-primary); color:var(--color-on-secondary); }
+  body.not-host .keeper-edit-btn{ display:none !important; }
+  #keeper-sheet{ z-index:200; } /* 하단 고정 툴바(100) 위로 */
+  .ks-list{ display:flex; flex-direction:column; gap:4px; margin:4px 0 16px; text-align:left; max-height:50vh; overflow-y:auto; }
+  .ks-item{ display:flex; align-items:center; gap:12px; min-height:44px; padding:0 6px; border-radius:8px; font-size:15px; font-weight:600; color:var(--color-text); cursor:pointer; }
+  .ks-item input{ width:20px; height:20px; padding:0; flex:0 0 auto; accent-color:var(--color-strong); }
+  .ks-note{ font-size:13px; color:var(--color-text-muted); line-height:1.5; margin-bottom:10px; }
+  .ks-actions{ display:flex; gap:8px; }
+  .ks-actions > *{ flex:1; }
+  .player-chip button:disabled{ opacity:.35; cursor:default; }
   .date-del-btn{ margin-left:6px; background:transparent; border:1px solid var(--color-line); border-radius:8px; width:34px; height:34px; padding:0; color:var(--color-negative); font-size:14px; cursor:pointer; flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
   .date-del-btn:hover{ border-color:var(--color-negative); background:var(--color-negative-soft); }
   body.not-host .date-del-btn{ display:none !important; }
@@ -934,7 +946,6 @@
   /* 터치 영역 최소 40px — 시각 크기를 키우기 곤란한 곳은 히트 영역만 확장 */
   .btn-small, .btn-share-session, .btn-delete-session, .exp-item-del { min-height:40px; }
   .date-edit-btn, .date-del-btn { width:40px; height:40px; }
-  .lock-toggle-btn { height:40px; }
   .collapse-toggle { width:40px; height:40px; margin:-7px; }
   .step-btn { position:relative; }
   .step-btn::after { content:''; position:absolute; inset:-3px; }
@@ -949,7 +960,6 @@
   /* (폰 폭 고정: 원래 max-width:600px 규칙 — specs/common-mobile-fixed.md) */
   .detail-topbar{ flex-wrap:wrap; gap:10px 8px; padding:12px; }
   .detail-topbar .detail-date{ flex:1 0 100%; }
-  .detail-topbar .lock-toggle-btn{ margin-left:0; }
 
 
   /* R2. 최종 정산 상단 요약 — 모바일 전용 */
@@ -1032,8 +1042,6 @@
   body.handis-mode #detail-view,
   body.handis-mode .toolbar-fixed,
   body.handis-mode .footer-spacer{ display:none !important; }
-  /* 잠김/열림 배지·토글은 숨긴다 (R26 — ledger-record-keeper.md가 대체) */
-  #room-lock-badge, .lock-toggle-btn{ display:none !important; }
 
   .gate-card{ padding:24px 20px; }
   .gate-title{ font-size:20px; font-weight:700; color:var(--color-text); margin-bottom:6px; }
@@ -1363,6 +1371,19 @@
   </div>
 </div>
 
+<!-- 담당자 변경 (마스터 전용, ledger-record-keeper R3) -->
+<div class="hm-modal" id="keeper-sheet" role="dialog" aria-modal="true" aria-labelledby="ks-title" hidden>
+  <div class="hm-modal-card">
+    <div class="hm-modal-title" id="ks-title">기록 담당 지정</div>
+    <div class="ks-note">체크한 사람은 마스터가 없어도 이 모임을 입력할 수 있어요</div>
+    <div class="ks-list" id="ks-list"></div>
+    <div class="ks-actions">
+      <button class="gate-basic" onclick="closeKeeperSheet()">취소</button>
+      <button class="gate-primary" id="ks-save" onclick="saveKeepers()">저장</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== Detail (상세 화면) ===== -->
 <div class="container" id="detail-view">
 <div id="room-main">
@@ -1372,10 +1393,11 @@
   <span class="detail-date" id="detail-date-display">
     <span class="d-text">—</span>
     <span class="dow">—</span>
+    <span class="keeper-me" id="keeper-me" hidden>✏️ 기록 담당</span>
   </span>
-  <span class="room-badge locked" id="room-lock-badge">🔒 잠김</span>
+  <div class="keeper-row" id="keeper-row"></div>
+  <button class="keeper-edit-btn" id="keeper-edit-btn" onclick="openKeeperSheet()">담당자 변경</button>
   <button class="date-edit-btn" id="date-edit-btn" onclick="openDateEdit()" title="날짜 수정">✎</button>
-  <button class="lock-toggle-btn" id="lock-toggle-btn" onclick="toggleLock()">열어주기</button>
   <button class="date-del-btn" id="date-del-btn" onclick="deleteGame(roomId, false)" title="이 모임 삭제">🗑</button>
   <input type="date" id="game-date" class="date-edit-input" style="display:none" onchange="onDateInputChange()">
 </div>
@@ -1714,8 +1736,7 @@ const HOST_EMAIL = "iamrlgns@gmail.com"; // 이 계정만 수정 가능(방장)
 let roomId = null; // 날짜(doc ID)
 let viewMode = 'home';
 let currentUser = null, roomHostUid = null, isHost = false;
-let roomLocked = true; // rooms/{id}.locked — 화면에 쓰지 않음 (auth-member-login R26: 편집은 마스터만)
-let roomLockedRaw;      // 문서의 locked 원래 값 (날짜 변경으로 문서를 옮길 때 그대로 승계 — 필드를 지우지 않음)
+let roomKeepers = [];   // rooms/{id}.keeperHandiIds — 기록 담당 핸디 (ledger-record-keeper R1). 옛 locked 필드는 무시
 let applyingRemote = false; // 원격 반영 중 재저장 방지
 let roomUnsub = null; // 현재 방 onSnapshot 구독 해제 함수 (방을 벗어나면 호출)
 
@@ -2089,15 +2110,17 @@ async function changePassword() {
 // ===== 핸디 (마스터: 목록 구독 — 명단 추가·핸디 관리에서 사용) =====
 let handis = [];         // [{id, name, createdAt}] 이름순
 let handisUnsub = null;
+// 마스터와 기록 담당만 구독한다 (명단 추가에 필요 — ledger-record-keeper R4)
 function watchHandis() {
-  if (isHost && !handisUnsub) {
+  const want = isHost || isKeeper();
+  if (want && !handisUnsub) {
     handisUnsub = db.collection('handis').onSnapshot(snap => {
       handis = snap.docs.map(d => Object.assign({ id: d.id }, d.data()))
         .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ko'));
       renderRosterPicker();
       if (viewMode === 'handis') renderHandis();
     }, err => console.warn('핸디 구독 오류', err));
-  } else if (!isHost && handisUnsub) {
+  } else if (!want && handisUnsub) {
     handisUnsub(); handisUnsub = null; handis = [];
   }
 }
@@ -2109,13 +2132,19 @@ function roomHandiIds(st) {
   return ids;
 }
 
+// 내가 이 모임의 기록 담당인지 (ledger-record-keeper R4)
+function isKeeper() {
+  const h = myHandiId();
+  return !!(h && roomId && roomKeepers.includes(h));
+}
+
 function applyPermissionUI() {
-  // 편집은 마스터만 (auth-member-login R15·R26 — 잠김/열림은 더 이상 권한에 쓰지 않음)
-  const canEdit = isHost;
+  // 편집 = 마스터 또는 기록 담당 (ledger-record-keeper R4)
+  const canEdit = canEditNow();
   document.body.classList.toggle('view-only', !canEdit);
-  document.body.classList.toggle('not-host', !isHost); // 날짜수정/삭제/잠금토글 등 마스터 전용 관리 버튼은 항상 isHost 기준
-  renderLockBadge();
-  renderLockToggleBtn();
+  document.body.classList.toggle('not-host', !isHost); // 날짜 수정·모임 삭제·담당자 변경은 마스터만 (R3·시나리오 4)
+  renderKeepers();
+  if (roomId) renderParticipantsDisplay(); // 담당자가 바뀌면 명단 × 비활성 상태도 갱신 (R5)
   const bar = document.getElementById('host-bar');
   if (!bar) return;
   if (isHost) {
@@ -2128,41 +2157,55 @@ function applyPermissionUI() {
   }
 }
 
-// ===== 방 잠금/열림 (room-lock) =====
-function renderLockBadge() {
-  const el = document.getElementById('room-lock-badge');
-  if (!el) return;
-  el.className = 'room-badge ' + (roomLocked ? 'locked' : 'open');
-  el.textContent = roomLocked ? '🔒 잠김' : '🔓 열림';
+// ===== 기록 담당 (specs/ledger-record-keeper.md) =====
+function keeperName(handiId) {
+  const p = state.participants.find(x => x.handiId === handiId);
+  return p ? p.name : (handiName(handiId) || '?');
 }
-
-function renderLockToggleBtn() {
-  const btn = document.getElementById('lock-toggle-btn');
-  if (!btn) return;
-  btn.textContent = roomLocked ? '열어주기' : '잠그기';
-}
-
-// 마스터 전용: locked 필드만 부분 업데이트 (문서 전체 덮어쓰지 않음, R5)
-function toggleLock() {
-  if (!isHost || !roomId) return;
-  if (roomLocked) {
-    setLocked(false); // 열어주기 — 되돌리기 쉬우므로 확인창 없음
+// 상단바: 담당자 이름 칩 + (내가 담당이면) "✏️ 기록 담당" 배지 (R3)
+function renderKeepers() {
+  const row = document.getElementById('keeper-row');
+  const me = document.getElementById('keeper-me');
+  if (!row || !me) return;
+  me.hidden = !(isKeeper() && !isHost);
+  if (roomKeepers.length) {
+    row.innerHTML = '<span class="keeper-label">기록 담당</span>' +
+      roomKeepers.map(id => `<span class="keeper-chip">${escapeHtml(keeperName(id))}</span>`).join('');
   } else {
-    if (confirm('이 모임을 잠글까요? 다른 사람은 더 이상 수정할 수 없어요.')) setLocked(true);
+    row.innerHTML = isHost ? '<span class="keeper-none">기록 담당 없음</span>' : '';
   }
 }
-
-async function setLocked(value) {
+// 담당자 후보 = 이 모임 명단의 핸디 (R2)
+function openKeeperSheet() {
+  if (!isHost || !roomId) return;
+  const cands = state.participants.filter(p => typeof p.handiId === 'string' && p.handiId);
+  const list = document.getElementById('ks-list');
+  list.innerHTML = cands.length ? cands.map(p => `
+      <label class="ks-item"><input type="checkbox" value="${p.handiId}"${roomKeepers.includes(p.handiId) ? ' checked' : ''}>${escapeHtml(p.name)}</label>`).join('')
+    : '<div class="ks-note">명단에 핸디가 없어요. 먼저 참가 명단을 추가해 주세요</div>';
+  document.getElementById('ks-save').disabled = !cands.length;
+  document.getElementById('keeper-sheet').hidden = false;
+}
+function closeKeeperSheet() { document.getElementById('keeper-sheet').hidden = true; }
+async function saveKeepers() {
+  if (!isHost || !roomId) return;
+  const ids = Array.from(document.querySelectorAll('#ks-list input:checked')).map(i => i.value);
+  const btn = document.getElementById('ks-save');
+  btn.disabled = true;
   try {
-    await roomRef().update({
-      locked: value,
-      lastEditedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    flushSave(); // 대기 중인 명단 변경을 먼저 보낸다
+    await roomRef().update({ keeperHandiIds: ids, lastEditedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    roomKeepers = ids;
+    recomputeRole();
+    closeKeeperSheet();
+    showToast(ids.length ? '기록 담당을 저장했어요' : '기록 담당을 모두 해제했어요');
   } catch (e) {
-    alert('잠금 상태 변경 실패: ' + e.message);
+    alert('담당자 저장 실패: ' + e.message);
+  } finally {
+    btn.disabled = false;
   }
 }
-// ===== /방 잠금/열림 =====
+// ===== /기록 담당 =====
 
 // 방 구독: 로컬 캐시(R3)가 있으면 캐시 스냅샷이 먼저 와서 바로 그려지고, 서버 스냅샷이 오면 갱신된다
 function subscribeRoom() {
@@ -2176,8 +2219,7 @@ function subscribeRoom() {
     if (!snap.exists) { checkMissingSession(); return; }
     const data = snap.data();
     roomHostUid = data.hostUid || null;
-    roomLocked = data.locked !== false;
-    roomLockedRaw = data.locked;
+    roomKeepers = Array.isArray(data.keeperHandiIds) ? data.keeperHandiIds : [];
     if (roomDenied) { roomDenied = false; document.body.classList.remove('gate-mode'); }
     recomputeRole();
     if (snap.metadata.hasPendingWrites) return; // 내가 방금 쓴 변경은 무시(루프 방지)
@@ -2234,6 +2276,7 @@ async function createGame() {
       hostUid: auth.currentUser.uid,
       hostName: auth.currentUser.displayName || '',
       handiIds: [], // 참가 핸디 목록 — 읽기 권한 판별용 (auth-member-login R4)
+      keeperHandiIds: [], // 기록 담당 핸디 (ledger-record-keeper R1)
       state: fresh,
       lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -2354,8 +2397,8 @@ async function onDateInputChange() {
     await db.collection('rooms').doc(newDate).set({
       hostUid: roomHostUid || auth.currentUser.uid,
       hostName: auth.currentUser.displayName || '',
-      ...(roomLockedRaw !== undefined ? { locked: roomLockedRaw } : {}), // 옛 locked 필드는 지우지 않고 그대로 승계 (R26)
       handiIds: roomHandiIds(newState),
+      keeperHandiIds: roomKeepers.slice(), // 기록 담당은 그대로 승계
       state: newState,
       lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -2854,20 +2897,26 @@ function cancelSave() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
 window.addEventListener('pagehide', flushSave);
 function writeRoom() {
-  if (roomId && isHost) { // 저장은 마스터만 (auth-member-login R15·R24)
-    roomRef().set({
-      hostUid: roomHostUid || (auth.currentUser && auth.currentUser.uid),
-      handiIds: roomHandiIds(state), // 명단이 바뀌면 함께 갱신 (R4)
-      state: state,
-      lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true }).catch(e => {
-      console.error('저장 오류', e);
-      if (e.code === 'permission-denied') {
-        alert('저장 권한이 없어요. 마스터 로그인 상태를 확인해 주세요.');
-      }
-    });
+  if (!roomId || !canEditNow()) return; // 저장은 마스터·기록 담당만 (ledger-record-keeper R4·R6)
+  const data = {
+    handiIds: roomHandiIds(state), // 명단이 바뀌면 함께 갱신 (auth-member-login R4)
+    state: state,
+    lastEditedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  // 담당자는 내용만 바꿀 수 있다 (규칙: state·handiIds·시각만). hostUid·keeperHandiIds는 마스터만 쓴다
+  if (isHost) {
+    data.hostUid = roomHostUid || (auth.currentUser && auth.currentUser.uid);
+    // 명단에서 빠진 담당자는 담당자 목록에서도 뺀다 (R5)
+    roomKeepers = roomKeepers.filter(id => data.handiIds.includes(id));
+    data.keeperHandiIds = roomKeepers;
   }
+  roomRef().set(data, { merge: true }).catch(e => {
+    console.error('저장 오류', e);
+    if (e.code === 'permission-denied') {
+      alert('저장 권한이 없어요. 기록 담당이 해제됐을 수 있어요.');
+    }
+  });
 }
 
 function load() {
@@ -2878,8 +2927,8 @@ function load() {
   state = normalizeState(state); // 구버전 마이그레이션 + 핸디/딜러 변환 (R4)
 }
 
-// 지금 편집할 수 있는지 — 이번 스펙에선 마스터만 (auth-member-login R15)
-function canEditNow() { return isHost; }
+// 지금 편집할 수 있는지 — 마스터 또는 이 모임의 기록 담당 (ledger-record-keeper R4)
+function canEditNow() { return isHost || isKeeper(); }
 
 // ========== 참가 명단 ==========
 // 명단 추가는 핸디 선택으로만 (R22). name은 추가 당시 핸디 이름의 스냅샷 (R4)
@@ -2898,6 +2947,12 @@ function addPlayer(handiId) {
 }
 
 function removePlayer(id) {
+  // 기록 담당인 핸디는 마스터만 명단에서 뺄 수 있다 (ledger-record-keeper R5)
+  const target = state.participants.find(p => p.id === id);
+  if (!isHost && target && roomKeepers.includes(target.handiId)) {
+    showToast('기록 담당은 마스터만 명단에서 뺄 수 있어요');
+    return;
+  }
   // 어느 세션에든 금액이 입력된 사람은 명단에서 뺄 수 없다 (R2)
   if (state.sessions.some(s => hasAmount(s, id))) {
     showToast('세션에 금액이 입력된 사람은 명단에서 뺄 수 없어요');
@@ -3098,12 +3153,14 @@ function renderParticipantsDisplay() {
     el.innerHTML = '<div class="empty">아직 명단이 비어 있어요. 위에서 핸디를 골라 추가해 주세요</div>';
     return;
   }
-  el.innerHTML = state.participants.map(p => `
+  el.innerHTML = state.participants.map(p => {
+    const keeperLocked = !isHost && roomKeepers.includes(p.handiId); // 담당자 화면에선 담당자 삭제 비활성 (R5)
+    return `
     <div class="player-chip selected">
       <span>${escapeHtml(p.name)}</span>
-      <button onclick="removePlayer('${p.id}')" title="명단에서 빼기" aria-label="${escapeHtml(p.name)} 명단에서 빼기">×</button>
-    </div>
-  `).join('');
+      <button onclick="removePlayer('${p.id}')"${keeperLocked ? ' disabled title="기록 담당은 마스터만 뺄 수 있어요"' : ' title="명단에서 빼기"'} aria-label="${escapeHtml(p.name)} 명단에서 빼기">×</button>
+    </div>`;
+  }).join('');
 }
 
 // 핸디 선택 목록 (R22): 검색어로 거르고, 이미 명단에 있는 핸디는 뺀다
@@ -3315,6 +3372,7 @@ function render() {
     dateDisplay.textContent = '';
   }
   renderParticipantsDisplay();
+  renderKeepers(); // 담당자 이름은 명단에서 가져오므로 기록을 그릴 때 함께 갱신
   renderRosterPicker();
   renderSessionCards();
   renderExpenses();
@@ -3581,8 +3639,7 @@ function route() {
     unsubscribeRoom();
     roomId = null;
     roomHostUid = null;
-    roomLocked = true;
-    roomLockedRaw = undefined;
+    roomKeepers = [];
   }
   roomDenied = false;
   document.body.classList.toggle('gate-mode', gated);

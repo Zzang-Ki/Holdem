@@ -7,7 +7,7 @@
 | home.md | 완료 | 홈 카드 그리드 전환 + 유저영역(마스터/로그인) 우측 상단 이동 (2026-07-25 배포) |
 | hand-ranking.md | 완료 | 169개 스타팅 핸드 세기 순서를 6등급 색 격자로 보여주는 독립 페이지 (2026-07-25 배포) |
 | deal-prize-split.md | 완료 | 보유 칩 기준 상금 분배(간편/ICM) 계산기, 독립 페이지 (2026-08-06 배포) |
-| room-lock.md | 완료 | 정산 방 잠금/열림 — 익명 인증 도입 + Firestore 보안 규칙으로 마스터 부재 시 참가자 편집 개방 (2026-08-07). ledger-record-keeper.md로 대체 예정 |
+| room-lock.md | 완료 | 정산 방 잠금/열림 — 익명 인증 도입 + Firestore 보안 규칙으로 마스터 부재 시 참가자 편집 개방 (2026-08-07). ledger-record-keeper.md로 대체됨 (잠금 UI·코드 삭제) |
 | common-mobile-base.md | 완료 | 전 페이지 입력칸 16px(iOS 자동 확대 방지)·최소 글자 12px·터치 영역 40px·핀치 줌 허용 (핀치 줌 허용은 common-zoom-disable.md로 대체) |
 | ledger-mobile-layout.md | 완료 | 정산 방 상단바 2줄 배치(날짜 깨짐 수정) + 최종 정산 상단 요약 + 하단 툴바 safe-area |
 | pushfold-mobile-layout.md | 완료 | 폰에서 설정 변경 시 차트가 바로 보이도록 설정 영역 압축(가로 스크롤) 또는 결과 고정 |
@@ -23,7 +23,7 @@
 | common-zoom-disable.md | 완료 | 전 페이지 더블탭·핀치 확대 차단(viewport·touch-action·iOS 제스처 차단), 버튼 연타·스크롤 유지 |
 | common-zoom-disable.md | 확정 | 전 페이지 더블탭·핀치 확대 차단 (common-mobile-base의 핀치 줌 허용 대체) |
 | auth-member-login.md | 완료 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
-| ledger-record-keeper.md | 확정 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
+| ledger-record-keeper.md | 완료 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -39,7 +39,7 @@
 | 7 | common-color-hierarchy.md | feature/color-hierarchy | 완료 | PR #13 머지 (2026-12-04) |
 | 8 | common-zoom-disable.md | feature/zoom-disable | 완료 | PR #14 머지 (2026-12-04) |
 | 9 | auth-member-login.md | feature/member-login | 완료 | PR #15 머지 (2026-12-04). 콘솔 작업(이메일 로그인·색인·규칙 배포)은 사용자 수동 |
-| 10 | ledger-record-keeper.md | feature/record-keeper | 대기 | 9번 머지·규칙 배포 후 진행 |
+| 10 | ledger-record-keeper.md | feature/record-keeper | PR 대기 (#16) | 머지 후 콘솔에서 firestore.rules 다시 게시 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
