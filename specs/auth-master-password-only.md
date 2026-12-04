@@ -67,7 +67,7 @@
 - [비번 재설정 메일] → `sendPasswordResetEmail(HOST_EMAIL)` 1회, "마스터 메일함으로 재설정 메일을 보냈어요"
 - [비번 변경]: 현재 비번 비움 / 7자 / 확인 불일치 → 각각 안내, 인증 함수 0회. 정상 → `reauthenticateWithCredential` → `updatePassword` 순서, "바꿨어요" 토스트, 입력칸 비움. 현재 비번 틀림 → "현재 비번이 맞지 않아요", 창 유지
 - localStorage·sessionStorage에 비번 없음, `python3 brand/check-colors.py` 통과
-- 마스터 uid는 작업자가 확인하지 못했다(모임 문서는 마스터·승인 회원만 읽을 수 있음) → 사용자가 콘솔에서 확인한 값을 `MASTER_UID`·`isMaster()`에 넣은 뒤 머지
+- 마스터 uid는 작업자가 확인하지 못했다(모임 문서는 마스터·승인 회원만 읽을 수 있음) → 사용자가 콘솔(Authentication → 사용자)에서 확인한 값을 `MASTER_UID`·`isMaster()`에 넣음
 
 ## 제외 범위 (이번에 안 하는 것)
 - 마스터 계정에서 구글 로그인 수단 연결 해제

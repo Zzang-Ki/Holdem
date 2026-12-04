@@ -22,7 +22,7 @@ service cloud.firestore {
     // index.html의 MASTER_UID와 같은 값이어야 한다
     function isMaster() {
       return signedIn()
-          && request.auth.uid == '__MASTER_UID__';
+          && request.auth.uid == 'DzejD61akDSuRL8gjdBVoefJTjw2';
     }
 
     function accountPath(uid) {
