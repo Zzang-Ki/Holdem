@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Push/Fold Chart — HoldemMates</title>
-<meta name="theme-color" content="#13294B">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -22,20 +22,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="홀덤메이트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/brand/tokens.css">
 <style>
   :root{
-    --navy:#1F3A5F; --navy-deep:#16294a;
-    --teal:#14919B; --teal-dark:#0B6E77; --teal-soft:#E3F4F5;
-    --green:#14A06A; --green-dark:#0C7A4F; --green-soft:#E4F5EE;
-    --cream:#FBF8F1; --card:#FFFFFF;
-    --ink:#2B3442; --ink-soft:#6B7686;
-    --fold:#EEF1F4; --fold-ink:#A8B0BC;
-    --line:#E5E1D6;
     --radius:14px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   body{
-    margin:0; background:var(--cream); color:var(--ink);
+    margin:0; background:var(--color-bg); color:var(--color-text);
     font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     padding:16px 12px 40px; display:flex; flex-direction:column; align-items:center;
     --hm-pad-top:16px; --hm-pad-x:12px;
@@ -45,31 +39,31 @@
   .wrap{width:100%; max-width:480px;}
 
   header{margin:6px 2px 16px;}
-  .title{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:24px; color:var(--navy); letter-spacing:-.01em; text-align:center; margin-top:10px;}
-  .t-push{color:var(--green);}
-  .t-fold{color:#D64545;}
+  .title{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:24px; color:var(--color-text); letter-spacing:-.01em; text-align:center; margin-top:10px;}
+  .t-push{color:var(--color-text);}
+  .t-fold{color:var(--color-text);}
 
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(31,58,95,.05);}
+  .card{background:var(--color-surface); border:1px solid var(--color-line); border-radius:var(--radius);
+    padding:14px; margin-bottom:12px; box-shadow:var(--shadow-card);}
 
   .row{margin-bottom:16px;}
   .row:last-child{margin-bottom:0;}
-  .label{font-size:14px; font-weight:700; color:var(--navy); letter-spacing:.06em; margin-bottom:6px;}
-  .hint{font-size:12px; color:var(--ink-soft); margin-top:7px; line-height:1.5;}
+  .label{font-size:14px; font-weight:700; color:var(--color-text); letter-spacing:.06em; margin-bottom:6px;}
+  .hint{font-size:12px; color:var(--color-text-muted); margin-top:7px; line-height:1.5;}
   .chips{display:flex; flex-wrap:wrap; gap:8px;}
   .chip{
-    border:1.5px solid var(--line); background:#fff; color:var(--ink);
+    border:1.5px solid var(--color-line); background:var(--color-surface); color:var(--color-text);
     border-radius:999px; padding:7px 13px; font-size:12px; font-weight:600;
     cursor:pointer; transition:all .12s; user-select:none;
   }
-  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .chip.on{background:var(--color-primary); border-color:var(--color-primary); color:var(--color-on-primary);}
   .chip:active{transform:scale(.95);}
 
   .stats{display:flex; align-items:center; gap:14px; padding:10px 4px 2px;}
-  .stat-main{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:34px; color:var(--green-dark); line-height:1;}
+  .stat-main{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:34px; color:var(--color-text); line-height:1;}
   .stat-main small{font-size:16px;}
-  .stat-side{font-size:12px; color:var(--ink-soft); line-height:1.5;}
-  .stat-side b{color:var(--navy);}
+  .stat-side{font-size:12px; color:var(--color-text-muted); line-height:1.5;}
+  .stat-side b{color:var(--color-text);}
 
   .grid{
     display:grid; grid-template-columns:repeat(13,1fr); gap:2px;
@@ -78,24 +72,24 @@
   .cell{
     aspect-ratio:1; display:flex; align-items:center; justify-content:center;
     font-size:clamp(7px,2.3vw,11px); font-weight:600; border-radius:4px;
-    background:var(--fold); color:var(--fold-ink); cursor:pointer; transition:filter .1s;
+    background:var(--viz-fold); color:var(--viz-on-fold); cursor:pointer; transition:filter .1s;
   }
-  .cell.push{background:var(--green); color:#fff;}
-  .cell.pair{outline:1.5px solid rgba(31,58,95,.22); outline-offset:-1.5px;}
+  .cell.push{background:var(--viz-push); color:var(--viz-on-push);}
+  .cell.pair{outline:1.5px solid var(--color-line); outline-offset:-1.5px;}
   .cell.sel{filter:brightness(.8);}
 
   .info{
-    margin-top:10px; min-height:20px; font-size:13px; color:var(--ink);
-    background:var(--green-soft); border-radius:8px; padding:8px 12px; display:none;
+    margin-top:10px; min-height:20px; font-size:13px; color:var(--color-text);
+    background:var(--color-surface-accent); border-radius:8px; padding:8px 12px; display:none;
   }
   .info.show{display:block;}
-  .info b{color:var(--green-dark);}
+  .info b{color:var(--color-text);}
 
-  .legend{display:flex; gap:14px; margin-top:10px; font-size:12px; color:var(--ink-soft); align-items:center;}
+  .legend{display:flex; gap:14px; margin-top:10px; font-size:12px; color:var(--color-text-muted); align-items:center;}
   .dot{width:11px; height:11px; border-radius:3px; display:inline-block; vertical-align:-1px; margin-right:4px;}
 
-  .note{font-size:12px; color:var(--ink-soft); line-height:1.6; margin-top:4px; padding:0 4px;}
-  .xlink{display:block; text-align:center; margin-top:14px; font-size:12px; color:var(--teal-dark); font-weight:600; text-decoration:underline;}
+  .note{font-size:12px; color:var(--color-text-muted); line-height:1.6; margin-top:4px; padding:0 4px;}
+  .xlink{display:block; text-align:center; margin-top:14px; font-size:12px; color:var(--color-text); font-weight:600; text-decoration:underline;}
 
 
   /* ===== 모바일 설정 압축 (specs/pushfold-mobile-layout.md 방안 A) ===== */
@@ -118,8 +112,8 @@
     position:relative; display:flex; align-items:center; justify-content:center;
     align-self:stretch; min-height:52px; padding:0 16px;
     margin:calc(-1 * var(--hm-pad-top)) calc(-1 * max(var(--hm-pad-x), env(safe-area-inset-right))) 14px calc(-1 * max(var(--hm-pad-x), env(safe-area-inset-left)));
-    background:linear-gradient(160deg, #E8F0FB 0%, #F4F6FA 100%);
-    border-bottom:1px solid #d4dcea;
+    background:var(--color-bg);
+    border-bottom:1px solid var(--color-line);
   }
   .hm-topbar .hm-brand{ display:flex; align-items:center; gap:6px; text-decoration:none; }
   .hm-topbar .hm-logo-horizontal{ width:132px; height:auto; display:block; }
@@ -127,10 +121,10 @@
     position:absolute; top:50%; transform:translateY(-50%);
     left:max(var(--hm-pad-x), env(safe-area-inset-left));
     display:inline-flex; align-items:center; gap:4px; height:40px; padding:0 12px; border-radius:9px;
-    background:#fff; border:1px solid #d4dcea; color:#2563c9;
+    background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text);
     font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size:13px; font-weight:700; text-decoration:none;
   }
-  .hm-topbar .hm-back:hover{ border-color:#2563c9; }
+  .hm-topbar .hm-back:hover{ border-color:var(--color-primary); }
   /* ===== /공통 상단바 ===== */
 </style>
 </head>
@@ -191,8 +185,8 @@
     <div class="grid" id="grid"></div>
     <div class="info" id="info"></div>
     <div class="legend">
-      <span id="legendMain"><span class="dot" style="background:var(--green)"></span>올인 (Push)</span>
-      <span><span class="dot" style="background:var(--fold)"></span>폴드 (Fold)</span>
+      <span id="legendMain"><span class="dot" style="background:var(--viz-push)"></span>올인 (Push)</span>
+      <span><span class="dot" style="background:var(--viz-fold);border:1px solid var(--color-line)"></span>폴드 (Fold)</span>
       <span>대각선 = 포켓페어</span>
     </div>
   </div>
@@ -299,11 +293,11 @@ function positionList(nPlayers){
 const S = { mode:'push', players:9, pb:2, stack:10, ante:'bb', myPos:'bb', sel:null };
 
 /* UI 빌드 */
-function buildChips(el, items, cur, onPick, tealStyle){
+function buildChips(el, items, cur, onPick){
   el.innerHTML='';
   items.forEach(it=>{
     const d=document.createElement('div');
-    d.className='chip'+(tealStyle?' teal':'')+(it.v===cur?' on':'');
+    d.className='chip'+(it.v===cur?' on':'');
     d.textContent=it.t;
     d.onclick=()=>{ onPick(it.v); render(); };
     el.appendChild(d);
@@ -390,7 +384,7 @@ function render(){
     ? `${S.players}명 · ${posName} 올인 · ${S.stack} BB · ${S.ante==='bb'?'Big Ante':'No Ante'}`
     : `${S.players}명 · ${myPosName} 콜 vs ${posName} 올인 · ${S.stack} BB · ${S.ante==='bb'?'Big Ante':'No Ante'}`;
   document.getElementById('legendMain').innerHTML =
-    `<span class="dot" style="background:var(--green)"></span>` +
+    `<span class="dot" style="background:var(--viz-push)"></span>` +
     (S.mode==='push' ? '올인 (Push)' : '콜 (Call)');
 
   /* 그리드 */

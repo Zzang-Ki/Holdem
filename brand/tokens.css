@@ -1,0 +1,54 @@
+/* 홀덤메이트 브랜드 토큰 — 앱 전체 색의 유일한 원본 (specs/common-brand-colors.md)
+   페이지에서는 3층 --color-* 와 시각화 전용 --viz-* 만 쓴다. 색 값(hex/rgb)을 페이지에 직접 쓰지 않는다. */
+:root{
+  /* ── 1층: 공식 브랜드 컬러 (값 변경 = 브랜드 결정) ── */
+  --brand-primary:   #76AFE8; /* Soft Sky Blue  — 대표 색, 주요 버튼, 선택 상태, 강조 요소 */
+  --brand-dark:      #152538; /* Midnight Blue  — 앱 아이콘, 다크 배경, 주요 버튼의 글자 */
+  --brand-secondary: #24364B; /* Deep Navy      — Holdem 로고, 주요 텍스트, 타이틀 */
+  --brand-light:     #DCEEFF; /* Light Blue     — 보조 버튼, 선택 영역, 강조 배경 */
+  --neutral-white:   #FFFFFF; /* Pure White     — 기본 배경, 카드, 콘텐츠 영역 */
+
+  /* ── 2층: 보조 색 ── */
+  --neutral-muted:   #5B6B7F; /* 보조 글자 (흰 배경 대비 5.4:1) */
+  --neutral-line:    #D3DEEA; /* 구분선·카드 테두리 */
+  --neutral-subtle:  #F3F7FB; /* 입력칸·비활성·옅은 면 */
+  --status-positive: #0F7A50;  --status-positive-soft: #EAF5EE; /* 수익·완료 */
+  --status-negative: #B92F3E;  --status-negative-soft: #FDEAEC; /* 손실·오류·삭제 */
+  --status-warning:  #7A5200;  --status-warning-soft:  #FFF3D6; /* 누락·주의 안내 */
+
+  /* ── 3층: 역할 토큰 (페이지는 이것만 쓴다) ── */
+  --color-bg:             var(--neutral-white);   /* 페이지 바탕 */
+  --color-surface:        var(--neutral-white);   /* 카드·콘텐츠 영역 */
+  --color-surface-subtle: var(--neutral-subtle);  /* 입력칸·비활성·접힌 영역 */
+  --color-surface-accent: var(--brand-light);     /* 강조 배경·선택 영역 */
+  --color-dark:           var(--brand-dark);      /* 다크 배경 */
+  --color-text:           var(--brand-secondary); /* 본문·타이틀·강조 글자 */
+  --color-text-muted:     var(--neutral-muted);   /* 보조 설명 */
+  --color-text-inverse:   var(--neutral-white);   /* 다크 배경 위 글자 */
+  --color-line:           var(--neutral-line);    /* 테두리·구분선 */
+  --color-primary:        var(--brand-primary);   /* 주요 버튼 바탕·선택 상태 채움·강조 요소 */
+  --color-on-primary:     var(--brand-dark);      /* 주요 버튼·선택 상태 위 글자 */
+  --color-secondary:      var(--brand-light);     /* 보조 버튼 바탕 */
+  --color-on-secondary:   var(--brand-secondary); /* 보조 버튼 글자 */
+  --color-focus:          var(--brand-primary);   /* 포커스 링 */
+  --color-positive:       var(--status-positive);
+  --color-positive-soft:  var(--status-positive-soft);
+  --color-negative:       var(--status-negative);
+  --color-negative-soft:  var(--status-negative-soft);
+  --color-warning:        var(--status-warning);
+  --color-warning-soft:   var(--status-warning-soft);
+  --shadow-card:          0 1px 3px rgba(21, 37, 56, .08); /* Midnight Blue 기반 그림자 */
+  --overlay:              rgba(21, 37, 56, .45);           /* 모달 뒤 어둡게 */
+
+  /* ── 시각화 전용 (해당 차트에서만) ── */
+  --viz-push:      var(--brand-primary);   /* Push/Fold: 올인·콜 칸 */
+  --viz-on-push:   var(--brand-dark);
+  --viz-fold:      var(--neutral-subtle);  /* Push/Fold: 폴드 칸 */
+  --viz-on-fold:   var(--neutral-muted);
+  --viz-rarity-0:  #E53E3E; /* 신화 — Hand Ranking 6등급 색은 게임식 레어리티 관례라 그대로 유지 */
+  --viz-rarity-1:  #F97316; /* 전설 */
+  --viz-rarity-2:  #A855F7; /* 영웅 */
+  --viz-rarity-3:  #3B82F6; /* 희귀 */
+  --viz-rarity-4:  #10B981; /* 고급 */
+  --viz-rarity-5:  #9CA3AF; /* 일반 */
+}
