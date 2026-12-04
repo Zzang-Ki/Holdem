@@ -1124,6 +1124,9 @@
   .hm-modal[hidden]{ display:none; }
   .hm-modal-card{ width:100%; max-width:360px; background:var(--color-surface); border-radius:16px; padding:24px 20px 20px; text-align:center; }
   .hm-modal-title{ font-size:16px; font-weight:700; color:var(--color-text); margin-bottom:12px; }
+  /* 입력 모달(웹앱 마스터 로그인·앱 비번 설정 — auth-master-app-login R7): gate 입력칸·버튼 재사용, 글은 왼쪽 정렬 */
+  .hm-form-card{ text-align:left; }
+  .hm-form-card .hm-modal-title{ text-align:center; }
   .reset-code{ font-size:40px; font-weight:800; letter-spacing:8px; color:var(--color-text); font-variant-numeric:tabular-nums; margin:8px 0; }
   .reset-note{ font-size:14px; color:var(--color-text-muted); line-height:1.5; margin-bottom:16px; }
   /* ===== /회원 로그인·핸디 관리 ===== */
@@ -1385,6 +1388,37 @@
     <div class="reset-code" id="reset-modal-code"></div>
     <div class="reset-note">30분 동안 유효해요.<br>친구에게 이 코드를 알려주고, 로그인 화면의<br>[비번을 잊었어요]에서 새 비번을 정하게 해 주세요.</div>
     <button class="gate-primary" style="width:100%" onclick="document.getElementById('reset-modal').hidden = true">확인</button>
+  </div>
+</div>
+
+<!-- 웹앱 마스터 로그인 — 앱용 비번 (specs/auth-master-app-login.md R4) -->
+<div class="hm-modal" id="master-pw-modal" role="dialog" aria-modal="true" aria-labelledby="mpl-title" hidden>
+  <div class="hm-modal-card hm-form-card">
+    <div class="hm-modal-title" id="mpl-title">마스터 로그인</div>
+    <form class="gate-form" onsubmit="submitMasterPw(); return false;">
+      <label class="gate-label">앱 로그인 비번<input type="password" id="mpl-pw" autocomplete="current-password"></label>
+      <div class="gate-err" id="mpl-err"></div>
+      <div class="ks-actions">
+        <button type="button" class="gate-basic" id="mpl-cancel" onclick="closeMasterPwModal()">취소</button>
+        <button type="submit" class="gate-primary" id="mpl-submit">로그인</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 앱 로그인 비번 설정·변경 (마스터 전용, specs/auth-master-app-login.md R1~R3) -->
+<div class="hm-modal" id="app-pw-modal" role="dialog" aria-modal="true" aria-labelledby="apw-title" hidden>
+  <div class="hm-modal-card hm-form-card">
+    <div class="hm-modal-title" id="apw-title">앱 로그인 비번 설정</div>
+    <form class="gate-form" onsubmit="saveAppPw(); return false;">
+      <label class="gate-label">비번 (8자 이상)<input type="password" id="apw-pw" autocomplete="new-password"></label>
+      <label class="gate-label">비번 확인<input type="password" id="apw-pw2" autocomplete="new-password"></label>
+      <div class="gate-err" id="apw-err"></div>
+      <div class="ks-actions">
+        <button type="button" class="gate-basic" onclick="closeAppPwModal()">취소</button>
+        <button type="submit" class="gate-primary" id="apw-submit">저장</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1760,45 +1794,62 @@ let roomUnsub = null; // 현재 방 onSnapshot 구독 해제 함수 (방을 벗�
 function roomRef() { return db.collection('rooms').doc(roomId); }
 
 // ===== 마스터 로그인 (R6) =====
-// 홈 화면에 설치된 앱(standalone)은 사파리와 로그인 저장소가 분리되고 팝업이 막힐 수 있어서
-// redirect를 먼저 시도하고, 실패하면 사파리에서 로그인하라고 안내한다 (D2).
-const REDIRECT_FLAG = 'hm-login-redirect';
-const SAFARI_LOGIN_MSG = '설치된 앱에서는 마스터 로그인이 안 될 수 있어요.\n마스터 로그인은 사파리에서 해 주세요.';
+// 브라우저(사파리 등)는 구글 팝업 로그인. 홈 화면에 설치한 웹앱(standalone)은 구글 로그인 창·redirect 결과를
+// 잃어버려 로그인이 안 되므로, 마스터 구글 계정에 연결해 둔 "앱용 비번"으로 로그인한다 (specs/auth-master-app-login.md)
+const APP_PW_WRONG_MSG = '비번이 맞지 않아요. 앱 비번은 사파리에서 구글 로그인 후 핸디 관리에서 설정해요';
 function isStandalone() {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
          window.navigator.standalone === true;
 }
+// 로그인 창이 닫힐 때(로그인 성공·취소) 끝나는 Promise. 브라우저는 구글 팝업 (실패하면 reject)
 function startMasterLogin() {
-  const provider = new firebase.auth.GoogleAuthProvider();
-  if (isStandalone()) {
-    try { sessionStorage.setItem(REDIRECT_FLAG, '1'); } catch (e) {}
-    return auth.signInWithRedirect(provider).catch(e => {
-      try { sessionStorage.removeItem(REDIRECT_FLAG); } catch (_) {}
-      console.warn('redirect 로그인 실패', e);
-      alert(SAFARI_LOGIN_MSG);
-      throw e;
-    });
-  }
-  return auth.signInWithPopup(provider);
+  if (isStandalone()) return openMasterPwModal();
+  return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
 }
 function hostLogin() {
-  startMasterLogin().catch(e => { if (!isStandalone()) alert('로그인 실패: ' + e.message); });
+  startMasterLogin().catch(e => alert('로그인 실패: ' + e.message));
 }
 function hostLogout() { auth.signOut(); }
 
-// redirect 로그인에서 돌아왔을 때: 에러가 났거나, 돌아왔는데도 마스터가 아니면 사파리 안내
-(function checkRedirectResult() {
-  let pending = false;
-  try { pending = sessionStorage.getItem(REDIRECT_FLAG) === '1'; sessionStorage.removeItem(REDIRECT_FLAG); } catch (e) {}
-  if (!pending) return;
-  auth.getRedirectResult().then(res => {
-    const u = res && res.user;
-    if (!u || u.email !== HOST_EMAIL) alert(SAFARI_LOGIN_MSG);
-  }).catch(e => {
-    console.warn('redirect 결과 오류', e);
-    alert(SAFARI_LOGIN_MSG);
+// 웹앱 비번 로그인 모달 (R4) — 아이디(이메일)는 보이지도 입력받지도 않는다. 비번은 어디에도 남기지 않는다 (R2)
+let masterPwDone = null;
+function openMasterPwModal() {
+  return new Promise(resolve => {
+    if (masterPwDone) masterPwDone();
+    masterPwDone = resolve;
+    const input = document.getElementById('mpl-pw');
+    input.value = '';
+    document.getElementById('mpl-err').textContent = '';
+    document.getElementById('master-pw-modal').hidden = false;
+    setTimeout(() => input.focus(), 50);
   });
-})();
+}
+function closeMasterPwModal() {
+  document.getElementById('master-pw-modal').hidden = true;
+  document.getElementById('mpl-pw').value = '';
+  if (masterPwDone) { const done = masterPwDone; masterPwDone = null; done(); }
+}
+async function submitMasterPw() {
+  const input = document.getElementById('mpl-pw');
+  const err = document.getElementById('mpl-err');
+  const pw = input.value;
+  if (!pw) { err.textContent = '비번을 입력해 주세요'; return; }
+  const btn = document.getElementById('mpl-submit');
+  btn.disabled = true;
+  err.textContent = '';
+  try {
+    await auth.signInWithEmailAndPassword(HOST_EMAIL, pw);
+    closeMasterPwModal();
+  } catch (e) {
+    console.warn('앱 비번 로그인 실패', e.code || e);
+    input.value = '';
+    err.textContent = ['auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/user-not-found', 'auth/invalid-password'].includes(e.code)
+      ? APP_PW_WRONG_MSG
+      : (e.code === 'auth/too-many-requests' ? '여러 번 틀려서 잠시 막혔어요. 잠시 후 다시 해 주세요' : '로그인하지 못했어요. 잠시 후 다시 해 주세요');
+  } finally {
+    btn.disabled = false;
+  }
+}
 
 // 로그인 상태는 기기에 유지된다 (Firebase 기본 local persistence — R9). 익명 인증은 쓰지 않는다.
 // ⚠️ 세션 복원 전에는 currentUser가 null이라 "미로그인"으로 오판할 수 있으므로 첫 콜백 전에는 'loading'으로 본다
@@ -2271,8 +2322,8 @@ function unsubscribeRoom() {
 async function createGame() {
   if (!auth.currentUser) {
     try { await startMasterLogin(); }
-    catch (e) { if (!isStandalone()) alert('로그인 실패: ' + e.message); return; }
-    if (!auth.currentUser) return; // redirect로 페이지를 떠나는 중
+    catch (e) { alert('로그인 실패: ' + e.message); return; }
+    if (!auth.currentUser) return; // 웹앱 비번 창을 취소함
   }
   if (auth.currentUser.email !== HOST_EMAIL) {
     alert('마스터 계정(' + HOST_EMAIL + ')만 새 모임을 만들 수 있어요.');
@@ -2588,6 +2639,59 @@ function enterHandis() {
   loadHdRooms();
   renderHandis();
 }
+// ===== 앱 로그인 비번 (specs/auth-master-app-login.md R1~R3) =====
+// 마스터 구글 계정(같은 uid)에 이메일/비밀번호 로그인 수단을 연결한다. 연결 여부는 providerData의 'password'로 판단
+function hasAppPassword() {
+  const u = auth.currentUser;
+  return !!(u && (u.providerData || []).some(p => p && p.providerId === 'password'));
+}
+function openAppPwModal() {
+  if (!isHost) return;
+  const linked = hasAppPassword();
+  document.getElementById('apw-title').textContent = linked ? '앱 로그인 비번 변경' : '앱 로그인 비번 설정';
+  ['apw-pw', 'apw-pw2'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('apw-err').textContent = '';
+  document.getElementById('app-pw-modal').hidden = false;
+  setTimeout(() => document.getElementById('apw-pw').focus(), 50);
+}
+function closeAppPwModal() {
+  document.getElementById('app-pw-modal').hidden = true;
+  ['apw-pw', 'apw-pw2'].forEach(id => { document.getElementById(id).value = ''; });
+}
+async function saveAppPw() {
+  const pw = document.getElementById('apw-pw').value, pw2 = document.getElementById('apw-pw2').value;
+  const err = document.getElementById('apw-err');
+  if (pw.length < 8) { err.textContent = '비번은 8자 이상이에요'; return; }
+  if (pw !== pw2) { err.textContent = '비번 확인이 달라요'; return; }
+  const user = auth.currentUser;
+  if (!isHost || !user || user.email !== HOST_EMAIL) { err.textContent = '마스터로 로그인한 상태에서만 정할 수 있어요'; return; }
+  const btn = document.getElementById('apw-submit');
+  btn.disabled = true;
+  err.textContent = '';
+  const linked = hasAppPassword();
+  const apply = () => linked
+    ? user.updatePassword(pw)
+    : user.linkWithCredential(firebase.auth.EmailAuthProvider.credential(HOST_EMAIL, pw));
+  try {
+    try { await apply(); }
+    catch (e) {
+      // 로그인한 지 오래되면 다시 인증이 필요하다 → 구글 재인증(팝업) 후 한 번 더 (R1)
+      if (e.code !== 'auth/requires-recent-login') throw e;
+      await user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+      await apply();
+    }
+    closeAppPwModal();
+    showToast(linked ? '바꿨어요' : '설정했어요');
+    renderHandis();
+  } catch (e) {
+    console.warn('앱 비번 저장 실패', e.code || e);
+    err.textContent = e.code === 'auth/requires-recent-login' || e.code === 'auth/popup-closed-by-user' || e.code === 'auth/popup-blocked'
+      ? '구글 로그인을 다시 확인해야 해요. 사파리에서 다시 해 주세요'
+      : (e.code === 'auth/weak-password' ? '더 어려운 비번으로 정해 주세요' : '저장하지 못했어요. 잠시 후 다시 해 주세요');
+  } finally {
+    btn.disabled = false;
+  }
+}
 function stopHandisWatch() {
   if (hdAccountsUnsub) { hdAccountsUnsub(); hdAccountsUnsub = null; }
   hdAccounts = [];
@@ -2703,7 +2807,15 @@ function renderHandis() {
       </div>`;
   }).join('') : '<div class="hd-empty">아직 핸디가 없어요</div>';
 
-  body.innerHTML = cleanupHtml + `
+  // 앱 로그인 비번 (auth-master-app-login R3) — 맨 위
+  const appPwHtml = `
+    <div class="section" id="hd-apppw">
+      <div class="section-title">앱 로그인 비번</div>
+      <div class="hd-cleanup-desc">홈 화면에 설치한 앱에서 마스터 로그인할 때 써요</div>
+      <button class="hd-btn" id="hd-apppw-btn" onclick="openAppPwModal()">${hasAppPassword() ? '비번 변경' : '설정'}</button>
+    </div>`;
+
+  body.innerHTML = appPwHtml + cleanupHtml + `
     <div class="section">
       <div class="section-title">가입 대기 <span class="section-count">${pending.length ? pending.length + '명' : ''}</span></div>
       ${pendingHtml}
