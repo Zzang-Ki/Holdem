@@ -45,7 +45,7 @@
 | 10 | ledger-record-keeper.md | feature/record-keeper | 완료 | PR #16 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자) |
 | 11 | common-topbar-tidy.md | feature/topbar-tidy | 완료 | PR #17 머지 (2026-12-04). 웹앱 상단 흐림은 사용자 실기기 확인 대기 |
 | 12 | auth-master-app-login.md | feature/master-app-login | 완료 | PR #18 머지 (2026-12-04). 콘솔 작업 없음. 마스터 실제 로그인 확인은 사용자 |
-| 13 | auth-handi-delete.md | feature/handi-delete | PR 대기 | 실데이터 삭제 금지 — 가짜 데이터로 검증 |
+| 13 | auth-handi-delete.md | feature/handi-delete | 완료 | PR #19 머지 (2026-12-04). 가짜 데이터로 검증, 실제 삭제 확인은 사용자 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
