@@ -21,9 +21,8 @@
 | common-brand-colors.md | 완료 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
 | common-color-hierarchy.md | 완료 | 스틸 바탕·흰 상단바·버튼 4단계 색 위계, 잠김 배지 비활성, 새 모임 버튼 위치, 더보기 삭제, 결제자 겹침 버그 |
 | common-zoom-disable.md | 완료 | 전 페이지 더블탭·핀치 확대 차단(viewport·touch-action·iOS 제스처 차단), 버튼 연타·스크롤 유지 |
-| auth-member-login.md | 완료 | 닉네임+비번 회원제, 핸디/계정 분리, 승인된 계정은 자기 모임만 보기 전용, 핸디 관리·지난 기록 정리, 초기화 코드 비번 재설정 |
 | common-zoom-disable.md | 확정 | 전 페이지 더블탭·핀치 확대 차단 (common-mobile-base의 핀치 줌 허용 대체) |
-| auth-member-login.md | 확정 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
+| auth-member-login.md | 완료 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
 | ledger-record-keeper.md | 확정 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
