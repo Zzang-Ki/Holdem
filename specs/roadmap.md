@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | 1 | common-pwa-performance.md | feature/pwa-performance | 완료 | PR #7 머지 (2026-12-03) |
 | 2 | common-mobile-fixed.md | feature/mobile-fixed | 완료 | PR #8 머지 (2026-12-03) |
-| 3 | ledger-meeting-session.md | feature/meeting-session | PR 대기 | 2번 머지 후. 코드 작성 전에 구현 계획을 먼저 보여주고 승인받기 |
+| 3 | ledger-meeting-session.md | feature/meeting-session | 완료 | PR #9 머지 (2026-12-04) |
 | 4 | ledger-share-cards.md | feature/share-cards | 대기 | 3번 머지 후. 2번에서 남긴 캡처용 CSS(`force-desktop-capture`·`session-capturing`·2번의 캡처 보정 블록) 제거 |
 
 ### 작업 큐 진행 규칙
