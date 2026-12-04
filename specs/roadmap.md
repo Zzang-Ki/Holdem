@@ -17,7 +17,7 @@
 | common-mobile-fixed.md | 완료 | 전 페이지 폰 폭(480px) 한 칸 고정, 데스크톱 레이아웃 제거 |
 | ledger-meeting-session.md | 완료 | 모임(로비)/세션 구조 분리, 세션별 핸디·딜러, 남은 칩 즉시 검증, 딜러 수익 비용 분담 제외 |
 | ledger-share-cards.md | 완료 | 세션 결과 공유·최종 정산 공유 전용 세로 카드로 이미지 공유 교체 |
-| common-brand-logo.md | 확정 | 새 HM 로고 4종 적용, 공식 브랜드 색으로 recolor |
+| common-brand-logo.md | 개발중 | 새 HM 로고 4종 적용, 공식 브랜드 색으로 recolor |
 | common-brand-colors.md | 확정 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
@@ -29,7 +29,7 @@
 | 2 | common-mobile-fixed.md | feature/mobile-fixed | 완료 | PR #8 머지 (2026-12-03) |
 | 3 | ledger-meeting-session.md | feature/meeting-session | 완료 | PR #9 머지 (2026-12-04) |
 | 4 | ledger-share-cards.md | feature/share-cards | 완료 | PR #10 머지 (2026-12-04) |
-| 5 | common-brand-logo.md | feature/brand-logo | 대기 | |
+| 5 | common-brand-logo.md | feature/brand-logo | 진행중 | |
 | 6 | common-brand-colors.md | feature/brand-colors | 대기 | 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 
 ### 작업 큐 진행 규칙
