@@ -26,7 +26,7 @@
 | ledger-record-keeper.md | 완료 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
 | common-topbar-tidy.md | 완료 | 홈 타이틀 배경 제거, 마스터 라벨 아래 로그아웃(홈), 홈 외 화면 유저영역 숨김, 웹앱 상단 흐림 제거 |
 | auth-master-app-login.md | 완료 | 웹앱에서 마스터 로그인 — 구글 계정에 앱용 비번 연결, standalone은 비번 모달 |
-| auth-handi-delete.md | 확정 | 핸디 관리에서 핸디 삭제 — 지난 기록엔 이름만 남고 연결 계정은 해제 |
+| auth-handi-delete.md | 완료 | 핸디 관리에서 핸디 삭제 — 지난 기록엔 이름만 남고 연결 계정은 해제 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -45,7 +45,7 @@
 | 10 | ledger-record-keeper.md | feature/record-keeper | 완료 | PR #16 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자) |
 | 11 | common-topbar-tidy.md | feature/topbar-tidy | 완료 | PR #17 머지 (2026-12-04). 웹앱 상단 흐림은 사용자 실기기 확인 대기 |
 | 12 | auth-master-app-login.md | feature/master-app-login | 완료 | PR #18 머지 (2026-12-04). 콘솔 작업 없음. 마스터 실제 로그인 확인은 사용자 |
-| 13 | auth-handi-delete.md | feature/handi-delete | 대기 | 실데이터 삭제 금지 — 가짜 데이터로 검증 |
+| 13 | auth-handi-delete.md | feature/handi-delete | PR 대기 | 실데이터 삭제 금지 — 가짜 데이터로 검증 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
