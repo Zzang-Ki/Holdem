@@ -1,5 +1,5 @@
 # 마스터 로그인 비번 전용 + uid 판정
-상태: 확정
+상태: 완료
 
 ## 목적 (한 줄)
 마스터 로그인을 구글 없이 비번 입력 하나로 통일하고, 마스터 판정을 이메일 인증 여부가 아니라 마스터 계정 uid로 바꿔 "로그인됐는데 마스터 아님" 문제를 없앤다.
@@ -46,16 +46,28 @@
 3. **처음 비번 정하기**: 머지 후 [마스터 로그인] → [비번 재설정 메일] → 메일 링크에서 비번 설정 → 로그인. 메일이 안 오면 콘솔 → Authentication → 사용자 → 해당 줄 ⋮ → "비밀번호 재설정"으로도 같은 메일을 보낼 수 있다
 
 ## 완료 조건 (Claude Code가 스스로 검증할 기준)
-- [ ] 브라우저 모드·웹앱 흉내 모두 [마스터 로그인] → 비번 모달, 구글 호출 0회 (375px 스크린샷)
-- [ ] `grep -E "signInWithPopup|GoogleAuthProvider|reauthenticateWithPopup|linkWithCredential|isStandalone" index.html` 결과 없음
-- [ ] uid가 `MASTER_UID`인 가짜 사용자(`emailVerified: false`)로 흉내 → 마스터 화면([핸디 관리]·[+ 새 모임])이 보인다
-- [ ] 이메일은 `HOST_EMAIL`이지만 uid가 다른 가짜 사용자 → 마스터 아님
-- [ ] 틀린 비번(가짜 오류) → 시나리오 2 문구, 마스터 전환 없음
-- [ ] [비번 재설정 메일] → `sendPasswordResetEmail(HOST_EMAIL)` 1회 호출(가짜 함수로 확인), 안내 문구 표시
-- [ ] [비번 변경]: 길이 미달·확인 불일치 → 저장 안 함, 인증 함수 호출 0회 / 정상 → 재인증 후 `updatePassword` 순서로 호출
-- [ ] `firestore.rules`의 `isMaster()`가 uid 비교이고 `email_verified`를 보지 않음
-- [ ] `python3 brand/check-colors.py` 통과
-- [ ] 실기기: 규칙 게시 → 재설정 메일로 비번 설정 → 사파리·웹앱에서 비번 로그인 → 새 모임·핸디 관리가 된다 (사용자 확인 — 작업자는 마스터 계정으로 실제 로그인하지 않는다)
+- [x] 브라우저 모드·웹앱 흉내 모두 [마스터 로그인] → 비번 모달, 구글 호출 0회 (375px 스크린샷)
+- [x] `grep -E "signInWithPopup|GoogleAuthProvider|reauthenticateWithPopup|linkWithCredential|isStandalone" index.html` 결과 없음
+- [x] uid가 `MASTER_UID`인 가짜 사용자(`emailVerified: false`)로 흉내 → 마스터 화면([핸디 관리]·[+ 새 모임])이 보인다
+- [x] 이메일은 `HOST_EMAIL`이지만 uid가 다른 가짜 사용자 → 마스터 아님
+- [x] 틀린 비번(가짜 오류) → 시나리오 2 문구, 마스터 전환 없음
+- [x] [비번 재설정 메일] → `sendPasswordResetEmail(HOST_EMAIL)` 1회 호출(가짜 함수로 확인), 안내 문구 표시
+- [x] [비번 변경]: 길이 미달·확인 불일치 → 저장 안 함, 인증 함수 호출 0회 / 정상 → 재인증 후 `updatePassword` 순서로 호출
+- [x] `firestore.rules`의 `isMaster()`가 uid 비교이고 `email_verified`를 보지 않음
+- [x] `python3 brand/check-colors.py` 통과
+- [~] 실기기: 규칙 게시 → 재설정 메일로 비번 설정 → 사파리·웹앱에서 비번 로그인 → 새 모임·핸디 관리가 된다 (사용자 확인 — 작업자는 마스터 계정으로 실제 로그인하지 않는다)
+
+### 검증 메모 (2026-12-04, feature/master-password-only)
+- 375px 헤드리스 Chrome. 인증 함수(`signInWithEmailAndPassword`·`sendPasswordResetEmail`·`reauthenticateWithCredential`·`updatePassword`)는 가짜로 바꿔 실제 요청 없음, 마스터는 브라우저 안의 가짜 사용자로 흉내, Firestore 쓰기 차단
+- 브라우저 모드·웹앱 흉내(`navigator.standalone` true) 모두 [마스터 로그인] → 비번 창, 구글 호출 0회. 입력칸 16px·type=password
+- `grep -E "signInWithPopup|GoogleAuthProvider|reauthenticateWithPopup|linkWithCredential|isStandalone" index.html` → 0건
+- uid = `MASTER_UID`, `emailVerified: false` → `isHost` true, 홈에 [핸디 관리] 카드·마스터 라벨, 모임 기록에 [+ 새 모임]
+- 이메일 = `HOST_EMAIL`, `emailVerified: true`, uid 다름 → 마스터 아님, [+ 새 모임] 숨김, `createGame()` → "마스터만 새 모임을 만들 수 있어요."
+- 틀린 비번(가짜 `auth/invalid-credential`) → "비번이 맞지 않아요", 마스터 전환 없음
+- [비번 재설정 메일] → `sendPasswordResetEmail(HOST_EMAIL)` 1회, "마스터 메일함으로 재설정 메일을 보냈어요"
+- [비번 변경]: 현재 비번 비움 / 7자 / 확인 불일치 → 각각 안내, 인증 함수 0회. 정상 → `reauthenticateWithCredential` → `updatePassword` 순서, "바꿨어요" 토스트, 입력칸 비움. 현재 비번 틀림 → "현재 비번이 맞지 않아요", 창 유지
+- localStorage·sessionStorage에 비번 없음, `python3 brand/check-colors.py` 통과
+- 마스터 uid는 작업자가 확인하지 못했다(모임 문서는 마스터·승인 회원만 읽을 수 있음) → 사용자가 콘솔(Authentication → 사용자)에서 확인한 값을 `MASTER_UID`·`isMaster()`에 넣음
 
 ## 제외 범위 (이번에 안 하는 것)
 - 마스터 계정에서 구글 로그인 수단 연결 해제
