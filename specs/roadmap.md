@@ -7,7 +7,7 @@
 | home.md | 완료 | 홈 카드 그리드 전환 + 유저영역(마스터/로그인) 우측 상단 이동 (2026-07-25 배포) |
 | hand-ranking.md | 완료 | 169개 스타팅 핸드 세기 순서를 6등급 색 격자로 보여주는 독립 페이지 (2026-07-25 배포) |
 | deal-prize-split.md | 완료 | 보유 칩 기준 상금 분배(간편/ICM) 계산기, 독립 페이지 (2026-08-06 배포) |
-| room-lock.md | 완료 | 정산 방 잠금/열림 — 익명 인증 도입 + Firestore 보안 규칙으로 마스터 부재 시 참가자 편집 개방 (2026-08-07) |
+| room-lock.md | 완료 | 정산 방 잠금/열림 — 익명 인증 도입 + Firestore 보안 규칙으로 마스터 부재 시 참가자 편집 개방 (2026-08-07). ledger-record-keeper.md로 대체 예정 |
 | common-mobile-base.md | 완료 | 전 페이지 입력칸 16px(iOS 자동 확대 방지)·최소 글자 12px·터치 영역 40px·핀치 줌 허용 |
 | ledger-mobile-layout.md | 완료 | 정산 방 상단바 2줄 배치(날짜 깨짐 수정) + 최종 정산 상단 요약 + 하단 툴바 safe-area |
 | pushfold-mobile-layout.md | 완료 | 폰에서 설정 변경 시 차트가 바로 보이도록 설정 영역 압축(가로 스크롤) 또는 결과 고정 |
@@ -20,6 +20,9 @@
 | common-brand-logo.md | 완료 | 새 HM 로고 4종 적용, 공식 브랜드 색으로 recolor |
 | common-brand-colors.md | 완료 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
 | common-color-hierarchy.md | 완료 | 스틸 바탕·흰 상단바·버튼 4단계 색 위계, 잠김 배지 비활성, 새 모임 버튼 위치, 더보기 삭제, 결제자 겹침 버그 |
+| common-zoom-disable.md | 확정 | 전 페이지 더블탭·핀치 확대 차단 (common-mobile-base의 핀치 줌 허용 대체) |
+| auth-member-login.md | 확정 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
+| ledger-record-keeper.md | 확정 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -33,6 +36,9 @@
 | 5 | common-brand-logo.md | feature/brand-logo | 완료 | PR #11 머지 (2026-12-04) |
 | 6 | common-brand-colors.md | feature/brand-colors | 완료 | PR #12 머지 (2026-12-04). 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 | 7 | common-color-hierarchy.md | feature/color-hierarchy | 완료 | PR #13 머지 (2026-12-04) |
+| 8 | common-zoom-disable.md | feature/zoom-disable | 대기 | 실기기(아이폰 PWA) 확인 필요 |
+| 9 | auth-member-login.md | feature/member-login | 대기 | 큼. 배포 순서(콘솔 수동 작업 포함)를 PR 설명에 안내 |
+| 10 | ledger-record-keeper.md | feature/record-keeper | 대기 | 9번 머지·규칙 배포 후 진행 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
@@ -46,7 +52,6 @@
 ## 백로그 (아직 스펙 파일 없음)
 - 스트럭쳐 자동 설계 도우미 — 초안
 - 홈 화면 최근 게임 카드 노출 — 미정, 논의 중
-- 계정별 권한 시스템 (마스터의 계정 등록 권한, 참여자 본인 게임만 목록 노출) — 미정, 규모 큼 (Firestore 스키마 변경 + 보안 규칙 재설계 선행 필요)
 - 핸드 순서 배열(`ORDER`) 공용 파일(`hand-order.js`) 분리 — 미정, 이 배열을 쓰는 3번째 페이지가 생기면 착수 (현재는 `pushfold-chart.html`이 원본, `hand-ranking.html`이 복제본)
 - Hand Ranking 1대1 승률(equity) 표시 — 미정, v1 실사용 후 "고급 정보 접기" 형태로 재검토 (hand-ranking.md 제외 범위)
 
