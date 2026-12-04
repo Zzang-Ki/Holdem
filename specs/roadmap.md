@@ -44,7 +44,7 @@
 | 9 | auth-member-login.md | feature/member-login | 완료 | PR #15 머지 (2026-12-04). 콘솔 작업(이메일 로그인·색인·규칙 배포)은 사용자 수동 |
 | 10 | ledger-record-keeper.md | feature/record-keeper | 완료 | PR #16 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자) |
 | 11 | common-topbar-tidy.md | feature/topbar-tidy | 완료 | PR #17 머지 (2026-12-04). 웹앱 상단 흐림은 사용자 실기기 확인 대기 |
-| 12 | auth-master-app-login.md | feature/master-app-login | PR 대기 | 콘솔 작업 없음. 마스터 실제 로그인 확인은 사용자 |
+| 12 | auth-master-app-login.md | feature/master-app-login | 완료 | PR #18 머지 (2026-12-04). 콘솔 작업 없음. 마스터 실제 로그인 확인은 사용자 |
 | 13 | auth-handi-delete.md | feature/handi-delete | 대기 | 실데이터 삭제 금지 — 가짜 데이터로 검증 |
 
 ### 작업 큐 진행 규칙
