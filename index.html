@@ -1055,7 +1055,7 @@
   .gate-msg .gate-basic{ margin-top:14px; min-width:140px; }
 
   .lobby-head-actions{ display:flex; gap:8px; align-items:center; }
-  .lobby-me{ height:40px; padding:0 14px; border-radius:10px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; white-space:nowrap; }
+  .lobby-me{ display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 14px; border-radius:10px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; white-space:nowrap; }
   .my-info .mi-nick{ font-size:14px; color:var(--color-text-muted); margin-bottom:14px; }
   .my-info .mi-nick strong{ color:var(--color-text); }
   .my-info .mi-actions{ display:flex; gap:8px; margin-top:14px; }
@@ -1070,10 +1070,11 @@
   .roster-none, .roster-hint{ font-size:12px; color:var(--color-text-muted); }
   .roster-hint{ margin-top:8px; }
   body.view-only .roster-picker{ display:none !important; }
+  body.view-only .expense-input-card{ display:none !important; } /* 보기 전용엔 입력칸도 숨김 (auth-member-login R15) */
 
   /* 핸디 관리 */
   .hd-row{ display:flex; flex-direction:column; gap:10px; padding:14px 0; border-top:1px solid var(--color-line); }
-  .hd-row:first-child{ border-top:none; padding-top:0; }
+  .hd-row:first-child, .section-title + .hd-row, .hd-cleanup-desc + .hd-row, .hd-add-row + .hd-row{ border-top:none; padding-top:0; }
   .hd-row-top{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
   .hd-name{ font-size:16px; font-weight:700; color:var(--color-text); }
   .hd-meta{ font-size:13px; color:var(--color-text-muted); }
@@ -1094,7 +1095,7 @@
   .hd-apply:disabled{ background:var(--color-disabled); color:var(--color-on-disabled); }
 
   /* 비번 초기화 코드 표시 */
-  .hm-modal{ position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.45); }
+  .hm-modal{ position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:24px; background:var(--overlay); }
   .hm-modal[hidden]{ display:none; }
   .hm-modal-card{ width:100%; max-width:360px; background:var(--color-surface); border-radius:16px; padding:24px 20px 20px; text-align:center; }
   .hm-modal-title{ font-size:16px; font-weight:700; color:var(--color-text); margin-bottom:12px; }
@@ -2191,7 +2192,8 @@ function subscribeRoom() {
       try { render(); } finally { applyingRemote = false; }
     }
   }, err => {
-    console.error('구독 오류', err);
+    if (err.code === 'permission-denied') console.warn('모임 읽기 권한 없음', roomId);
+    else console.error('구독 오류', err);
     // 내가 참가하지 않은 모임(또는 없는 모임)은 규칙이 읽기를 막는다 → 안내 화면 (R24)
     if (err.code === 'permission-denied' && roomId === subscribedId && !isHost) {
       roomDenied = true;
