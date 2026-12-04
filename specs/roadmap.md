@@ -29,7 +29,7 @@
 | 2 | common-mobile-fixed.md | feature/mobile-fixed | 완료 | PR #8 머지 (2026-12-03) |
 | 3 | ledger-meeting-session.md | feature/meeting-session | 완료 | PR #9 머지 (2026-12-04) |
 | 4 | ledger-share-cards.md | feature/share-cards | 완료 | PR #10 머지 (2026-12-04) |
-| 5 | common-brand-logo.md | feature/brand-logo | PR 대기 | |
+| 5 | common-brand-logo.md | feature/brand-logo | 완료 | PR #11 머지 (2026-12-04) |
 | 6 | common-brand-colors.md | feature/brand-colors | 대기 | 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 
 ### 작업 큐 진행 규칙
