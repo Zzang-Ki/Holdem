@@ -26,7 +26,7 @@
 | 1 | common-pwa-performance.md | feature/pwa-performance | 완료 | PR #7 머지 (2026-12-03) |
 | 2 | common-mobile-fixed.md | feature/mobile-fixed | 완료 | PR #8 머지 (2026-12-03) |
 | 3 | ledger-meeting-session.md | feature/meeting-session | 완료 | PR #9 머지 (2026-12-04) |
-| 4 | ledger-share-cards.md | feature/share-cards | PR 대기 | 3번 머지 후. 2번에서 남긴 캡처용 CSS(`force-desktop-capture`·`session-capturing`·2번의 캡처 보정 블록) 제거 |
+| 4 | ledger-share-cards.md | feature/share-cards | 완료 | PR #10 머지 (2026-12-04) |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
