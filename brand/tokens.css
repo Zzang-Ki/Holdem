@@ -11,13 +11,15 @@
   /* ── 2층: 보조 색 ── */
   --neutral-muted:   #5B6B7F; /* 보조 글자 (흰 배경 대비 5.4:1) */
   --neutral-line:    #D3DEEA; /* 구분선·카드 테두리 */
-  --neutral-subtle:  #F3F7FB; /* 입력칸·비활성·옅은 면 */
-  --status-positive: #0F7A50;  --status-positive-soft: #EAF5EE; /* 수익·완료 */
+  --neutral-subtle:  #F3F7FB; /* 입력칸·옅은 면 */
+  --neutral-canvas:  #E3EBF4; /* 앱 바탕(스틸) — 흰 카드가 떠 보이게 (specs/common-color-hierarchy.md) */
+  --status-positive: #0E764D;  --status-positive-soft: #EAF5EE; /* 수익·완료 */
   --status-negative: #B92F3E;  --status-negative-soft: #FDEAEC; /* 손실·오류·삭제 */
   --status-warning:  #7A5200;  --status-warning-soft:  #FFF3D6; /* 누락·주의 안내 */
 
   /* ── 3층: 역할 토큰 (페이지는 이것만 쓴다) ── */
-  --color-bg:             var(--neutral-white);   /* 페이지 바탕 */
+  --color-bg:             var(--neutral-canvas);  /* 페이지 바탕 (스틸) */
+  --color-bar:            var(--neutral-white);   /* 상단바(GNB)·홈 히어로 */
   --color-surface:        var(--neutral-white);   /* 카드·콘텐츠 영역 */
   --color-surface-subtle: var(--neutral-subtle);  /* 입력칸·비활성·접힌 영역 */
   --color-surface-accent: var(--brand-light);     /* 강조 배경·선택 영역 */
@@ -26,10 +28,15 @@
   --color-text-muted:     var(--neutral-muted);   /* 보조 설명 */
   --color-text-inverse:   var(--neutral-white);   /* 다크 배경 위 글자 */
   --color-line:           var(--neutral-line);    /* 테두리·구분선 */
+  /* 버튼 중요도 (specs/common-color-hierarchy.md R3): 최우선 > 주요 > 보조 > 기본(흰 바탕+테두리) / 위험(빨강) */
+  --color-strong:         var(--brand-dark);      /* 최우선 버튼 바탕 — 화면당 1개 */
+  --color-on-strong:      var(--neutral-white);   /* 최우선 버튼 글자 */
   --color-primary:        var(--brand-primary);   /* 주요 버튼 바탕·선택 상태 채움·강조 요소 */
   --color-on-primary:     var(--brand-dark);      /* 주요 버튼·선택 상태 위 글자 */
   --color-secondary:      var(--brand-light);     /* 보조 버튼 바탕 */
   --color-on-secondary:   var(--brand-secondary); /* 보조 버튼 글자 */
+  --color-disabled:       var(--neutral-canvas);  /* 비활성·잠김 상태 바탕 */
+  --color-on-disabled:    var(--neutral-muted);   /* 비활성·잠김 상태 글자 */
   --color-focus:          var(--brand-primary);   /* 포커스 링 */
   --color-positive:       var(--status-positive);
   --color-positive-soft:  var(--status-positive-soft);

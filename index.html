@@ -382,7 +382,7 @@
     width: 100%;
     text-align: right;
     padding: 11px 10px;
-    background: var(--color-bg);
+    background: var(--color-surface-subtle);
     font-size: 15px;
   }
   td.profit { color: var(--color-positive); font-weight: 700; }
@@ -549,87 +549,19 @@
   .btn-action:hover {
     filter: brightness(.95);
   }
-  /* 하단 '공유하기' 버튼만 초록 (전체 초기화는 빨강 유지) */
+  /* 하단 '최종 정산 공유' — 최우선 버튼 (common-color-hierarchy R3) */
   .btn-action-share {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    border-color: var(--color-primary);
+    background: var(--color-strong);
+    color: var(--color-on-strong);
+    border-color: var(--color-strong);
   }
   .btn-action-share:hover {
-    filter: brightness(.95);
+    color: var(--color-on-strong);
+    border-color: var(--color-strong);
+    filter: brightness(1.25);
   }
   /* 고정 푸터에 본문이 가리지 않도록 여백 확보 */
   .footer-spacer { height: 130px; }
-
-  /* 전체 초기화 확인 모달 */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: var(--overlay);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .modal-overlay.show { display: flex; }
-  .modal-box {
-    background: var(--color-surface);
-    border-radius: 16px;
-    padding: 28px 24px;
-    max-width: 380px;
-    width: 100%;
-    box-shadow: var(--shadow-card);
-    animation: modalPop 0.18s ease-out;
-  }
-  @keyframes modalPop {
-    from { transform: scale(0.94); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-  .modal-title {
-    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--color-negative);
-    margin-bottom: 14px;
-  }
-  .modal-desc {
-    font-size: 14px;
-    color: var(--color-text);
-    line-height: 1.7;
-    margin-bottom: 18px;
-  }
-  .modal-desc strong { color: var(--color-negative); }
-  .modal-box input {
-    width: 100%;
-    font-size: 16px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
-    text-align: center;
-    border: 2px solid var(--color-line);
-    border-radius: 10px;
-  }
-  .modal-actions {
-    display: flex;
-    gap: 10px;
-  }
-  .modal-actions button {
-    flex: 1;
-    padding: 12px;
-    font-size: 14px;
-    border-radius: 10px;
-  }
-  .modal-confirm {
-    background: var(--color-negative);
-    color: var(--color-text-inverse);
-    border-color: var(--color-negative);
-    font-weight: 700;
-  }
-  .modal-confirm:hover {
-    filter: brightness(.95);
-  }
 
   .date-row {
     display: flex;
@@ -850,7 +782,7 @@
     position: relative;          /* 유저영역(#host-bar) 우측 상단 기준점 */
     margin: -30px -20px 20px;    /* body 패딩(30/20) 상쇄 → 풀 와이드 */
     padding: 28px 20px 24px;
-    background: var(--color-bg);
+    background: var(--color-bar);
     border-bottom: 1px solid var(--color-line);
     display:flex; flex-direction:column; align-items:center;
     text-align:center;
@@ -937,9 +869,7 @@
   .lobby-title{ font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight:700; font-size:18px; color:var(--color-text); display:flex; align-items:center; gap:9px; }
   .lobby-title::before{ content:''; width:7px; height:7px; background:var(--color-primary); border-radius:2px; transform:rotate(45deg); }
 
-  .lobby-card{ border:1px solid var(--color-line); border-radius:14px; padding:16px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s, transform .05s; }
-  .lobby-card.card-a{ background:var(--color-surface); }
-  .lobby-card.card-b{ background:var(--color-surface-subtle); }
+  .lobby-card{ background:var(--color-surface); border:1px solid var(--color-line); border-radius:14px; padding:16px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s, transform .05s; }
   .lobby-card:hover{ border-color:var(--color-primary); }
   .lobby-card:active{ transform:scale(.995); }
   .lobby-card-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
@@ -948,9 +878,9 @@
   .lobby-del{ background:transparent; border:1px solid var(--color-negative); color:var(--color-negative); border-radius:7px; padding:4px 11px; font-size:11px; font-weight:700; cursor:pointer; flex:0 0 auto; text-transform:none; letter-spacing:0; }
   .lobby-del:hover{ background:var(--color-negative); color:var(--color-text-inverse); border-color:var(--color-negative); }
   body.not-host .lobby-del{ display:none !important; }
-  /* 방 상태 배지 — 잠김은 조용하게, 열림은 눈에 띄게 (R4) */
+  /* 방 상태 배지 — 잠김은 비활성(회색 채움), 열림은 눈에 띄게 (room-lock R4, common-color-hierarchy R4) */
   .room-badge{ display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; border-radius:8px; padding:3px 10px; flex:0 0 auto; white-space:nowrap; }
-  .room-badge.locked{ color:var(--color-text-muted); background:transparent; box-shadow:inset 0 0 0 1px var(--color-line); }
+  .room-badge.locked{ color:var(--color-on-disabled); background:var(--color-disabled); filter:grayscale(1); } /* 자물쇠 이모지도 흑백 */
   .room-badge.open{ color:var(--color-text-inverse); background:var(--color-positive); }
   .lobby-players{ display:flex; align-items:center; gap:12px; }
   .lobby-pcount{ font-size:16px; font-weight:700; color:var(--color-text); white-space:nowrap; font-variant-numeric:tabular-nums; flex:0 0 auto; }
@@ -958,7 +888,9 @@
   .lobby-names .name-chip{ font-size:12px; font-weight:500; color:var(--color-text); background:var(--color-surface); border:1px solid var(--color-line); border-radius:14px; padding:4px 12px; }
   .lobby-noname{ font-size:12px; color:var(--color-text-muted); font-style:italic; }
   .lobby-loading, .lobby-empty{ text-align:center; color:var(--color-text-muted); font-style:italic; padding:30px; font-size:13px; }
-  .lobby-new-game{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:var(--color-primary); color:var(--color-on-primary); border:none; border-radius:12px; padding:15px; font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size:14px; font-weight:700; letter-spacing:1px; cursor:pointer; margin-top:8px; }
+  /* 제목 줄 오른쪽 끝, 글자 길이만큼 (common-color-hierarchy R5) — 최우선 버튼 */
+  .lobby-new-game{ display:flex; align-items:center; justify-content:center; flex:0 0 auto; height:40px; background:var(--color-strong); color:var(--color-on-strong); border:none; border-radius:10px; padding:0 14px; font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; white-space:nowrap; cursor:pointer; }
+  .lobby-new-game:hover{ color:var(--color-on-strong); }
   .lobby-new-game:hover{ filter: brightness(.95); }
   .lobby-more{ display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-line); border-radius:12px; padding:12px; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; margin-top:4px; }
   .lobby-more:hover{ border-color:var(--color-primary); }
@@ -978,8 +910,8 @@
   .date-edit-input{ margin-left:8px; padding:9px 12px; border:1px solid var(--color-line); border-radius:8px; background:var(--color-surface); font-size:14px; }
   body.not-host .date-edit-btn{ display:none !important; }
   /* 잠금 토글 — 중립 톤. 삭제(위험/빨강)와 시각적으로 명확히 구분 (R5) */
-  .lock-toggle-btn{ margin-left:6px; background:transparent; border:1px solid var(--color-line); border-radius:8px; height:34px; padding:0 12px; color:var(--color-text); font-size:12px; font-weight:700; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
-  .lock-toggle-btn:hover{ border-color:var(--color-primary); background:var(--color-surface-subtle); }
+  .lock-toggle-btn{ margin-left:6px; background:var(--color-secondary); border:1px solid var(--color-secondary); border-radius:8px; height:34px; padding:0 12px; color:var(--color-on-secondary); font-size:12px; font-weight:700; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
+  .lock-toggle-btn:hover{ border-color:var(--color-primary); color:var(--color-on-secondary); }
   body.not-host .lock-toggle-btn{ display:none !important; }
   .date-del-btn{ margin-left:6px; background:transparent; border:1px solid var(--color-line); border-radius:8px; width:34px; height:34px; padding:0; color:var(--color-negative); font-size:14px; cursor:pointer; flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
   .date-del-btn:hover{ border-color:var(--color-negative); background:var(--color-negative-soft); }
@@ -1112,6 +1044,7 @@
   .ex-payer.none{ color:var(--color-negative); }
   /* 글씨는 작게 보이되, 실제 select는 16px로 위에 투명하게 덮어 iOS 확대 없이 결제자 변경 */
   .ex-payer select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; padding:0; border:none; cursor:pointer; }
+  body.view-only .ex-payer select{ opacity:0; } /* 보기 전용의 select 흐림(.7)이 이 투명 select를 드러내 글자가 겹치던 버그 (R7) */
   .ex-amount{ font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:1px; }
   .ex-del{ flex:0 0 auto; width:32px; height:32px; min-height:32px !important; padding:0; margin:-4px -8px 0 0; border:none; background:transparent; color:var(--color-text-muted); font-size:18px; letter-spacing:0; }
   .ex-del:hover{ color:var(--color-negative); background:transparent; }
@@ -1136,15 +1069,8 @@
   .fs-warn:empty{ display:none; }
   .fs-warn{ margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--color-warning-soft); color:var(--color-warning); font-size:12px; font-weight:600; line-height:1.6; }
 
-  /* 하단 바: 최종 정산 공유 + 더보기 (D2) */
-  .btn-more{ flex:0 0 auto !important; padding:11px 14px; background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-line); font-weight:700; text-transform:none; letter-spacing:0; }
+  /* 하단 바: 최종 정산 공유 하나만 (common-color-hierarchy R6) */
   .toolbar-row .btn-action-share{ letter-spacing:0; }
-  .more-menu{ display:none; position:absolute; right:max(12px, env(safe-area-inset-right)); bottom:calc(100% + 8px); min-width:190px; flex-direction:column; padding:6px; background:var(--color-surface); border:1px solid var(--color-line); border-radius:12px; box-shadow:var(--shadow-card); }
-  .more-menu.show{ display:flex; }
-  .more-menu button{ text-align:left; min-height:44px; padding:0 12px; background:transparent; border:none; border-radius:8px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
-  .more-menu button:hover{ background:var(--color-surface-subtle); color:var(--color-text); }
-  .more-menu .more-danger{ color:var(--color-negative); }
-  .more-menu .more-danger:hover{ color:var(--color-negative); }
   .footer-spacer{ height:calc(80px + env(safe-area-inset-bottom)); }
 
   /* 화면 전환: 모임(로비) ↔ 세션 */
@@ -1163,7 +1089,7 @@
   .sv-name:hover{ color:var(--color-text); background:transparent; }
   .sv-name::after{ content:' ✎'; font-size:14px; color:var(--color-text-muted); font-weight:400; }
   .sv-name-input{ flex:1; min-width:0; height:44px; background:var(--color-surface); font-weight:700; }
-  .sv-share{ flex:0 0 auto; height:44px; padding:0 12px; background:var(--color-surface); border:1px solid var(--color-line); border-radius:9px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
+  .sv-share{ flex:0 0 auto; height:44px; padding:0 12px; background:var(--color-secondary); color:var(--color-on-secondary); border:1px solid var(--color-secondary); border-radius:9px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; }
   .sv-check{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; padding:10px 14px; border-radius:10px; font-size:14px; }
   .sv-check:empty{ display:none; }
   .sv-check-status{ white-space:nowrap; }
@@ -1175,7 +1101,6 @@
   .sv-chip.on{ background:var(--color-primary); border-color:var(--color-primary); color:var(--color-on-primary); }
   .sv-chip.dealer.on{ background:var(--color-dark); border-color:var(--color-dark); color:var(--color-text-inverse); }
   .sv-chip.on:hover{ color:var(--color-on-primary); }
-  .btn-more:hover{ background:var(--color-surface-subtle); }
   .sv-hint{ font-size:13px; color:var(--color-text-muted); }
 
   /* 입력 표 (핸디만) */
@@ -1226,8 +1151,9 @@
   .sp-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .sp-cards{ max-width:480px; margin:0 auto; padding:20px 16px; box-sizing:border-box; }
   .sp-foot{ flex-shrink:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--color-surface); border-top:1px solid var(--color-line); }
-  .sp-share-btn{ display:block; width:100%; max-width:448px; margin:0 auto; height:52px; border:none; border-radius:12px; background:var(--color-primary); color:var(--color-on-primary); font-size:16px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .sp-share-btn{ display:block; width:100%; max-width:448px; margin:0 auto; height:52px; border:none; border-radius:12px; background:var(--color-strong); color:var(--color-on-strong); font-size:16px; font-weight:800; cursor:pointer; font-family:inherit; }
   .sp-share-btn:disabled{ opacity:.7; cursor:default; }
+  .sp-share-btn:hover{ color:var(--color-on-strong); }
   /* 캡처 전용 사본 — 화면 밖에 폭 390px로 그려 두고 html2canvas가 이것만 찍는다 */
   .share-capture{ position:fixed; top:0; left:-10000px; width:390px; box-sizing:border-box; padding:16px; background:var(--color-surface-subtle); color:var(--color-text); font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; pointer-events:none; }
   .share-capture:empty{ display:none; }
@@ -1290,10 +1216,10 @@
 <div class="container" id="lobby-view">
   <div class="lobby-head">
     <div class="lobby-title">모임 기록</div>
+    <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
   </div>
   <div id="lobby-list"><div class="lobby-loading">불러오는 중…</div></div>
   <button class="lobby-more" id="lobby-more" onclick="loadMoreLobby()" style="display:none">더 보기</button>
-  <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
 </div>
 
 <!-- ===== Detail (상세 화면) ===== -->
@@ -1390,15 +1316,8 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         최종 정산 공유
       </button>
-      <button class="btn-more" id="more-btn" onclick="toggleMoreMenu(event)" aria-haspopup="true" aria-expanded="false">⋯ 더보기</button>
     </div>
   </div>
-  <div class="more-menu" id="more-menu" role="menu">
-    <button role="menuitem" onclick="closeMoreMenu(); exportData()">기록 저장하기</button>
-    <button role="menuitem" onclick="closeMoreMenu(); document.getElementById('import-file').click()">기록 불러오기</button>
-    <button role="menuitem" class="more-danger" onclick="closeMoreMenu(); resetAll()">전체 초기화</button>
-  </div>
-  <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
 </div>
 
 </div>
@@ -1417,22 +1336,6 @@
 </div>
 <!-- 캡처 전용 사본: 화면 밖, 폭 390px 고정 (D1). 버튼·입력 없음 -->
 <div class="share-capture" id="share-capture" aria-hidden="true"></div>
-
-<!-- 전체 초기화 확인 모달 -->
-<div class="modal-overlay" id="reset-modal">
-  <div class="modal-box">
-    <div class="modal-title">⚠️ 전체 초기화</div>
-    <div class="modal-desc">
-      모든 기록(참가 명단, 세션, 비용, 자동완성 이름)이 <strong>영구 삭제</strong>됩니다.<br>
-      이 동작은 되돌릴 수 없어요.<br><br>
-      정말 초기화하시겠어요?
-    </div>
-    <div class="modal-actions">
-      <button onclick="closeResetModal()">취소</button>
-      <button class="btn-danger modal-confirm" onclick="confirmReset()">초기화</button>
-    </div>
-  </div>
-</div>
 
 <!-- Firebase SDK (compat) — 첫 화면 HTML·CSS가 SDK를 기다리지 않도록 <body> 끝에서 불러온다 (R2) -->
 <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
@@ -2009,7 +1912,7 @@ let lobbyLoadSeq = 0;     // 오래된 응답이 늦게 도착해 목록을 덮�
 
 // ⚠️ 문서 ID(__name__) 내림차순은 Firestore 복합 색인이 따로 필요해서, 문서 ID와 항상 같은 값인
 //    state.date(자동 단일 필드 색인)로 정렬한다. 방을 만들거나 저장·날짜 변경할 때 state.date = 문서 ID를
-//    항상 맞춰 쓰므로(createGame / route / subscribeRoom / onDateInputChange / importData) 결과는 같다.
+//    항상 맞춰 쓰므로(createGame / route / subscribeRoom / onDateInputChange) 결과는 같다.
 //    state.date가 없는 문서는 이 목록에서 빠지니, 스키마를 바꿀 때 이 불변식을 유지할 것.
 function lobbyQuery() {
   return db.collection('rooms')
@@ -2089,7 +1992,7 @@ function lobbyCard(r, i) {
     ? r.players.map(n => `<span class="name-chip">${escapeHtml(n)}</span>`).join('')
     : '<span class="lobby-noname">명단 없음</span>';
   return `
-    <div class="lobby-card ${i % 2 === 0 ? 'card-a' : 'card-b'}" onclick="enterRoom('${r.id}')">
+    <div class="lobby-card" onclick="enterRoom('${r.id}')">
       <div class="lobby-card-top">
         <span class="lobby-date">${formatDateKor(r.date)}</span>
         <span class="dow">${dowKor(r.date)}</span>
@@ -2844,91 +2747,14 @@ async function shareFromPreview(btn) {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareKind) closeSharePreview(); });
 
-// ========== Import/Export ==========
-function exportData() {
-  const data = JSON.stringify(state, null, 2);
-  const blob = new Blob([data], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `holdem-${state.date}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function importData(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (!data.sessions) throw new Error('형식 오류');
-      state = normalizeState(data); // 구버전 마이그레이션 + 핸디/딜러 변환 (R4)
-      if (roomId) state.date = roomId; // 모임 안에서는 날짜를 doc ID로 고정
-      save(); render();
-      alert('불러왔어요!');
-    } catch(err) {
-      alert('파일을 읽을 수 없어요: ' + err.message);
-    }
-  };
-  reader.readAsText(file);
-  event.target.value = '';
-}
-
-function resetAll() {
-  document.getElementById('reset-modal').classList.add('show');
-}
-
-function closeResetModal() {
-  document.getElementById('reset-modal').classList.remove('show');
-}
-
-function confirmReset() {
-  localStorage.removeItem(STORAGE_KEY);
-  state = normalizeState({
-    date: roomId || todayLocal(),
-    participants: [],
-    playerHistory: [],
-    sessions: [],
-    expenses: []
-  });
-  save(); render();
-  closeResetModal();
-}
-
-// ===== 하단 "더보기" 메뉴 (D2): 기록 저장/불러오기·전체 초기화 =====
-function toggleMoreMenu(ev) {
-  if (ev) ev.stopPropagation();
-  const m = document.getElementById('more-menu');
-  const open = !m.classList.contains('show');
-  m.classList.toggle('show', open);
-  document.getElementById('more-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-function closeMoreMenu() {
-  const m = document.getElementById('more-menu');
-  if (!m) return;
-  m.classList.remove('show');
-  document.getElementById('more-btn').setAttribute('aria-expanded', 'false');
-}
-document.addEventListener('click', e => {
-  if (!e.target.closest('#more-menu') && !e.target.closest('#more-btn')) closeMoreMenu();
-});
-
 // ========== Init / Routing ==========
 document.getElementById('new-player-name').addEventListener('keypress', e => {
   if (e.key === 'Enter') addPlayer();
 });
 
-// 오버레이 바깥 클릭 시 모달 닫기
-document.getElementById('reset-modal').addEventListener('click', e => {
-  if (e.target.id === 'reset-modal') closeResetModal();
-});
-
 // 현재 URL을 읽어 화면을 그린다 — 첫 로드, pushState 이동, 뒤로/앞으로(popstate) 모두 여기로 온다 (R5)
 function route() {
   flushSave(); // 이전 화면에서 대기 중이던 저장을 먼저 보낸다
-  closeMoreMenu();
   closeSharePreview();
   const params = new URLSearchParams(location.search);
   const nextRoom = params.get('room');
@@ -2950,8 +2776,7 @@ function route() {
   const renameInput = document.getElementById('sv-name-input');
   if (renameInput) { renameInput.style.display = 'none'; document.getElementById('sv-name').style.display = ''; }
 
-  // 화면 전환 시 열려 있던 모달·날짜 입력 닫기
-  closeResetModal();
+  // 화면 전환 시 열려 있던 날짜 입력 닫기
   const dateInput = document.getElementById('game-date');
   if (dateInput) dateInput.style.display = 'none';
 

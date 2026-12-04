@@ -98,6 +98,9 @@ def main():
     tv = token_values()
     pairs = [('--color-text', '--color-bg'), ('--color-text-muted', '--color-bg'),
              ('--color-positive', '--color-bg'), ('--color-negative', '--color-bg'),
+             ('--color-text', '--color-surface'), ('--color-text-muted', '--color-surface'),
+             ('--color-positive', '--color-surface'), ('--color-negative', '--color-surface'),
+             ('--color-on-strong', '--color-strong'), ('--color-on-disabled', '--color-disabled'),
              ('--color-on-primary', '--color-primary'), ('--color-on-secondary', '--color-secondary'),
              ('--color-warning', '--color-warning-soft')]
     for fg, bg in pairs:

@@ -5,7 +5,7 @@
 //   (아래 isCdnLib / 같은 출처 조건에 걸리지 않는 요청은 브라우저가 직접 처리)
 //
 // ⚠️ 캐시 구조를 바꾸면 CACHE_VERSION을 올린다 (이전 캐시는 activate 때 삭제됨)
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const PAGE_CACHE = 'hm-pages-' + CACHE_VERSION;
 const STATIC_CACHE = 'hm-static-' + CACHE_VERSION;
 
