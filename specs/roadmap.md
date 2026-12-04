@@ -38,7 +38,7 @@
 | 6 | common-brand-colors.md | feature/brand-colors | 완료 | PR #12 머지 (2026-12-04). 백로그 "Push/Fold 차트 팔레트를 홈 화면과 통일"은 이 스펙으로 해결 |
 | 7 | common-color-hierarchy.md | feature/color-hierarchy | 완료 | PR #13 머지 (2026-12-04) |
 | 8 | common-zoom-disable.md | feature/zoom-disable | 완료 | PR #14 머지 (2026-12-04) |
-| 9 | auth-member-login.md | feature/member-login | PR 대기 | PR #15. 큼. 배포 순서(콘솔 수동 작업 포함)를 PR 설명에 안내 |
+| 9 | auth-member-login.md | feature/member-login | 완료 | PR #15 머지 (2026-12-04). 콘솔 작업(이메일 로그인·색인·규칙 배포)은 사용자 수동 |
 | 10 | ledger-record-keeper.md | feature/record-keeper | 대기 | 9번 머지·규칙 배포 후 진행 |
 
 ### 작업 큐 진행 규칙
