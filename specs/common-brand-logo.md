@@ -1,5 +1,5 @@
 # 새 브랜드 로고 적용 (앱 아이콘·파비콘·히어로·상단바·공유 미리보기)
-상태: 개발중
+상태: 완료
 
 ## 목적 (한 줄)
 새 HM 로고 4종을 용도별로 나눠 앱 아이콘·파비콘·홈 히어로·공통 상단바·링크 공유 미리보기에 적용하고, 기존 스페이드 SVG 로고를 걷어낸다.
@@ -103,21 +103,42 @@
 - D5. 공유 카드(세션 결과 공유·최종 정산 공유 이미지)에는 이번에 로고를 넣지 않는다
 
 ## 완료 조건 (Claude Code가 스스로 검증할 기준)
-- [ ] R2 표의 파생 파일 10개가 모두 있고, 픽셀 크기가 표와 일치하는지 (Pillow로 출력)
-- [ ] 파생 PNG 용량: og-image ≤ 150KB, 나머지 각 ≤ 50KB
-- [ ] `apple-touch-icon.png`의 투명 픽셀이 0개인지 (알파 최솟값 255)
-- [ ] recolor 결과: 각 파생 로고의 불투명 픽셀 대표색(최빈색)이 위 공식 색과 일치하는지 (스크립트로 출력)
-- [ ] `icon-maskable-512.png`에서 네이비가 아닌 픽셀(HM 글자)이 전부 중심 반지름 205px(40%) 원 안에 있는지
-- [ ] `og-image.png`의 가운데 630×630 영역 안에 로고 전체가 들어가는지
-- [ ] 4개 페이지에 `hm-spade`, `hm-wordmark`, 옛 스페이드 `clipPath` 문자열이 남아 있지 않은지 (grep 0건)
-- [ ] `manifest.webmanifest`가 JSON으로 파싱되고, icons 3개 경로가 모두 실제 파일인지
-- [ ] 375px 홈: 2줄 로고가 보이고 히어로 높이가 105~130px 안인지 (변경 전 약 117px)
-- [ ] 375px 정산 방·Push/Fold·Hand Ranking·딜 계산기: 상단바 높이 52px 유지, 1줄 로고가 가운데 보이고 뒤로가기와 겹치지 않는지
-- [ ] 360px·375px 정산 방 마스터 로그인 상태: 원형 마크만 보이고 뒤로가기·유저영역과 겹치지 않는지 / 뷰어 상태: 1줄 로고가 보이는지
-- [ ] 4개 페이지 `<head>`에 favicon 링크 2개, description, og 태그 8개가 있고 `og:image`가 `https://`로 시작하는지
-- [ ] `sw.js` `CACHE_VERSION`이 한 단계 올라갔고, 로컬 서버로 4개 페이지를 열었을 때 콘솔에 이미지 404가 없는지
+- [x] R2 표의 파생 파일 10개가 모두 있고, 픽셀 크기가 표와 일치하는지 (Pillow로 출력)
+- [x] 파생 PNG 용량: og-image ≤ 150KB, 나머지 각 ≤ 50KB
+- [x] `apple-touch-icon.png`의 투명 픽셀이 0개인지 (알파 최솟값 255)
+- [x] recolor 결과: 각 파생 로고의 불투명 픽셀 대표색(최빈색)이 위 공식 색과 일치하는지 (스크립트로 출력)
+- [x] `icon-maskable-512.png`에서 네이비가 아닌 픽셀(HM 글자)이 전부 중심 반지름 205px(40%) 원 안에 있는지
+- [x] `og-image.png`의 가운데 630×630 영역 안에 로고 전체가 들어가는지
+- [x] 4개 페이지에 `hm-spade`, `hm-wordmark`, 옛 스페이드 `clipPath` 문자열이 남아 있지 않은지 (grep 0건)
+- [x] `manifest.webmanifest`가 JSON으로 파싱되고, icons 3개 경로가 모두 실제 파일인지
+- [x] 375px 홈: 2줄 로고가 보이고 히어로 높이가 105~130px 안인지 (변경 전 약 117px)
+- [x] 375px 정산 방·Push/Fold·Hand Ranking·딜 계산기: 상단바 높이 52px 유지, 1줄 로고가 가운데 보이고 뒤로가기와 겹치지 않는지
+- [x] 360px·375px 정산 방 마스터 로그인 상태: 원형 마크만 보이고 뒤로가기·유저영역과 겹치지 않는지 / 뷰어 상태: 1줄 로고가 보이는지
+- [x] 4개 페이지 `<head>`에 favicon 링크 2개, description, og 태그 8개가 있고 `og:image`가 `https://`로 시작하는지
+- [x] `sw.js` `CACHE_VERSION`이 한 단계 올라갔고, 로컬 서버로 4개 페이지를 열었을 때 콘솔에 이미지 404가 없는지
 - [~] (사용자 확인) iPhone·Android에서 홈 화면 앱을 지웠다가 다시 설치했을 때 새 아이콘이 보이는지
 - [~] (사용자 확인) 카카오톡에 링크를 보냈을 때 미리보기 이미지가 뜨는지 — 예전 미리보기가 캐시돼 있으면 카카오 공유 디버거에서 캐시 초기화
+
+## 검증 메모 (2026-12-04)
+`python3 brand/build-icons.py` 끝의 검증 리포트(OK 33건, FAIL 0건) + 로컬 정적 서버(127.0.0.1:8765)
+- 파생 파일 10개 크기: icon-192 192×192, icon-512 512×512, icon-maskable-512 512×512, apple-touch-icon 180×180, favicon-32 32×32, favicon.ico 16·32·48, mark-circle 96×96, logo-stacked 480×208, logo-horizontal 400×50, og-image 1200×630
+- 용량: icon-192 6.0KB, icon-512 16.8KB, maskable 5.6KB, apple-touch 2.7KB, favicon-32 0.9KB, mark-circle 3.2KB, logo-stacked 22.1KB, logo-horizontal 8.8KB, og-image 28.7KB — 전부 한도 안이라 양자화 안 함
+- apple-touch-icon 알파 최솟값 255 (투명 픽셀 0개)
+- recolor: 원본에서 뽑은 실제 대표색 → 공식 색 — rounded `#0F2136→#152538` `#D0E8FC→#DCEEFF` `#6DA8E9→#76AFE8` / circle `#0E2239` `#D0E8FC` `#65A5E9` / stacked `#192B3F→#24364B` `#5296E2→#76AFE8` / horizontal `#192C3F` `#498FD9`. 파생 PNG 9개와 favicon.ico 32·48px은 공식 색 군집마다 최빈색이 공식 색과 정확히 일치. ico 16px은 H 획이 1px 미만이라 순수한 H 픽셀이 없음(가장 많은 색 `#D9EBFC`) — 판정 제외, 참고로만 출력
+- maskable: 네이비 아닌 픽셀 38,576개, 중심에서 가장 먼 픽셀 187.2px ≤ 205px
+- og-image: 로고 영역 x 340~860, y 202~428 ⊂ 가운데 630×630(x 285~915)
+- 4개 페이지 `hm-spade`·`hm-wordmark`·`clipPath`·`hsp` grep 0건
+- manifest JSON 파싱 OK, icons 3개(`icon-192` any / `icon-512` any / `icon-maskable-512` maskable) 모두 200
+- 375px 홈: 2줄 로고만 보임(160×69), 히어로 높이 110px
+- 375px Push/Fold·Hand Ranking·딜 계산기: 상단바 52px, 1줄 로고(132×17) 가운데(중심 x 188), `a.hm-brand` 안, 뒤로가기(x 12~67)와 안 겹침
+- 정산 화면(`index.html` 상단바 상태): 375·360px 모두 높이 52px. 마스터 로그인 상태는 원형 마크만(28×28, 360px에서 x 166~194) — 뒤로가기(x 12~76)·유저영역(x 225~348)과 안 겹침. 뷰어 상태는 1줄 로고(x 114~246), 유저영역(x 274~348)과 안 겹침. 세션 화면(`session-mode`)도 같음
+  - 미리보기 환경에서 Firebase CDN이 막혀 화면 전환 JS가 돌지 않아, 화면 상태 클래스(`hm-topbar`·`detail-mode`·`not-host`)와 `#host-bar` 내용을 `renderHostBar`와 같은 마크업으로 직접 넣어 CSS를 확인함
+- `sw.js` `CACHE_VERSION` v1 → v2. 4개 페이지·manifest·sw 사전 캐시 목록의 이미지·favicon·og-image 전부 200, 콘솔에 이미지 404 없음 (콘솔의 `ERR_FAILED`는 Firebase CDN 차단 — 변경 전과 같음)
+
+구현 메모
+- 리사이즈는 Pillow 기본 RGBA 리사이즈 대신 float로 직접 계산(알파 가중 + 면적 평균 BOX). 원본 그림 속 알파가 254라 기본 리사이즈는 8비트 반올림으로 색이 ±1씩 틀어지고, LANCZOS는 16·32px에서 획 가운데가 공식 색보다 밝아지는(오버슈트) 문제가 있었음
+- 꽉 찬 바탕(maskable·apple-touch·og-image)에 합성할 때만 알파 250 이상을 255로 본다. 안 그러면 바탕색이 0.4% 비쳐 공식 색이 1씩 어긋남. 투명 바탕 파일은 원본 알파 그대로
+- recolor 대표색은 알파 240 이상 픽셀로만 뽑는다(반투명 가장자리 제외)
 
 ## 제외 범위 (이번에 안 하는 것)
 - 페이지 CSS 색 교체·색 토큰 정리 (→ `common-brand-colors.md`)
