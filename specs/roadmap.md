@@ -27,6 +27,7 @@
 | common-topbar-tidy.md | 완료 | 홈 타이틀 배경 제거, 마스터 라벨 아래 로그아웃(홈), 홈 외 화면 유저영역 숨김, 웹앱 상단 흐림 제거 |
 | auth-master-app-login.md | 완료 | 웹앱에서 마스터 로그인 — 구글 계정에 앱용 비번 연결, standalone은 비번 모달 |
 | auth-handi-delete.md | 완료 | 핸디 관리에서 핸디 삭제 — 지난 기록엔 이름만 남고 연결 계정은 해제 |
+| auth-master-password-only.md | 초안 | 마스터 로그인을 비번 전용으로 통일(구글 제거), 마스터 판정을 uid로(클라이언트·보안 규칙), 비번 재설정 메일 — auth-master-app-login 결정 일부 대체 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
