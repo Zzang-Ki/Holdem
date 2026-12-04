@@ -1,5 +1,5 @@
 # 웹앱 마스터 로그인 (앱용 비번)
-상태: 확정
+상태: 완료
 
 ## 목적 (한 줄)
 홈 화면에 설치한 웹앱에서도 마스터가 로그인할 수 있게, 구글 로그인 대신 쓰는 "앱용 비번"을 추가한다.
@@ -33,14 +33,26 @@
 - 비번 분실 시: 사파리에서 구글 로그인 → [비번 변경]으로 새로 정한다 (별도 찾기 기능 없음)
 
 ## 완료 조건 (Claude Code가 스스로 검증할 기준)
-- [ ] standalone 흉내(`isStandalone` 강제 true)에서 [마스터 로그인] → 구글 창이 아니라 비번 모달이 뜬다 (375px 스크린샷)
-- [ ] 브라우저 모드에서 [마스터 로그인] → `signInWithPopup` 경로 유지 (코드 확인)
-- [ ] 잘못된 비번 → 시나리오 3 안내 문구, 콘솔 에러 외 다른 동작 없음
-- [ ] redirect 관련 코드(R6) 삭제 확인 (`grep signInWithRedirect` 결과 없음)
-- [ ] 핸디 관리 "앱 로그인 비번" 섹션: 비번 연결 전/후 버튼 문구가 [설정]/[비번 변경]으로 바뀜 (providerData 분기 코드 확인 + 마스터 상태 흉내 스크린샷)
-- [ ] 비번 8자 미만·확인 불일치 시 저장 안 하고 안내
-- [ ] `firestore.rules` 변경 없음
+- [x] standalone 흉내(`isStandalone` 강제 true)에서 [마스터 로그인] → 구글 창이 아니라 비번 모달이 뜬다 (375px 스크린샷)
+- [x] 브라우저 모드에서 [마스터 로그인] → `signInWithPopup` 경로 유지 (코드 확인)
+- [x] 잘못된 비번 → 시나리오 3 안내 문구, 콘솔 에러 외 다른 동작 없음
+- [x] redirect 관련 코드(R6) 삭제 확인 (`grep signInWithRedirect` 결과 없음)
+- [x] 핸디 관리 "앱 로그인 비번" 섹션: 비번 연결 전/후 버튼 문구가 [설정]/[비번 변경]으로 바뀜 (providerData 분기 코드 확인 + 마스터 상태 흉내 스크린샷)
+- [x] 비번 8자 미만·확인 불일치 시 저장 안 하고 안내
+- [x] `firestore.rules` 변경 없음
 - [~] 사파리 구글 로그인 → 앱 비번 설정 → 웹앱에서 비번 로그인 → 새 모임 만들기·핸디 관리가 된다 (사용자 실기기 확인 — 작업자는 마스터 계정으로 실제 로그인하지 않는다)
+
+### 검증 메모 (2026-12-04, feature/master-app-login)
+- 375px 헤드리스 Chrome. 마스터는 브라우저 안의 가짜 사용자로 흉내, `signInWithEmailAndPassword`·`signInWithPopup`·`linkWithCredential`·`updatePassword`·`reauthenticateWithPopup`은 가짜 함수로 바꿔 실제 인증 요청 없음, Firestore 쓰기 차단
+- 웹앱 흉내(`isStandalone` → true): [마스터 로그인] → 비번 모달 표시, 구글 호출 0회. 입력칸 16px·type=password. 이메일 입력칸 없음
+- 틀린 비번(가짜 `auth/invalid-credential`) → 시나리오 3 문구, 입력칸 비움, 마스터 전환 없음, 콘솔 경고 1줄 외 동작 없음. [취소] → 모달 닫힘
+- 브라우저 모드: [마스터 로그인] → `signInWithPopup` 1회, 모달 안 뜸
+- `grep signInWithRedirect index.html` → 0건 (`REDIRECT_FLAG`·`checkRedirectResult`·`SAFARI_LOGIN_MSG`도 0건)
+- 핸디 관리 맨 위 "앱 로그인 비번": providerData에 password 없음 → [설정], 있음 → [비번 변경]. [설정] 저장 후 버튼이 [비번 변경]으로 바뀜, 토스트 "설정했어요"
+- 7자 → "비번은 8자 이상이에요", 확인 불일치 → "비번 확인이 달라요", 두 경우 인증 함수 호출 0회
+- 변경 시 `auth/requires-recent-login` → 구글 재인증 팝업 후 다시 `updatePassword` 확인. 재인증도 실패하면 안내 후 모달 유지
+- 모달을 닫으면 입력칸 비움, localStorage·sessionStorage에 비번 없음
+- `firestore.rules` 변경 없음, `python3 brand/check-colors.py` 통과
 
 ## 제외 범위 (이번에 안 하는 것)
 - 구글 로그인 redirect 고치기 / 인증 도메인 변경
