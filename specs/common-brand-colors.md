@@ -1,5 +1,5 @@
 # 공식 브랜드 컬러 적용 (색 토큰 단일화)
-상태: 개발중
+상태: 완료
 
 ## 목적 (한 줄)
 공식 브랜드 컬러 5색을 `brand/tokens.css` 한 파일에서만 정의하고, 4개 페이지의 옛 색·옛 토큰 이름을 전부 역할 토큰으로 바꾼다.
@@ -131,16 +131,39 @@
 - D7. 색 원본은 공유 파일 `brand/tokens.css` 하나로 관리한다. `common-nav-header.md` D3("각 파일에 복제")의 예외 — 색 값이 4곳에 복제되면 값이 어긋나는 문제가 다시 생기기 때문
 
 ## 완료 조건 (Claude Code가 스스로 검증할 기준)
-- [ ] `brand/tokens.css`의 1층 5색이 위 값과 정확히 같은지
-- [ ] 4개 페이지 모두 `<style>`보다 앞에 `tokens.css` 링크가 있는지
-- [ ] `python3 brand/check-colors.py`가 통과하는지 (R5 예외 외 색 값 0건, 정의 안 된 변수 0건)
-- [ ] 옛 변수·클래스 이름(`--gold`, `--felt`, `--teal`, `--cream`, `--navy`, `--ink`, `--share`, `--deal`, `--t0`, `btn-gold` 등) grep 0건
-- [ ] 역할 토큰 대비 검사(스크립트로 출력): `--color-text`/`--color-text-muted`/`--color-positive`/`--color-negative` on `--color-bg`, `--color-on-primary` on `--color-primary`, `--color-on-secondary` on `--color-secondary`, `--color-warning` on `--color-warning-soft` — 모두 4.5:1 이상
-- [ ] 페이지 CSS에서 `--color-primary`가 `color:` 속성(글자색)에 쓰인 곳이 0건인지 (D2)
-- [ ] 375px 스크린샷 확인: 홈, 모임 기록, 모임(로비), 세션, 최종 정산, Push/Fold(Push·Call 모드), Hand Ranking, 딜 계산기(간편·ICM) — 안 보이거나 흐린 글자, 배경과 구분 안 되는 카드·버튼이 없는지
-- [ ] 세션 결과 공유·최종 정산 공유 카드 캡처 이미지도 새 색으로 나오는지 (html2canvas가 CSS 변수를 제대로 읽는지)
-- [ ] `manifest.webmanifest`·`theme-color` 값이 `#FFFFFF`, `sw.js` CACHE_VERSION이 올라갔고 `tokens.css`가 network-first인지
+- [x] `brand/tokens.css`의 1층 5색이 위 값과 정확히 같은지
+- [x] 4개 페이지 모두 `<style>`보다 앞에 `tokens.css` 링크가 있는지
+- [x] `python3 brand/check-colors.py`가 통과하는지 (R5 예외 외 색 값 0건, 정의 안 된 변수 0건)
+- [x] 옛 변수·클래스 이름(`--gold`, `--felt`, `--teal`, `--cream`, `--navy`, `--ink`, `--share`, `--deal`, `--t0`, `btn-gold` 등) grep 0건
+- [x] 역할 토큰 대비 검사(스크립트로 출력): `--color-text`/`--color-text-muted`/`--color-positive`/`--color-negative` on `--color-bg`, `--color-on-primary` on `--color-primary`, `--color-on-secondary` on `--color-secondary`, `--color-warning` on `--color-warning-soft` — 모두 4.5:1 이상
+- [x] 페이지 CSS에서 `--color-primary`가 `color:` 속성(글자색)에 쓰인 곳이 0건인지 (D2)
+- [x] 375px 스크린샷 확인: 홈, 모임 기록, 모임(로비), 세션, 최종 정산, Push/Fold(Push·Call 모드), Hand Ranking, 딜 계산기(간편·ICM) — 안 보이거나 흐린 글자, 배경과 구분 안 되는 카드·버튼이 없는지
+- [x] 세션 결과 공유·최종 정산 공유 카드 캡처 이미지도 새 색으로 나오는지 (html2canvas가 CSS 변수를 제대로 읽는지)
+- [x] `manifest.webmanifest`·`theme-color` 값이 `#FFFFFF`, `sw.js` CACHE_VERSION이 올라갔고 `tokens.css`가 network-first인지
 - [~] (사용자 확인) 실기기에서 전체 색감·주요 버튼 가독성
+
+## 검증 메모 (2026-12-04)
+`python3 brand/check-colors.py` 통과 + 로컬 정적 서버 375px (실제 모임 2026-09-27을 뷰어로 열람, Firestore 쓰기 함수를 막아 두고 확인 — 쓰기 0회)
+- `brand/tokens.css` 1층 5색: `#76AFE8` `#152538` `#24364B` `#DCEEFF` `#FFFFFF` — 표와 같음
+- 4개 페이지 모두 `<link rel="stylesheet" href="/brand/tokens.css">`가 첫 `<style>`보다 앞
+- check-colors: R5 예외 외 색 값 0건(작업 전 263건), 정의 안 된 변수 0건, `color: var(--color-primary)` 0건
+- 옛 변수·클래스 이름(`--gold` `--felt` `--teal` `--cream` `--navy` `--ink` `--share` `--deal` `--t0`~`--t5` `--bg*` `--text-dim` `--border` `--red` `--green` `--fold*` `--line` `--card` `btn-gold` `.ink`) grep 0건
+- 대비: text 12.32, text-muted 5.45, positive 5.36, negative 5.93 (흰 바탕), on-primary/primary 6.70, on-secondary/secondary 10.40, warning/warning-soft 6.28 — 모두 4.5:1 이상
+- 375px 스크린샷: 홈, 모임 기록, 모임(로비), 세션, 최종 정산, Push/Fold(Push·Call), Hand Ranking(등급 6색·백분위 농도·하이라이트·선택 정보), 딜 계산기(간편·정밀). 흐린 글자·바탕과 안 구분되는 카드·버튼 없음
+  - 처음 확인 때 모임 기록의 교대 카드(하늘색)와 요일 배지(하늘색)가 같은 색이라 배지가 묻힘 → 교대 카드를 흰색/옅은 회색으로, 잠김 배지는 테두리형으로 바꿔 해결
+- 공유 카드: 세션 결과·최종 정산 PNG(780px 폭)의 색 빈도 상위가 `#FFFFFF` `#F3F7FB` `#EAF5EE` `#D3DEEA` `#24364B` `#5B6B7F` `#0F7A50` `#B92F3E` — 전부 새 토큰 값. 캡처 바탕은 `getComputedStyle`로 `--color-surface-subtle`을 읽음
+- `manifest.webmanifest` theme/background `#FFFFFF`, 4개 페이지 `theme-color` `#FFFFFF`, `sw.js` CACHE_VERSION v2 → v3, `/brand/tokens.css`를 PRECACHE_PAGES에 넣고 network-first로 처리
+  - 미리보기 창에서는 서비스 워커 등록 자체가 안 됨(main의 sw.js도 같음) — 실기기에서 확인 필요
+
+구현 메모
+- 3층에 새 역할 토큰은 추가하지 않음
+- Hand Ranking 백분위 농도: 옛 청록 `rgba()` 대신 `color-mix(in srgb, var(--color-primary) N%, var(--color-surface))`. 어느 농도에서도 진한 글자(`--color-on-primary`)를 씀
+- Hand Ranking `.ink`(밝은 칸의 진한 글자) → `.dark-text`, TIERS의 `ink` → `darkText`, 쓰지 않던 `hex` 필드 삭제
+- Push/Fold: 호출하는 곳이 없던 `buildChips`의 `tealStyle` 인자(`.teal` 클래스, CSS 없음) 삭제
+- 홈 카드 아이콘의 카드별 색(`color` 필드·인라인 style) 삭제 → CSS에서 전부 `--color-primary` (D4)
+- 하늘색 위 흰 글자가 되던 곳(`.btn-action-share`는 빨강 `.btn-action`의 흰 글자를 물려받음)에 `--color-on-primary`를 따로 지정
+- 제목의 강조 단어(Push·Fold·Ranking)는 글자색 규칙(R4)대로 `--color-text` — 색으로 구분하지 않음
+- 어두운 변형 색으로 바꾸던 hover는 `filter: brightness(.95)` (R4)
 
 ## 제외 범위 (이번에 안 하는 것)
 - 다크 모드

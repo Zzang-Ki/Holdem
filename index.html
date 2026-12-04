@@ -938,8 +938,8 @@
   .lobby-title::before{ content:''; width:7px; height:7px; background:var(--color-primary); border-radius:2px; transform:rotate(45deg); }
 
   .lobby-card{ border:1px solid var(--color-line); border-radius:14px; padding:16px 18px; margin-bottom:12px; cursor:pointer; transition:border-color .15s, transform .05s; }
-  .lobby-card.card-a{ background:var(--color-surface-subtle); }
-  .lobby-card.card-b{ background:var(--color-surface-accent); }
+  .lobby-card.card-a{ background:var(--color-surface); }
+  .lobby-card.card-b{ background:var(--color-surface-subtle); }
   .lobby-card:hover{ border-color:var(--color-primary); }
   .lobby-card:active{ transform:scale(.995); }
   .lobby-card-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
@@ -950,7 +950,7 @@
   body.not-host .lobby-del{ display:none !important; }
   /* 방 상태 배지 — 잠김은 조용하게, 열림은 눈에 띄게 (R4) */
   .room-badge{ display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; border-radius:8px; padding:3px 10px; flex:0 0 auto; white-space:nowrap; }
-  .room-badge.locked{ color:var(--color-text-muted); background:var(--color-surface-subtle); }
+  .room-badge.locked{ color:var(--color-text-muted); background:transparent; box-shadow:inset 0 0 0 1px var(--color-line); }
   .room-badge.open{ color:var(--color-text-inverse); background:var(--color-positive); }
   .lobby-players{ display:flex; align-items:center; gap:12px; }
   .lobby-pcount{ font-size:16px; font-weight:700; color:var(--color-text); white-space:nowrap; font-variant-numeric:tabular-nums; flex:0 0 auto; }
