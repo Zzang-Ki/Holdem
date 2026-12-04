@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>딜 계산기 - Holdem Mates</title>
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -24,6 +24,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="/brand/tokens.css">
 <style>
+  /* 화면 확대 방지 (specs/common-zoom-disable.md R3): 위아래·좌우 스크롤만 허용, 더블탭·핀치 확대 차단 */
+  html { touch-action: pan-x pan-y; }
+  a, button, input, select, textarea, label, summary, [role="button"], [onclick] { touch-action: manipulation; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
@@ -145,6 +148,19 @@
   .hm-topbar .hm-back:hover{ border-color:var(--color-primary); }
   /* ===== /공통 상단바 ===== */
 </style>
+<script>
+/* 화면 확대 방지 — iOS 사파리 대응 (specs/common-zoom-disable.md R4). 4개 페이지에 같은 조각.
+   iOS는 viewport의 user-scalable=no를 무시하므로 제스처·두 손가락 이동의 기본 동작을 막는다.
+   R5: 탭(touchend)은 막지 않는다 — 버튼 연타가 click으로 빠짐없이 들어가야 함 */
+(function () {
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+    document.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+})();
+</script>
 </head>
 <body>
   <header class="hm-topbar">
