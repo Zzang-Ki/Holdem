@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Holdem Mates</title>
-<meta name="theme-color" content="#FFFFFF">
+<!-- theme-color = 화면 맨 위 색. 처음은 홈(--color-bg 앱 바탕), 화면 전환 시 syncThemeColor()가 --color-bg / --color-bar로 갱신 (specs/common-topbar-tidy.md R4) -->
+<meta name="theme-color" content="#E3EBF4">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1020,14 +1021,30 @@
   .hm-back:hover{ border-color:var(--color-primary); background:var(--color-surface); color:var(--color-text); }
   body.lobby-mode .hero-banner.hm-topbar .hm-back-home,
   body.detail-mode .hero-banner.hm-topbar .hm-back-list{ display:inline-flex; }
-  .hero-banner.hm-topbar #host-bar{ top:50%; transform:translateY(-50%); right:max(var(--pad-x), env(safe-area-inset-right)); }
-  /* 좁은 화면 + 마스터 로그인 상태(유저영역이 넓음)는 1줄 로고 대신 원형 HM 마크만 */
-  @media (max-width:400px){
-    body:not(.not-host) .hero-banner.hm-topbar .hm-logo-horizontal{ display:none; }
-    body:not(.not-host) .hero-banner.hm-topbar .hm-mark-circle{ display:block; width:28px; height:28px; }
-  }
   body.handis-mode .hero-banner.hm-topbar .hm-back-home{ display:inline-flex; }
   /* ===== /공통 상단바 ===== */
+
+  /* ===== 상단 영역 정리 (specs/common-topbar-tidy.md) ===== */
+  /* R1. 홈 히어로는 앱 바탕(스틸)에 로고만 — 흰 배경·아래 테두리 없음. 얇은 상단바(.hm-topbar)는 흰색·테두리 그대로 */
+  .hero-banner:not(.hm-topbar){ background:transparent; border-bottom:none; }
+  /* R2. 홈 마스터 유저영역: "♠ 마스터" 위 / [로그아웃] 아래 세로 묶음, 오른쪽 위. 라벨은 버튼 폭 기준 가운데 */
+  .hero-banner:not(.hm-topbar) #host-bar:not(.viewer){ flex-direction:column; align-items:center; gap:2px; }
+  .hero-banner:not(.hm-topbar) #host-bar:not(.viewer) button{ min-height:40px; }
+  /* R3. 홈 외 화면(얇은 상단바)에서는 유저영역 전체를 숨긴다 — 마스터 로그인·로그아웃은 홈에서만 → 상단바는 항상 1줄 로고 */
+  .hero-banner.hm-topbar #host-bar{ display:none; }
+  /* R4. 웹앱(standalone) 상단 흐림: 이 페이지만 viewport-fit=cover라 웹앱에서는 화면이 상태바 밑까지 올라간다.
+     상태바 높이(safe-area-inset-top)만큼 상단 내용을 내리고, 그 자리는 화면 맨 위 색의 불투명 띠로 채워
+     상태바 뒤(iOS 상단 가장자리 흐림 효과)로 비칠 로고·내용이 없게 한다. 사파리(브라우저)에서는 inset이 0이라 변화 없음 */
+  .hero-banner:not(.hm-topbar){ padding-top:calc(22px + env(safe-area-inset-top)); }
+  .hero-banner:not(.hm-topbar) #host-bar{ top:calc(8px + env(safe-area-inset-top)); }
+  .hero-banner.hm-topbar{ padding-top:env(safe-area-inset-top); min-height:calc(52px + env(safe-area-inset-top)); }
+  .hero-banner.hm-topbar .hm-back{ top:calc(50% + env(safe-area-inset-top) / 2); }
+  body::before{
+    content:''; position:fixed; top:0; left:0; right:0; z-index:30; pointer-events:none;
+    height:env(safe-area-inset-top); background:var(--color-bg); /* 홈: 앱 바탕 */
+  }
+  body:has(.hero-banner.hm-topbar)::before{ background:var(--color-bar); } /* 그 외: 흰 상단바 */
+  /* ===== /상단 영역 정리 ===== */
 
   /* ===== 회원 로그인·핸디 관리 (specs/auth-member-login.md) ===== */
   #gate-view, #handis-view{ display:none; }
@@ -1179,7 +1196,7 @@
   body.detail-mode.session-mode .hero-banner.hm-topbar .hm-back-room{ display:inline-flex; }
 
   /* 세션 화면 상단: 이름 + 공유, 바로 아래 검증 바 — 스크롤해도 위에 고정 */
-  .sv-head{ position:sticky; top:0; z-index:20; background:var(--color-bg); padding:6px 0 10px; margin-top:-6px; }
+  .sv-head{ position:sticky; top:env(safe-area-inset-top); z-index:20; /* 웹앱 상태바 띠 아래에 붙음 (common-topbar-tidy R4) */ background:var(--color-bg); padding:6px 0 10px; margin-top:-6px; }
   .sv-titlebar{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
   .sv-name{ flex:1; min-width:0; text-align:left; background:transparent; border:none; padding:6px 0; font-size:20px; font-weight:800; color:var(--color-text); text-transform:none; letter-spacing:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .sv-name:hover{ color:var(--color-text); background:transparent; }
@@ -3624,6 +3641,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareKind)
 
 // ========== Init / Routing ==========
 
+// 웹앱 상태바 색(theme-color)을 화면 맨 위 색과 맞춘다: 홈은 앱 바탕, 그 외는 흰 상단바 (specs/common-topbar-tidy.md R4)
+function syncThemeColor() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  const css = getComputedStyle(document.documentElement);
+  const v = (viewMode === 'home' ? css.getPropertyValue('--color-bg') : css.getPropertyValue('--color-bar')).trim();
+  if (v) meta.setAttribute('content', v);
+}
+
 // 현재 URL을 읽어 화면을 그린다 — 첫 로드, pushState 이동, 뒤로/앞으로(popstate) 모두 여기로 온다 (R5)
 function route() {
   flushSave(); // 이전 화면에서 대기 중이던 저장을 먼저 보낸다
@@ -3659,6 +3685,7 @@ function route() {
 
   // 홈 외 화면은 히어로를 얇은 공통 상단바로 축소 (specs/common-nav-header.md)
   document.querySelector('.hero-banner').classList.toggle('hm-topbar', viewMode !== 'home');
+  syncThemeColor();
   recomputeRole();
   if (gated) {
     document.body.classList.add(viewMode + '-mode');

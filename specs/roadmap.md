@@ -24,7 +24,7 @@
 | common-zoom-disable.md | 확정 | 전 페이지 더블탭·핀치 확대 차단 (common-mobile-base의 핀치 줌 허용 대체) |
 | auth-member-login.md | 완료 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
 | ledger-record-keeper.md | 완료 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
-| common-topbar-tidy.md | 확정 | 홈 타이틀 배경 제거, 마스터 라벨 아래 로그아웃(홈), 홈 외 화면 유저영역 숨김, 웹앱 상단 흐림 제거 |
+| common-topbar-tidy.md | 완료 | 홈 타이틀 배경 제거, 마스터 라벨 아래 로그아웃(홈), 홈 외 화면 유저영역 숨김, 웹앱 상단 흐림 제거 |
 | auth-master-app-login.md | 확정 | 웹앱에서 마스터 로그인 — 구글 계정에 앱용 비번 연결, standalone은 비번 모달 |
 | auth-handi-delete.md | 확정 | 핸디 관리에서 핸디 삭제 — 지난 기록엔 이름만 남고 연결 계정은 해제 |
 
@@ -42,8 +42,8 @@
 | 7 | common-color-hierarchy.md | feature/color-hierarchy | 완료 | PR #13 머지 (2026-12-04) |
 | 8 | common-zoom-disable.md | feature/zoom-disable | 완료 | PR #14 머지 (2026-12-04) |
 | 9 | auth-member-login.md | feature/member-login | 완료 | PR #15 머지 (2026-12-04). 콘솔 작업(이메일 로그인·색인·규칙 배포)은 사용자 수동 |
-| 10 | ledger-record-keeper.md | feature/record-keeper | 완료 (PR #16) | 콘솔 규칙 게시 완료 (사용자) |
-| 11 | common-topbar-tidy.md | feature/topbar-tidy | 대기 | 웹앱 상단 흐림은 원인 분석을 PR에 적고 실기기 확인으로 넘김 |
+| 10 | ledger-record-keeper.md | feature/record-keeper | 완료 | PR #16 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자) |
+| 11 | common-topbar-tidy.md | feature/topbar-tidy | PR 대기 | 웹앱 상단 흐림은 원인 분석을 PR에 적고 실기기 확인으로 넘김 |
 | 12 | auth-master-app-login.md | feature/master-app-login | 대기 | 콘솔 작업 없음. 마스터 실제 로그인 확인은 사용자 |
 | 13 | auth-handi-delete.md | feature/handi-delete | 대기 | 실데이터 삭제 금지 — 가짜 데이터로 검증 |
 
