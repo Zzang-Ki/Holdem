@@ -4047,11 +4047,11 @@ function statsMineView(res) {
     </div>`;
   const bs = x.bestSession, br = x.bestRoom;
   let html = '<div class="stats-grid">' +
-    tile('참가 모임', x.rooms + '회') + tile('세션', x.sessions + '판') +
-    tile('플러스 세션', statsRate(x.plusSessionRate), `${x.sessions}판 중 ${x.plusSessions}판`) +
+    tile('참가 모임', x.rooms + '회') + tile('참가 세션', x.sessions + '세션') +
     tile('플러스 모임', statsRate(x.plusRoomRate), `${x.playRooms}회 중 ${x.plusRooms}회`) +
-    tile('최고 세션', bs ? fmtSignedMan(bs.value) : '—', bs ? escapeHtml(statsMD(bs.date) + ' ' + bs.name) : '') +
-    tile('최고 모임', br ? fmtSignedMan(br.value) : '—', br ? statsMD(br.date) : '');
+    tile('플러스 세션', statsRate(x.plusSessionRate), `${x.sessions}세션 중 ${x.plusSessions}세션`) +
+    tile('최고 모임', br ? fmtSignedMan(br.value) : '—', br ? statsMD(br.date) : '') +
+    tile('최고 세션', bs ? fmtSignedMan(bs.value) : '—', bs ? escapeHtml(statsMD(bs.date) + ' ' + bs.name) : '');
   if (x.dealerCount > 0) html += tile('딜러 횟수', x.dealerCount + '번') + tile('누적 딜러비', fmtSignedMan(x.dealerFee)); // D6
   html += '</div>';
   html += `<button class="stats-fold" id="stats-pnl-toggle" onclick="toggleStatsPnl()" aria-expanded="${statsShowPnl}">${statsShowPnl ? '누적 손익 접기 ▴' : '누적 손익 보기 ▾'}</button>`;
@@ -4066,18 +4066,18 @@ function statsMineView(res) {
 const STATS_COLS = [
   { key: 'name', label: '이름' },
   { key: 'rooms', label: '모임', val: x => x.rooms, text: x => x.rooms + '회' },
-  { key: 'sessions', label: '세션', val: x => x.sessions, text: x => x.sessions + '판' },
-  { key: 'plusSessionRate', label: '플러스 세션', val: x => x.plusSessionRate, text: x => statsRate(x.plusSessionRate) },
+  { key: 'sessions', label: '세션', val: x => x.sessions, text: x => x.sessions + '세션' },
   { key: 'plusRoomRate', label: '플러스 모임', val: x => x.plusRoomRate, text: x => statsRate(x.plusRoomRate) },
-  { key: 'bestSession', label: '최고 세션', val: x => x.bestSession ? x.bestSession.value : null, text: x => x.bestSession ? fmtSignedMan(x.bestSession.value) : '—' },
+  { key: 'plusSessionRate', label: '플러스 세션', val: x => x.plusSessionRate, text: x => statsRate(x.plusSessionRate) },
   { key: 'bestRoom', label: '최고 모임', val: x => x.bestRoom ? x.bestRoom.value : null, text: x => x.bestRoom ? fmtSignedMan(x.bestRoom.value) : '—' },
+  { key: 'bestSession', label: '최고 세션', val: x => x.bestSession ? x.bestSession.value : null, text: x => x.bestSession ? fmtSignedMan(x.bestSession.value) : '—' },
   { key: 'pnl', label: '누적 손익', val: x => x.pnl, text: x => fmtSignedMan(x.pnl), cls: x => statsSignClass(x.pnl) },
   { key: 'dealerCount', label: '딜러', val: x => x.dealerCount, text: x => x.dealerCount + '번' },
   { key: 'dealerFee', label: '딜러비', val: x => x.dealerCount ? x.dealerFee : null, text: x => x.dealerCount ? fmtSignedMan(x.dealerFee) : '—' }
 ];
 function statsDisplayName(x) { return (x.handiId && handiName(x.handiId)) || x.name; }
 function statsSorted(rows) {
-  const col = STATS_COLS.find(c => c.key === statsSort.col) || STATS_COLS[7];
+  const col = STATS_COLS.find(c => c.key === statsSort.col) || STATS_COLS.find(c => c.key === 'pnl');
   const byName = (a, b) => statsDisplayName(a).localeCompare(statsDisplayName(b), 'ko');
   return rows.slice().sort((a, b) => {
     if (col.key === 'name') return byName(a, b) * statsSort.dir;
