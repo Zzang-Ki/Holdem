@@ -1060,6 +1060,40 @@
   body.handis-mode .toolbar-fixed,
   body.handis-mode .footer-spacer{ display:none !important; }
 
+  /* ===== 개인 통계 (specs/ledger-personal-stats.md) ===== */
+  #stats-view{ display:none; }
+  body.stats-mode #stats-view{ display:block; }
+  body.gate-mode #stats-view,
+  body.stats-mode #home-view,
+  body.stats-mode #lobby-view,
+  body.stats-mode #detail-view,
+  body.stats-mode .toolbar-fixed,
+  body.stats-mode .footer-spacer{ display:none !important; }
+  body.stats-mode .hero-banner.hm-topbar .hm-back-lobby{ display:inline-flex; }
+  .stats-period{ height:40px; padding:0 10px; border-radius:10px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-weight:700; }
+  .stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stats-tile{ min-width:0; background:var(--color-surface); border:1px solid var(--color-line); border-radius:12px; padding:14px; box-shadow:var(--shadow-card); }
+  .stats-label{ font-size:13px; font-weight:600; color:var(--color-text-muted); }
+  .stats-value{ margin-top:4px; font-size:22px; font-weight:800; color:var(--color-text); white-space:nowrap; }
+  .stats-sub{ margin-top:2px; font-size:12px; color:var(--color-text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .stats-fold{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:48px; margin-top:12px; border-radius:12px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-size:14px; font-weight:700; letter-spacing:0; text-transform:none; }
+  .stats-fold:hover{ border-color:var(--color-primary); color:var(--color-text); }
+  .stats-pnl{ margin-top:10px; padding:16px; text-align:center; background:var(--color-surface); border:1px solid var(--color-line); border-radius:12px; box-shadow:var(--shadow-card); }
+  .stats-pnl .stats-value{ font-size:28px; }
+  .stats-pos{ color:var(--color-positive) !important; }
+  .stats-neg{ color:var(--color-negative) !important; }
+  .stats-table-card{ padding:0; overflow:hidden; margin-bottom:12px; }
+  .stats-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .stats-table{ border-collapse:separate; border-spacing:0; min-width:100%; font-size:13px; color:var(--color-text); }
+  .stats-table th, .stats-table td{ padding:0 10px; height:44px; white-space:nowrap; text-align:right; border-bottom:1px solid var(--color-line); background:var(--color-surface); }
+  .stats-table tr:last-child td{ border-bottom:none; }
+  .stats-table th{ font-size:12px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--color-text-muted); cursor:pointer; user-select:none; -webkit-user-select:none; }
+  .stats-table th.on{ color:var(--color-text); }
+  .stats-table td{ font-weight:600; }
+  .stats-table th:first-child, .stats-table td:first-child{ position:sticky; left:0; z-index:1; text-align:left; font-weight:700; color:var(--color-text); border-right:1px solid var(--color-line); max-width:96px; overflow:hidden; text-overflow:ellipsis; }
+  .stats-check{ margin:12px 0 4px; padding:12px 14px; border-radius:10px; font-size:14px; font-weight:700; }
+  /* ===== /개인 통계 ===== */
+
   .gate-card{ padding:24px 20px; }
   .gate-title{ font-size:20px; font-weight:700; color:var(--color-text); margin-bottom:6px; }
   .gate-desc{ font-size:14px; color:var(--color-text-muted); line-height:1.5; margin-bottom:18px; }
@@ -1330,6 +1364,7 @@
   <button class="hm-back hm-back-home" onclick="goHome()">← 홈</button>
   <button class="hm-back hm-back-list" onclick="goLobby()">← 목록</button>
   <button class="hm-back hm-back-room" onclick="goRoom()">← 모임</button>
+  <button class="hm-back hm-back-lobby" onclick="goLobby()">← 모임 기록</button>
   <div id="host-bar"></div>
   <div class="hero-logo">
     <img src="/icons/logo-stacked.png" class="hm-logo-stacked" width="160" height="69" alt="Holdem Mates" fetchpriority="high">
@@ -1349,6 +1384,7 @@
   <div class="lobby-head">
     <div class="lobby-title">모임 기록</div>
     <div class="lobby-head-actions">
+      <button class="lobby-me" id="lobby-stats" onclick="goStats()" style="display:none">통계</button>
       <button class="lobby-me" id="lobby-me" onclick="toggleMyInfo()" style="display:none">내 정보</button>
       <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
     </div>
@@ -1382,6 +1418,15 @@
 <div class="container" id="handis-view">
   <div class="lobby-head"><div class="lobby-title">핸디 관리</div></div>
   <div id="hd-body"></div>
+</div>
+
+<!-- ===== 개인 통계 (?stats — specs/ledger-personal-stats.md) ===== -->
+<div class="container" id="stats-view">
+  <div class="lobby-head">
+    <div class="lobby-title" id="stats-title">내 통계</div>
+    <select class="stats-period" id="stats-period" aria-label="기간" onchange="onStatsPeriodChange(this.value)"><option value="">전체</option></select>
+  </div>
+  <div id="stats-body"><div class="lobby-loading">불러오는 중…</div></div>
 </div>
 
 <!-- 비번 초기화 코드 (R18) -->
@@ -1730,6 +1775,77 @@ function computeSettlement(st) {
   return { rows, totalExpense, totalRefund, unpaidExpense: totalExpense - totalRefund, surplus, totalBasis, excluded };
 }
 
+// ===== 개인 통계 계산 (specs/ledger-personal-stats.md "용어" 표) =====
+// 비용 정산 전·딜러 수익 제외 게임 결과 기준 — 최종 정산의 "게임 결과"(딜러 수익 포함)와 다를 수 있다 (D3)
+// 완료 세션 = sessionCheck가 empty·missing이 아닌 세션 (⚠ 불일치 세션 포함 — 최종 정산과 같은 규칙)
+// rooms: [{ id, state }] — state는 normalizeState를 거친 모임 상태. year: null(전체) | 2026 같은 숫자
+// 사람 식별: handiId가 있으면 'h:{handiId}', 없으면(옛 참가자) 이름별로 묶어 'n:{이름}'
+function statsRoomDate(r) { return String((r.state && r.state.date) || r.id || ''); }
+function statsRoomYear(r) { const y = parseInt(statsRoomDate(r).slice(0, 4), 10); return Number.isFinite(y) ? y : null; }
+function statsPersonKey(p) {
+  return (typeof p.handiId === 'string' && p.handiId) ? 'h:' + p.handiId : 'n:' + String(p.name || '').trim();
+}
+function computeStats(rooms, year) {
+  const years = [...new Set(rooms.map(statsRoomYear).filter(y => y !== null))].sort((a, b) => b - a);
+  // 날짜 오름차순으로 돌면서 "더 클 때만" 바꾸면 동점은 이른 날짜(같은 날이면 앞 세션)가 남는다
+  const list = rooms.filter(r => year == null || statsRoomYear(r) === year)
+    .slice().sort((a, b) => statsRoomDate(a).localeCompare(statsRoomDate(b)));
+  const people = {};
+  let diffSessions = 0;
+  list.forEach(r => {
+    const st = r.state, date = statsRoomDate(r);
+    const byPid = {};
+    st.participants.forEach(p => { if (p && p.id) byPid[p.id] = p; });
+    const inRoom = {}; // 사람 키 → 이 모임의 { play: 플레이 세션 수, game: 모임 게임 결과 }
+    st.sessions.forEach(s => {
+      const chk = sessionCheck(s);
+      if (chk.kind === 'empty' || chk.kind === 'missing') return;
+      if (chk.kind === 'diff') diffSessions++;
+      s.players.forEach(pid => {
+        const p = byPid[pid];
+        if (!p) return;
+        const key = statsPersonKey(p);
+        const x = people[key] || (people[key] = {
+          key, handiId: key.startsWith('h:') ? key.slice(2) : null, name: '',
+          rooms: 0, sessions: 0, plusSessions: 0, playRooms: 0, plusRooms: 0,
+          pnl: 0, bestSession: null, bestRoom: null, dealerCount: 0, dealerFee: 0
+        });
+        x.name = p.name || x.name; // 가장 최근 모임의 이름
+        const ri = inRoom[key] || (inRoom[key] = { play: 0, game: 0 });
+        const e = s.entries[pid];
+        const v = (e.remain - e.buyin) * 0.5;
+        if (s.dealer === pid) { // 딜러 세션 → 딜러비 (세션 수·플러스 세션·최고 세션에서 뺀다, D4)
+          x.dealerCount++;
+          x.dealerFee += v;
+        } else {                // 플레이 세션 → 세션 손익
+          x.sessions++;
+          if (v > 0) x.plusSessions++;
+          if (v > 0 && (!x.bestSession || v > x.bestSession.value)) x.bestSession = { value: v, date, name: s.name };
+          ri.play++;
+          ri.game += v;
+        }
+      });
+    });
+    Object.keys(inRoom).forEach(key => {
+      const x = people[key], ri = inRoom[key];
+      x.rooms++; // 플레이 또는 딜러 세션이 1개 이상인 모임
+      if (ri.play === 0) return;
+      x.playRooms++;
+      x.pnl += ri.game;
+      if (ri.game > 0) x.plusRooms++;
+      if (ri.game > 0 && (!x.bestRoom || ri.game > x.bestRoom.value)) x.bestRoom = { value: ri.game, date };
+    });
+  });
+  const rate = (n, d) => d > 0 ? Math.round(n / d * 100) : null; // 분모 0이면 null("—")
+  const rows = Object.values(people).map(x => Object.assign(x, {
+    plusSessionRate: rate(x.plusSessions, x.sessions),
+    plusRoomRate: rate(x.plusRooms, x.playRooms)
+  }));
+  const total = rows.reduce((sum, x) => sum + x.pnl + x.dealerFee, 0);
+  return { rows, years, total, diffSessions };
+}
+// ===== /개인 통계 계산 =====
+
 // ===== 토스트 =====
 let toastTimer = null;
 function showToast(msg) {
@@ -1956,7 +2072,7 @@ function onMemberChange(force) {
   const key = memberStatus() + ':' + (myHandiId() || '');
   if (!force && key === lastMemberKey) return;
   lastMemberKey = key;
-  if (viewMode === 'lobby' || viewMode === 'detail' || viewMode === 'handis') route();
+  if (viewMode === 'lobby' || viewMode === 'detail' || viewMode === 'handis' || viewMode === 'stats') route();
 }
 
 // --- 미로그인 화면 (R11) ---
@@ -2160,6 +2276,8 @@ function updateLobbyHeadButtons() {
   if (btn) btn.style.display = isHost ? 'flex' : 'none';
   const me = document.getElementById('lobby-me');
   if (me) me.style.display = memberStatus() === 'approved' ? 'inline-flex' : 'none';
+  const stats = document.getElementById('lobby-stats'); // 승인된 계정·마스터만 (ledger-personal-stats R1)
+  if (stats) stats.style.display = canViewRecords() ? 'inline-flex' : 'none';
 }
 function toggleMyInfo(show) {
   const box = document.getElementById('my-info');
@@ -2211,6 +2329,7 @@ function watchHandis() {
         .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ko'));
       renderRosterPicker();
       if (viewMode === 'handis') renderHandis();
+      if (viewMode === 'stats' && Array.isArray(statsRooms)) renderStats(); // 표 이름 = 핸디 관리의 지금 이름
     }, err => console.warn('핸디 구독 오류', err));
   } else if (!want && handisUnsub) {
     handisUnsub(); handisUnsub = null; handis = [];
@@ -3848,17 +3967,168 @@ function syncThemeColor() {
   if (v) meta.setAttribute('content', v);
 }
 
+// ===== 개인 통계 화면 (specs/ledger-personal-stats.md) =====
+// 통계 문서는 저장하지 않고 화면을 열 때 모임 문서를 읽어 computeStats로 계산한다 (R2, D10)
+let statsRooms = null;     // null = 읽는 중 | 'error' | [{ id, state }]
+let statsYear = null;      // 기간: null = 전체 (화면을 나가면 전체로, R5)
+let statsSort = { col: 'pnl', dir: -1 };
+let statsShowPnl = false;  // 누적 손익 펼침 — 기본 접힘, 기억하지 않음 (R3)
+let statsShowUnlinked = false;
+let statsLoadSeq = 0;
+
+function goStats() { navigate('?stats'); }
+// 승인된 계정: lobbyQuery와 같은 조건(내 handiId 참가 모임)을 페이지 제한 없이 / 마스터: rooms 전체 (R2)
+function statsQuery() {
+  if (isHost) return db.collection('rooms');
+  return db.collection('rooms').where('handiIds', 'array-contains', myHandiId() || '-').orderBy('state.date', 'desc');
+}
+async function enterStats() {
+  statsYear = null; statsShowPnl = false; statsShowUnlinked = false;
+  statsSort = { col: 'pnl', dir: -1 };
+  statsRooms = null;
+  renderStats();
+  const seq = ++statsLoadSeq;
+  try {
+    const snap = await statsQuery().get();
+    if (seq !== statsLoadSeq || viewMode !== 'stats') return;
+    statsRooms = snap.docs.map(d => {
+      const data = d.data() || {};
+      const st = normalizeState(data.state);
+      if (!st.date) st.date = d.id;
+      return { id: d.id, state: st };
+    });
+  } catch (e) {
+    if (seq !== statsLoadSeq) return;
+    console.error('통계 조회 오류', e);
+    statsRooms = 'error';
+  }
+  if (viewMode === 'stats') renderStats();
+}
+function onStatsPeriodChange(v) { statsYear = v ? Number(v) : null; renderStats(); }
+function toggleStatsPnl() { statsShowPnl = !statsShowPnl; renderStats(); }
+function toggleStatsUnlinked() { statsShowUnlinked = !statsShowUnlinked; renderStats(); }
+function sortStats(col) {
+  if (statsSort.col === col) statsSort.dir = -statsSort.dir;
+  else statsSort = { col, dir: col === 'name' ? 1 : -1 };
+  renderStats();
+}
+// 'YYYY-MM-DD' → "M월 D일"
+function statsMD(iso) { const p = String(iso).split('-').map(Number); return `${p[1]}월 ${p[2]}일`; }
+function statsRate(v) { return v === null ? '—' : v + '%'; }
+function statsSignClass(v) { return v > 0 ? 'stats-pos' : v < 0 ? 'stats-neg' : ''; }
+
+function renderStats() {
+  const body = document.getElementById('stats-body');
+  const sel = document.getElementById('stats-period');
+  document.getElementById('stats-title').textContent = isHost ? '전체 통계' : '내 통계';
+  if (statsRooms === null || statsRooms === 'error') {
+    sel.innerHTML = '<option value="">전체</option>';
+    body.innerHTML = statsRooms === null ? '<div class="lobby-loading">불러오는 중…</div>'
+      : '<div class="lobby-empty">통계를 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>';
+    return;
+  }
+  const res = computeStats(statsRooms, statsYear);
+  if (statsYear !== null && !res.years.includes(statsYear)) statsYear = null;
+  sel.innerHTML = '<option value="">전체</option>' +
+    res.years.map(y => `<option value="${y}"${y === statsYear ? ' selected' : ''}>${y}년</option>`).join('');
+  body.innerHTML = isHost ? statsTableView(res) : statsMineView(res);
+}
+
+// R3. 내 통계 (타일형) — 내 handiId인 참가자만 센다
+function statsMineView(res) {
+  const me = myHandiId();
+  const x = me ? res.rows.find(r => r.handiId === me) : null;
+  if (!x) return '<div class="lobby-empty">아직 기록이 없어요</div>';
+  const tile = (label, value, sub, cls) => `
+    <div class="stats-tile">
+      <div class="stats-label">${label}</div>
+      <div class="stats-value ${cls || ''}">${value}</div>
+      ${sub ? `<div class="stats-sub">${sub}</div>` : ''}
+    </div>`;
+  const bs = x.bestSession, br = x.bestRoom;
+  let html = '<div class="stats-grid">' +
+    tile('참가 모임', x.rooms + '회') + tile('참가 세션', x.sessions + '세션') +
+    tile('플러스 모임', statsRate(x.plusRoomRate), `${x.playRooms}회 중 ${x.plusRooms}회`) +
+    tile('플러스 세션', statsRate(x.plusSessionRate), `${x.sessions}세션 중 ${x.plusSessions}세션`) +
+    tile('최고 모임', br ? fmtSignedMan(br.value) : '—', br ? statsMD(br.date) : '') +
+    tile('최고 세션', bs ? fmtSignedMan(bs.value) : '—', bs ? escapeHtml(statsMD(bs.date) + ' ' + bs.name) : '');
+  if (x.dealerCount > 0) html += tile('딜러 횟수', x.dealerCount + '번') + tile('누적 딜러비', fmtSignedMan(x.dealerFee)); // D6
+  html += '</div>';
+  html += `<button class="stats-fold" id="stats-pnl-toggle" onclick="toggleStatsPnl()" aria-expanded="${statsShowPnl}">${statsShowPnl ? '누적 손익 접기 ▴' : '누적 손익 보기 ▾'}</button>`;
+  if (statsShowPnl) {
+    html += `<div class="stats-pnl" id="stats-pnl"><div class="stats-label">누적 손익</div>
+      <div class="stats-value ${statsSignClass(x.pnl)}">${fmtSignedMan(x.pnl)}</div></div>`;
+  }
+  return html;
+}
+
+// R4. 전체 핸디 통계 (마스터) — 이름 고정 + 표 안 가로 스크롤, 칸 제목으로 정렬
+const STATS_COLS = [
+  { key: 'name', label: '이름' },
+  { key: 'rooms', label: '모임', val: x => x.rooms, text: x => x.rooms + '회' },
+  { key: 'sessions', label: '세션', val: x => x.sessions, text: x => x.sessions + '세션' },
+  { key: 'plusRoomRate', label: '플러스 모임', val: x => x.plusRoomRate, text: x => statsRate(x.plusRoomRate) },
+  { key: 'plusSessionRate', label: '플러스 세션', val: x => x.plusSessionRate, text: x => statsRate(x.plusSessionRate) },
+  { key: 'bestRoom', label: '최고 모임', val: x => x.bestRoom ? x.bestRoom.value : null, text: x => x.bestRoom ? fmtSignedMan(x.bestRoom.value) : '—' },
+  { key: 'bestSession', label: '최고 세션', val: x => x.bestSession ? x.bestSession.value : null, text: x => x.bestSession ? fmtSignedMan(x.bestSession.value) : '—' },
+  { key: 'pnl', label: '누적 손익', val: x => x.pnl, text: x => fmtSignedMan(x.pnl), cls: x => statsSignClass(x.pnl) },
+  { key: 'dealerCount', label: '딜러', val: x => x.dealerCount, text: x => x.dealerCount + '번' },
+  { key: 'dealerFee', label: '딜러비', val: x => x.dealerCount ? x.dealerFee : null, text: x => x.dealerCount ? fmtSignedMan(x.dealerFee) : '—' }
+];
+function statsDisplayName(x) { return (x.handiId && handiName(x.handiId)) || x.name; }
+function statsSorted(rows) {
+  const col = STATS_COLS.find(c => c.key === statsSort.col) || STATS_COLS.find(c => c.key === 'pnl');
+  const byName = (a, b) => statsDisplayName(a).localeCompare(statsDisplayName(b), 'ko');
+  return rows.slice().sort((a, b) => {
+    if (col.key === 'name') return byName(a, b) * statsSort.dir;
+    const va = col.val(a), vb = col.val(b);
+    if (va === null && vb === null) return byName(a, b);
+    if (va === null) return 1; // "—"는 정렬 방향과 상관없이 맨 뒤
+    if (vb === null) return -1;
+    return (va - vb) * statsSort.dir || byName(a, b);
+  });
+}
+function statsTableHtml(rows) {
+  const head = STATS_COLS.map(c => {
+    const on = statsSort.col === c.key;
+    const arrow = on ? (statsSort.dir > 0 ? ' ▴' : ' ▾') : '';
+    return `<th class="${on ? 'on' : ''}" role="button" onclick="sortStats('${c.key}')">${c.label}${arrow}</th>`;
+  }).join('');
+  const body = statsSorted(rows).map(x => '<tr>' + STATS_COLS.map(c => c.key === 'name'
+    ? `<td>${escapeHtml(statsDisplayName(x))}</td>`
+    : `<td class="${c.cls ? c.cls(x) : ''}">${c.text(x)}</td>`).join('') + '</tr>').join('');
+  return `<div class="section stats-table-card"><div class="stats-scroll">
+    <table class="stats-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+function statsTableView(res) {
+  if (res.rows.length === 0) return '<div class="lobby-empty">아직 기록이 없어요</div>';
+  const linked = res.rows.filter(x => x.handiId);
+  const unlinked = res.rows.filter(x => !x.handiId); // handiId가 없는 옛 참가자 — 이름별 묶음
+  let html = linked.length ? statsTableHtml(linked) : '';
+  if (unlinked.length) {
+    html += `<button class="stats-fold" id="stats-unlinked-toggle" onclick="toggleStatsUnlinked()" aria-expanded="${statsShowUnlinked}">연결 안 된 이름 ${unlinked.length}명 ${statsShowUnlinked ? '▴' : '▾'}</button>`;
+    if (statsShowUnlinked) html += '<div style="margin-top:10px">' + statsTableHtml(unlinked) + '</div>';
+  }
+  // 검증 줄: 기간 안 모든 사람(연결 안 된 이름 포함)의 누적 손익 + 딜러비 합
+  const total = Math.round(res.total);
+  html += total === 0
+    ? '<div class="stats-check st-ok" id="stats-check">✓ 합계 0원</div>'
+    : `<div class="stats-check st-diff" id="stats-check">⚠ 합계 ${fmtSignedMan(total)} — 정산 불일치 세션 ${res.diffSessions}개 포함</div>`;
+  return html;
+}
+
 // 현재 URL을 읽어 화면을 그린다 — 첫 로드, pushState 이동, 뒤로/앞으로(popstate) 모두 여기로 온다 (R5)
 function route() {
   flushSave(); // 이전 화면에서 대기 중이던 저장을 먼저 보낸다
   closeSharePreview();
   const params = new URLSearchParams(location.search);
   const nextRoom = params.get('room');
-  const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : (params.has('handis') ? 'handis' : 'home'));
+  const nextMode = nextRoom ? 'detail' : (params.has('lobby') ? 'lobby' : (params.has('handis') ? 'handis' : (params.has('stats') ? 'stats' : 'home')));
 
   // 모임을 벗어나거나 다른 모임으로 가면 이전 모임 구독 해제 + 모임 상태 초기화
   // 모임 기록은 마스터·승인 계정만 (auth-member-login R11) — 아니면 로그인/대기 화면
-  const gated = (nextMode === 'lobby' || nextMode === 'detail') && !canViewRecords();
+  // 통계(?stats)도 모임 기록과 같은 조건 (ledger-personal-stats R1)
+  const gated = (nextMode === 'lobby' || nextMode === 'detail' || nextMode === 'stats') && !canViewRecords();
   if (roomId && (roomId !== nextRoom || gated || roomDenied)) {
     unsubscribeRoom();
     roomId = null;
@@ -3887,13 +4157,13 @@ function route() {
   recomputeRole();
   if (gated) {
     document.body.classList.add(viewMode + '-mode');
-    document.body.classList.remove(...['detail-mode', 'lobby-mode', 'home-mode', 'handis-mode'].filter(c => c !== viewMode + '-mode'));
+    document.body.classList.remove(...['detail-mode', 'lobby-mode', 'home-mode', 'handis-mode', 'stats-mode'].filter(c => c !== viewMode + '-mode'));
     renderGate();
     return;
   }
   if (viewMode === 'detail') {
     document.body.classList.add('detail-mode');
-    document.body.classList.remove('lobby-mode', 'home-mode', 'handis-mode');
+    document.body.classList.remove('lobby-mode', 'home-mode', 'handis-mode', 'stats-mode');
     if (!enteringRoom) { render(); return; } // 같은 모임 안 이동 (구독 유지)
     roomServerSynced = false;
     load();
@@ -3911,15 +4181,19 @@ function route() {
     subscribeRoom(); // 모임이 있으면 원격 구독 → 곧 최신본으로 교체
   } else if (viewMode === 'lobby') {
     document.body.classList.add('lobby-mode');
-    document.body.classList.remove('detail-mode', 'home-mode', 'handis-mode');
+    document.body.classList.remove('detail-mode', 'home-mode', 'handis-mode', 'stats-mode');
     renderLobby();
   } else if (viewMode === 'handis') {
     document.body.classList.add('handis-mode');
-    document.body.classList.remove('lobby-mode', 'detail-mode', 'home-mode');
+    document.body.classList.remove('lobby-mode', 'detail-mode', 'home-mode', 'stats-mode');
     enterHandis();
+  } else if (viewMode === 'stats') {
+    document.body.classList.add('stats-mode');
+    document.body.classList.remove('lobby-mode', 'detail-mode', 'home-mode', 'handis-mode');
+    enterStats();
   } else {
     document.body.classList.add('home-mode');
-    document.body.classList.remove('lobby-mode', 'detail-mode', 'handis-mode');
+    document.body.classList.remove('lobby-mode', 'detail-mode', 'handis-mode', 'stats-mode');
     renderHome();
   }
 }
