@@ -28,7 +28,7 @@
 | auth-master-app-login.md | 완료 | 웹앱에서 마스터 로그인 — 구글 계정에 앱용 비번 연결, standalone은 비번 모달 |
 | auth-handi-delete.md | 완료 | 핸디 관리에서 핸디 삭제 — 지난 기록엔 이름만 남고 연결 계정은 해제 |
 | auth-master-password-only.md | 완료 | 마스터 로그인을 비번 전용으로 통일(구글 제거), 마스터 판정을 uid로(클라이언트·보안 규칙), 비번 재설정 메일 — auth-master-app-login 결정 일부 대체 |
-| ledger-personal-stats.md | 개발중 | 내 통계(타일)·마스터 전체 핸디 통계 표 — 비용 전·딜러 수익 제외 게임 결과 기준, 기간 전체/연 단위 |
+| ledger-personal-stats.md | 완료 | 내 통계(타일)·마스터 전체 핸디 통계 표 — 비용 전·딜러 수익 제외 게임 결과 기준, 기간 전체/연 단위 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -49,7 +49,7 @@
 | 12 | auth-master-app-login.md | feature/master-app-login | 완료 | PR #18 머지 (2026-12-04). 콘솔 작업 없음. 마스터 실제 로그인 확인은 사용자 |
 | 13 | auth-handi-delete.md | feature/handi-delete | 완료 | PR #19 머지 (2026-12-04). 가짜 데이터로 검증, 실제 삭제 확인은 사용자 |
 | 14 | auth-master-password-only.md | feature/master-password-only | 완료 | PR #20 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자). 처음 비번 설정·실기기 로그인 확인은 사용자 |
-| 15 | ledger-personal-stats.md | feature/personal-stats | 진행중 | |
+| 15 | ledger-personal-stats.md | feature/personal-stats | PR 대기 | |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
