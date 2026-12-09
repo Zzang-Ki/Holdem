@@ -1070,6 +1070,9 @@
   body.stats-mode .toolbar-fixed,
   body.stats-mode .footer-spacer{ display:none !important; }
   body.stats-mode .hero-banner.hm-topbar .hm-back-lobby{ display:inline-flex; }
+  body.stats-mode.stats-handi .hero-banner.hm-topbar .hm-back-lobby{ display:none; }
+  body.stats-mode.stats-handi .hero-banner.hm-topbar .hm-back-stats{ display:inline-flex; }
+  body.gate-mode .hero-banner.hm-topbar .hm-back-stats{ display:none !important; }
   .stats-period{ height:40px; padding:0 10px; border-radius:10px; background:var(--color-surface); border:1px solid var(--color-line); color:var(--color-text); font-weight:700; }
   .stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .stats-tile{ min-width:0; background:var(--color-surface); border:1px solid var(--color-line); border-radius:12px; padding:14px; box-shadow:var(--shadow-card); }
@@ -1091,6 +1094,8 @@
   .stats-table th.on{ color:var(--color-text); }
   .stats-table td{ font-weight:600; }
   .stats-table th:first-child, .stats-table td:first-child{ position:sticky; left:0; z-index:1; text-align:left; font-weight:700; color:var(--color-text); border-right:1px solid var(--color-line); max-width:96px; overflow:hidden; text-overflow:ellipsis; }
+  .stats-name-link{ display:inline-flex; align-items:center; height:40px; max-width:96px; padding:0; background:transparent; border:none; color:var(--color-text); font-size:13px; font-weight:700; letter-spacing:0; text-transform:none; text-decoration:underline; text-underline-offset:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+  .stats-name-link:hover{ color:var(--color-text); }
   .stats-check{ margin:12px 0 4px; padding:12px 14px; border-radius:10px; font-size:14px; font-weight:700; }
   /* ===== /개인 통계 ===== */
 
@@ -1365,6 +1370,7 @@
   <button class="hm-back hm-back-list" onclick="goLobby()">← 목록</button>
   <button class="hm-back hm-back-room" onclick="goRoom()">← 모임</button>
   <button class="hm-back hm-back-lobby" onclick="goLobby()">← 모임 기록</button>
+  <button class="hm-back hm-back-stats" onclick="backToStatsTable()">← 전체 전적</button>
   <div id="host-bar"></div>
   <div class="hero-logo">
     <img src="/icons/logo-stacked.png" class="hm-logo-stacked" width="160" height="69" alt="Holdem Mates" fetchpriority="high">
@@ -1384,7 +1390,7 @@
   <div class="lobby-head">
     <div class="lobby-title">모임 기록</div>
     <div class="lobby-head-actions">
-      <button class="lobby-me" id="lobby-stats" onclick="goStats()" style="display:none">통계</button>
+      <button class="lobby-me" id="lobby-stats" onclick="goStats()" style="display:none">전적</button>
       <button class="lobby-me" id="lobby-me" onclick="toggleMyInfo()" style="display:none">내 정보</button>
       <button class="lobby-new-game" id="lobby-new-game" onclick="createGame()" style="display:none">+ 새 모임</button>
     </div>
@@ -1423,7 +1429,7 @@
 <!-- ===== 개인 통계 (?stats — specs/ledger-personal-stats.md) ===== -->
 <div class="container" id="stats-view">
   <div class="lobby-head">
-    <div class="lobby-title" id="stats-title">내 통계</div>
+    <div class="lobby-title" id="stats-title">내 전적</div>
     <select class="stats-period" id="stats-period" aria-label="기간" onchange="onStatsPeriodChange(this.value)"><option value="">전체</option></select>
   </div>
   <div id="stats-body"><div class="lobby-loading">불러오는 중…</div></div>
@@ -3975,6 +3981,9 @@ let statsSort = { col: 'pnl', dir: -1 };
 let statsShowPnl = false;  // 누적 손익 펼침 — 기본 접힘, 기억하지 않음 (R3)
 let statsShowUnlinked = false;
 let statsLoadSeq = 0;
+let statsLoadedKey = '';  // 모임을 읽은 계정(회원 상태:핸디) — 전적 화면 안 이동은 다시 읽지 않는다 (ledger-stats-drilldown R2)
+let statsHandi = null;    // 마스터가 보는 핸디 전적 (?stats&handi={handiId}) — null이면 전체 전적 표
+let statsFromTable = false; // 표에서 이름을 눌러 왔는지 — ← 전체 전적을 뒤로가기로 처리
 
 function goStats() { navigate('?stats'); }
 // 승인된 계정: lobbyQuery와 같은 조건(내 handiId 참가 모임)을 페이지 제한 없이 / 마스터: rooms 전체 (R2)
@@ -3982,10 +3991,32 @@ function statsQuery() {
   if (isHost) return db.collection('rooms');
   return db.collection('rooms').where('handiIds', 'array-contains', myHandiId() || '-').orderBy('state.date', 'desc');
 }
+function statsMemberKey() { return memberStatus() + ':' + (myHandiId() || ''); }
+// 전적 화면 진입 — 다른 화면에서 들어오면 초기화하고 새로 읽는다. 전적 화면 안(표 ↔ 핸디) 이동은 상태·데이터를 그대로 둔다
+function routeStats(params, fromStats) {
+  statsHandi = isHost ? (params.get('handi') || null) : null; // 승인 계정은 handi 값을 무시하고 자기 전적 (R2)
+  if (!statsHandi) statsFromTable = false;
+  statsShowPnl = false; // 누적 손익은 화면마다 접힌 상태로 시작
+  document.body.classList.toggle('stats-handi', !!statsHandi);
+  if (fromStats && statsLoadedKey === statsMemberKey() && Array.isArray(statsRooms)) { renderStats(); return; }
+  enterStats();
+}
+// 마스터: 전체 전적 표의 이름 → 그 핸디의 전적 화면
+function openHandiStats(id) {
+  if (!isHost || !id) return;
+  statsFromTable = true;
+  navigate('?stats&handi=' + encodeURIComponent(id));
+}
+// ← 전체 전적: 표에서 왔으면 브라우저 뒤로가기와 같게, 주소로 바로 열었으면 표로 이동
+function backToStatsTable() {
+  if (statsFromTable) { statsFromTable = false; history.back(); }
+  else navigate('?stats');
+}
 async function enterStats() {
   statsYear = null; statsShowPnl = false; statsShowUnlinked = false;
   statsSort = { col: 'pnl', dir: -1 };
   statsRooms = null;
+  statsLoadedKey = statsMemberKey();
   renderStats();
   const seq = ++statsLoadSeq;
   try {
@@ -4020,24 +4051,33 @@ function statsSignClass(v) { return v > 0 ? 'stats-pos' : v < 0 ? 'stats-neg' : 
 function renderStats() {
   const body = document.getElementById('stats-body');
   const sel = document.getElementById('stats-period');
-  document.getElementById('stats-title').textContent = isHost ? '전체 통계' : '내 통계';
+  const title = document.getElementById('stats-title');
+  if (!isHost) title.textContent = '내 전적';
+  else if (!statsHandi) title.textContent = '전체 전적';
   if (statsRooms === null || statsRooms === 'error') {
+    if (isHost && statsHandi) title.textContent = (handiName(statsHandi) || '핸디') + ' 전적';
     sel.innerHTML = '<option value="">전체</option>';
     body.innerHTML = statsRooms === null ? '<div class="lobby-loading">불러오는 중…</div>'
-      : '<div class="lobby-empty">통계를 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>';
+      : '<div class="lobby-empty">전적을 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>';
     return;
   }
   const res = computeStats(statsRooms, statsYear);
   if (statsYear !== null && !res.years.includes(statsYear)) statsYear = null;
   sel.innerHTML = '<option value="">전체</option>' +
     res.years.map(y => `<option value="${y}"${y === statsYear ? ' selected' : ''}>${y}년</option>`).join('');
-  body.innerHTML = isHost ? statsTableView(res) : statsMineView(res);
+  if (isHost && statsHandi) {
+    // 핸디 전적: 표에서 이미 읽은 모임으로 계산한 같은 결과에서 그 핸디 행만 (R2 — 다시 읽지 않는다)
+    const row = res.rows.find(r => r.handiId === statsHandi);
+    title.textContent = (row ? statsDisplayName(row) : (handiName(statsHandi) || '핸디')) + ' 전적';
+    body.innerHTML = statsMineView(res, statsHandi);
+  } else {
+    body.innerHTML = isHost ? statsTableView(res) : statsMineView(res, myHandiId());
+  }
 }
 
-// R3. 내 통계 (타일형) — 내 handiId인 참가자만 센다
-function statsMineView(res) {
-  const me = myHandiId();
-  const x = me ? res.rows.find(r => r.handiId === me) : null;
+// R3. 내 전적 (타일형) — handiId인 참가자만 센다. 승인 계정은 내 handiId, 마스터의 핸디 전적은 고른 handiId
+function statsMineView(res, handiId) {
+  const x = handiId ? res.rows.find(r => r.handiId === handiId) : null;
   if (!x) return '<div class="lobby-empty">아직 기록이 없어요</div>';
   const tile = (label, value, sub, cls) => `
     <div class="stats-tile">
@@ -4094,8 +4134,12 @@ function statsTableHtml(rows) {
     const arrow = on ? (statsSort.dir > 0 ? ' ▴' : ' ▾') : '';
     return `<th class="${on ? 'on' : ''}" role="button" onclick="sortStats('${c.key}')">${c.label}${arrow}</th>`;
   }).join('');
+  // 연결된 핸디 이름은 눌러서 그 핸디 전적으로 (ledger-stats-drilldown R2). 연결 안 된 이름은 글자만 (D4)
+  const nameCell = x => x.handiId
+    ? `<td><button class="stats-name-link" data-handi="${escapeHtml(x.handiId)}" onclick="openHandiStats(this.dataset.handi)">${escapeHtml(statsDisplayName(x))}</button></td>`
+    : `<td>${escapeHtml(statsDisplayName(x))}</td>`;
   const body = statsSorted(rows).map(x => '<tr>' + STATS_COLS.map(c => c.key === 'name'
-    ? `<td>${escapeHtml(statsDisplayName(x))}</td>`
+    ? nameCell(x)
     : `<td class="${c.cls ? c.cls(x) : ''}">${c.text(x)}</td>`).join('') + '</tr>').join('');
   return `<div class="section stats-table-card"><div class="stats-scroll">
     <table class="stats-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>`;
@@ -4140,7 +4184,9 @@ function route() {
   toggleMyInfo(false);
   const enteringRoom = nextRoom && nextRoom !== roomId;
   roomId = gated ? null : nextRoom;
+  const prevMode = viewMode;
   viewMode = nextMode;
+  document.body.classList.remove('stats-handi'); // 핸디 전적 화면이면 routeStats가 다시 붙인다
   // 세션 화면: ?room=YYYY-MM-DD&session={id} (ledger-meeting-session R1)
   currentSessionId = (viewMode === 'detail' && !gated) ? (params.get('session') || null) : null;
   document.body.classList.toggle('session-mode', !!currentSessionId);
@@ -4190,7 +4236,7 @@ function route() {
   } else if (viewMode === 'stats') {
     document.body.classList.add('stats-mode');
     document.body.classList.remove('lobby-mode', 'detail-mode', 'home-mode', 'handis-mode');
-    enterStats();
+    routeStats(params, prevMode === 'stats');
   } else {
     document.body.classList.add('home-mode');
     document.body.classList.remove('lobby-mode', 'detail-mode', 'handis-mode', 'stats-mode');
