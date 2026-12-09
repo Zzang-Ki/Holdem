@@ -50,7 +50,7 @@
 | 13 | auth-handi-delete.md | feature/handi-delete | 완료 | PR #19 머지 (2026-12-04). 가짜 데이터로 검증, 실제 삭제 확인은 사용자 |
 | 14 | auth-master-password-only.md | feature/master-password-only | 완료 | PR #20 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자). 처음 비번 설정·실기기 로그인 확인은 사용자 |
 | 15 | ledger-personal-stats.md | feature/personal-stats | 완료 | PR #21 머지 (2026-12-08). 가짜 데이터(에뮬레이터)로 검증, 실기기·실제 데이터 확인은 사용자 |
-| 16 | ledger-stats-drilldown.md | feature/stats-drilldown | PR 대기 | |
+| 16 | ledger-stats-drilldown.md | feature/stats-drilldown | 완료 | PR #22 머지 (2026-12-09). 가짜 데이터(에뮬레이터)로 검증, 실기기·실제 데이터 확인은 사용자 |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
