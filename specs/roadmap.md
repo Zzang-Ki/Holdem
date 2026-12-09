@@ -21,7 +21,6 @@
 | common-brand-colors.md | 완료 | 공식 브랜드 컬러 5색 + 역할 토큰, brand/tokens.css 단일 원본 |
 | common-color-hierarchy.md | 완료 | 스틸 바탕·흰 상단바·버튼 4단계 색 위계, 잠김 배지 비활성, 새 모임 버튼 위치, 더보기 삭제, 결제자 겹침 버그 |
 | common-zoom-disable.md | 완료 | 전 페이지 더블탭·핀치 확대 차단(viewport·touch-action·iOS 제스처 차단), 버튼 연타·스크롤 유지 |
-| common-zoom-disable.md | 확정 | 전 페이지 더블탭·핀치 확대 차단 (common-mobile-base의 핀치 줌 허용 대체) |
 | auth-member-login.md | 완료 | 닉네임+비번 회원제, 핸디 관리(승인·연결·비번 초기화 코드·지난 기록 정리), 내가 참가한 모임만 보기 |
 | ledger-record-keeper.md | 완료 | 모임별 기록 담당(다중) 지정으로 잠금/열림 대체 — auth-member-login 선행 |
 | common-topbar-tidy.md | 완료 | 홈 타이틀 배경 제거, 마스터 라벨 아래 로그아웃(홈), 홈 외 화면 유저영역 숨김, 웹앱 상단 흐림 제거 |
@@ -29,6 +28,7 @@
 | auth-handi-delete.md | 완료 | 핸디 관리에서 핸디 삭제 — 지난 기록엔 이름만 남고 연결 계정은 해제 |
 | auth-master-password-only.md | 완료 | 마스터 로그인을 비번 전용으로 통일(구글 제거), 마스터 판정을 uid로(클라이언트·보안 규칙), 비번 재설정 메일 — auth-master-app-login 결정 일부 대체 |
 | ledger-personal-stats.md | 완료 | 내 통계(타일)·마스터 전체 핸디 통계 표 — 비용 전·딜러 수익 제외 게임 결과 기준, 기간 전체/연 단위 |
+| ledger-stats-drilldown.md | 확정 | "통계"→"전적" 이름 변경 + 마스터가 전체 전적 표에서 이름을 눌러 그 핸디의 전적 화면 보기 |
 
 ## 작업 큐 (Claude Code는 위에서부터 하나씩 진행)
 "작업 큐 다음 거 진행해줘"라는 요청을 받으면, 아래 표에서 상태가 "대기"인 첫 줄 하나만 진행한다.
@@ -50,6 +50,7 @@
 | 13 | auth-handi-delete.md | feature/handi-delete | 완료 | PR #19 머지 (2026-12-04). 가짜 데이터로 검증, 실제 삭제 확인은 사용자 |
 | 14 | auth-master-password-only.md | feature/master-password-only | 완료 | PR #20 머지 (2026-12-04). 콘솔 규칙 게시 완료 (사용자). 처음 비번 설정·실기기 로그인 확인은 사용자 |
 | 15 | ledger-personal-stats.md | feature/personal-stats | 완료 | PR #21 머지 (2026-12-08). 가짜 데이터(에뮬레이터)로 검증, 실기기·실제 데이터 확인은 사용자 |
+| 16 | ledger-stats-drilldown.md | feature/stats-drilldown | 대기 | |
 
 ### 작업 큐 진행 규칙
 - 시작 전: git pull → 앞 순서 항목이 main에 머지됐는지 확인. 머지됐으면 그 항목의 큐 상태를 "완료"로 바꾸고, 안 됐으면 멈추고 사용자에게 알린다
